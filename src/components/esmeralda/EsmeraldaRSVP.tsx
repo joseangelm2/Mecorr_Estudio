@@ -4,7 +4,7 @@ import { FormEvent, useState } from "react";
 import type { Project } from "@/types/invitation";
 import { useGuestContext } from '@/lib/lista/GuestContext'
 import { TokenRSVPForm } from '@/components/lista/TokenRSVPForm'
-import { getRsvpContacts, getRsvpEmail } from "@/lib/rsvp";
+import { getAllRsvpContacts, getRsvpContacts, getRsvpEmail } from "@/lib/rsvp";
 
 interface Props {
   project: Project;
@@ -18,7 +18,10 @@ export default function EsmeraldaRSVP({ project }: Props) {
 
   if (guest.token) return <TokenRSVPForm festejada={project.quinceanera_name} />
 
-  const contacts = getRsvpContacts(project);
+  // En Especial cuentan el WhatsApp principal y los adicionales; con uno solo se envía directo.
+  const isEspecial = project.template === "esmeralda-especial";
+  const contacts = isEspecial ? getAllRsvpContacts(project) : getRsvpContacts(project);
+  const directPhone = isEspecial && contacts.length === 1 ? contacts[0].phone : null;
   const email = getRsvpEmail(project);
   const sectionTitle = project.confirmation_phrase || "Favor de confirmar asistencia";
   const highlightDate = project.confirmation_highlight_date
@@ -40,13 +43,17 @@ export default function EsmeraldaRSVP({ project }: Props) {
     const familia = (
       e.currentTarget.elements.namedItem("familia") as HTMLInputElement
     ).value;
+    if (directPhone) {
+      sendWhatsApp(directPhone, familia);
+      return;
+    }
     setGuestName(familia);
     setSubmitted(true);
   }
 
-  function sendWhatsApp(phone: string) {
+  function sendWhatsApp(phone: string, familia: string = guestName) {
     window.open(
-      `https://api.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(buildMessage(guestName))}`,
+      `https://api.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(buildMessage(familia))}`,
       "_blank"
     );
   }

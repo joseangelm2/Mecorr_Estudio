@@ -11,6 +11,19 @@ export function getRsvpContacts(project: Project): RsvpContact[] {
   return project.rsvp_phone ? [{ phone: project.rsvp_phone, label: "" }] : [];
 }
 
+/** WhatsApp principal + adicionales, sin vacíos ni repetidos, con el teléfono solo en dígitos. */
+export function getAllRsvpContacts(project: Project): RsvpContact[] {
+  const extra = (project.extra_config?.rsvp_phones as RsvpContact[] | undefined) ?? [];
+  const all = [{ phone: project.rsvp_phone ?? "", label: "" }, ...extra];
+  const byPhone = new Map<string, RsvpContact>();
+  for (const contact of all) {
+    const phone = (contact.phone ?? "").replace(/\D/g, "");
+    // Un repetido solo aporta su etiqueta si el anterior no tenía.
+    if (phone && !byPhone.get(phone)?.label) byPhone.set(phone, { phone, label: contact.label ?? "" });
+  }
+  return [...byPhone.values()];
+}
+
 export function getRsvpEmail(project: Project): string | null {
   return (project.extra_config?.rsvp_email as string) || null;
 }
