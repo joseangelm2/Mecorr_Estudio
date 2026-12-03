@@ -27,3 +27,13 @@ export function getAllRsvpContacts(project: Project): RsvpContact[] {
 export function getRsvpEmail(project: Project): string | null {
   return (project.extra_config?.rsvp_email as string) || null;
 }
+
+/** Fecha límite de confirmación ("2026-12-01") en texto. En UTC para que no se recorra un día. */
+export function formatRsvpDate(value: string): string {
+  return new Date(value).toLocaleDateString("es-MX", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}

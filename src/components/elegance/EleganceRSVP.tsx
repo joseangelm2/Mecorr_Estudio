@@ -4,7 +4,7 @@ import { useRef, useState } from 'react'
 import type { Project } from '@/types/invitation'
 import { useGuestContext } from '@/lib/lista/GuestContext'
 import { TokenRSVPForm } from '@/components/lista/TokenRSVPForm'
-import { getRsvpContacts, getRsvpEmail } from '@/lib/rsvp'
+import { getRsvpContacts, getRsvpEmail, formatRsvpDate } from '@/lib/rsvp'
 
 interface Props {
   project: Project
@@ -23,14 +23,10 @@ export default function EleganceRSVP({ project }: Props) {
   const email = getRsvpEmail(project)
   if (contacts.length === 0 && !email) return null
 
-  const sectionTitle = project.confirmation_phrase || 'Favor de confirmar asistencia'
+  const sectionTitle = project.confirmation_phrase || 'RSVP'
 
   const highlightDate = project.confirmation_highlight_date
-    ? new Date(project.confirmation_highlight_date).toLocaleDateString('es-MX', {
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric',
-      })
+    ? formatRsvpDate(project.confirmation_highlight_date)
     : null
 
   function buildMessage(name: string) {
@@ -64,9 +60,7 @@ export default function EleganceRSVP({ project }: Props) {
     <section id="confirmar" className="confirmacion-asistencia show-p-y" style={{ zIndex: 4 }}>
       <h3>{sectionTitle}</h3>
       {highlightDate && (
-        <p className="texto" style={{ color: '#F7BB52', fontWeight: 600, marginBottom: '2%' }}>
-          Antes del {highlightDate}
-        </p>
+        <h3 style={{ marginBottom: '2%' }}>Favor de Confirmar antes del {highlightDate}</h3>
       )}
       {!submitted ? (
         <form onSubmit={handleRSVP}>

@@ -109,3 +109,9 @@ Ajuste (mismo día): el PDF ya no viaja en base64; la pantalla final (`RegistroD
 ### [2026-12-02] orquestador — Boda Sobre: frase y figura de anillos editables
 - `extra_config.mis_xv_text` ahora alimenta el sobre y el título interior (vacío = "¡Nos Casamos!" / "Nos casamos").
 - Nuevo `extra_config.anillos_url` (admin `boda_anillos_url`); vacío = `/images/bodasobre/anillos.png`.
+
+### [2026-12-03] orquestador — Elegance: fecha límite de confirmación
+- La línea "Favor de Confirmar antes del …" usa el mismo `h3` que la frase de confirmación.
+- La sección no tenía tamaños de escritorio (h3 a 10vw = 128px); se añadieron en el media query de `elegance.css`.
+- Sin frase de confirmación, el título de Elegance es "RSVP".
+- Fecha límite de confirmación: usar `formatRsvpDate` (src/lib/rsvp.ts); formatea en UTC para no restar un día (Elegance, Esmeralda, Especial).

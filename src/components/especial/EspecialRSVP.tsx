@@ -4,6 +4,7 @@ import { useRef, useState } from 'react'
 import type { Project } from '@/types/invitation'
 import { useGuestContext } from '@/lib/lista/GuestContext'
 import { TokenRSVPForm } from '@/components/lista/TokenRSVPForm'
+import { formatRsvpDate } from '@/lib/rsvp'
 
 interface RsvpPhone {
   phone: string
@@ -33,9 +34,7 @@ export default function EspecialRSVP({ project, decorationSrc = '/images/flores-
 
   const sectionTitle  = project.confirmation_phrase || 'Favor de confirmar tu asistencia'
   const highlightDate = project.confirmation_highlight_date
-    ? new Date(project.confirmation_highlight_date).toLocaleDateString('es-MX', {
-        day: 'numeric', month: 'long', year: 'numeric',
-      })
+    ? formatRsvpDate(project.confirmation_highlight_date)
     : null
 
   function buildMessage(name: string) {
