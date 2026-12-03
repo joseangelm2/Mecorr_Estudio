@@ -125,6 +125,7 @@ export interface ProjectFormData {
   boda_hospedaje_title: string
   boda_hospedaje_text: string
   boda_petalo_url: string
+  boda_anillos_url: string
   boda_familia_frase: string
   boda_familia_foto_novia: string
   boda_familia_foto_novio: string
@@ -286,6 +287,7 @@ async function formDataToProject(data: ProjectFormData) {
       ...(esBoda && data.boda_hospedaje_title ? { hospedaje_title: data.boda_hospedaje_title } : {}),
       ...(esBoda && data.boda_hospedaje_text ? { hospedaje_text: data.boda_hospedaje_text } : {}),
       ...(esBoda && data.boda_petalo_url ? { petalo_url: data.boda_petalo_url } : {}),
+      ...(data.template === 'bodasobre' && data.boda_anillos_url ? { anillos_url: data.boda_anillos_url } : {}),
       ...(data.template === 'bodasobre' ? { show_dress_palette: !!data.show_dress_palette, dress_code_image_url: data.dress_code_image_url } : {}),
       ...(data.template === 'bodasobre' && data.boda_familia_frase ? { familia_frase: data.boda_familia_frase } : {}),
       ...(data.template === 'bodasobre' && data.boda_familia_foto_novia ? { familia_foto_novia: data.boda_familia_foto_novia } : {}),
