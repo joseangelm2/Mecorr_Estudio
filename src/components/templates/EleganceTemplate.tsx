@@ -1,9 +1,9 @@
 'use client'
 
 import '@/app/elegance/elegance.css'
-import { useState, useRef, useEffect } from 'react'
+import { useState, useRef, useEffect, useMemo } from 'react'
 import type { Project } from '@/types/invitation'
-import { ELEGANCE_THEMES, DEFAULT_ELEGANCE_THEME, texturaFor } from '@/lib/elegance-themes'
+import { ELEGANCE_THEMES, DEFAULT_ELEGANCE_THEME, customEleganceTheme, texturaFor } from '@/lib/elegance-themes'
 import EleganceEnvelope from '@/components/elegance/EleganceEnvelope'
 import EleganceScrollInit from '@/components/elegance/EleganceScrollInit'
 import EleganceDecorations from '@/components/elegance/EleganceDecorations'
@@ -50,7 +50,13 @@ interface Props {
 export default function EleganceTemplate({ project }: Props) {
   const [envelopeOpen, setEnvelopeOpen] = useState(false)
   const audioRef = useRef<HTMLAudioElement>(null)
-  const theme = ELEGANCE_THEMES.find(t => t.id === project.color_theme) ?? DEFAULT_ELEGANCE_THEME
+  const customColor = (project.extra_config?.custom_color as string) || ''
+  const theme = useMemo(
+    () => project.color_theme === 'custom' && customColor
+      ? customEleganceTheme(customColor)
+      : ELEGANCE_THEMES.find(t => t.id === project.color_theme) ?? DEFAULT_ELEGANCE_THEME,
+    [project.color_theme, customColor],
+  )
 
   useEffect(() => {
     const root = document.documentElement

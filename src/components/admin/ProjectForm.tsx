@@ -557,7 +557,7 @@ export default function ProjectForm({ project }: Props) {
                     <span className={`text-xs font-medium ${form.color_theme === theme.id ? 'text-rose-500' : 'text-gray-400'}`}>{theme.label}</span>
                   </button>
                 ))}
-                {(form.template === 'especial' || form.template === 'zafiro' || form.template === 'esmeralda-especial' || esBoda) && (
+                {(form.template === 'elegance' || form.template === 'especial' || form.template === 'zafiro' || form.template === 'esmeralda-especial' || esBoda) && (
                   <div className="flex flex-col items-center gap-2">
                     <label
                       className="w-10 h-10 rounded-full border-4 cursor-pointer transition-all relative overflow-hidden block"
