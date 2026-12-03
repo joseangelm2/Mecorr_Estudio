@@ -4,7 +4,7 @@ import { FormEvent, useState } from "react";
 import type { Project } from "@/types/invitation";
 import { useGuestContext } from '@/lib/lista/GuestContext'
 import { TokenRSVPForm } from '@/components/lista/TokenRSVPForm'
-import { getAllRsvpContacts, getRsvpContacts, getRsvpEmail } from "@/lib/rsvp";
+import { getAllRsvpContacts, getRsvpContacts, getRsvpEmail, formatRsvpDate } from "@/lib/rsvp";
 
 interface Props {
   project: Project;
@@ -25,11 +25,7 @@ export default function EsmeraldaRSVP({ project }: Props) {
   const email = getRsvpEmail(project);
   const sectionTitle = project.confirmation_phrase || "Favor de confirmar asistencia";
   const highlightDate = project.confirmation_highlight_date
-    ? new Date(project.confirmation_highlight_date).toLocaleDateString("es-MX", {
-        day: "numeric",
-        month: "long",
-        year: "numeric",
-      })
+    ? formatRsvpDate(project.confirmation_highlight_date)
     : null;
 
   function buildMessage(familia: string) {

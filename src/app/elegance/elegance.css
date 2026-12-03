@@ -606,6 +606,10 @@ html:has(.t-elegance), body:has(.t-elegance) {
   .t-elegance .ubicacion .lugar-titulo { font-size: 60px; }
   .t-elegance .boton { font-size: 16px; padding: 8px 24px; }
   .t-elegance .extra h3 { font-size: 60px; }
+  .t-elegance .confirmacion-asistencia h3 { font-size: 48px; line-height: 1.2; }
+  .t-elegance .confirmacion-asistencia form { font-size: 16px; gap: 8px; }
+  .t-elegance .confirmacion-asistencia .texto { font-size: 16px; }
+  .t-elegance .familia-input { font-size: 16px; padding: 6px 12px; border-width: 2px; border-radius: 10px; }
   .t-elegance .extra .texto { font-size: 16px; }
   .t-elegance .sello { font-size: 42px; width: 150px; height: 150px; }
   .t-elegance .despedida { font-size: 54px; }
