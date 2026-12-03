@@ -136,7 +136,7 @@ function toFormData(project?: Project): ProjectFormData {
       elegance_grid_horizontal: [],
       boda_novia: '', boda_novio: '', boda_padres_novio: ['', ''], boda_padres_novio_title: '',
       boda_hospedajes: [], boda_hospedaje_title: '', boda_hospedaje_text: '',
-      boda_petalo_url: '', boda_petalo_cantidad: '14',
+      boda_petalo_url: '', boda_petalo_cantidad: '14', boda_anillos_url: '',
       boda_familia_frase: '', boda_familia_foto_novia: '', boda_familia_foto_novio: '', boda_familia_foto_padrinos: '',
     }
   }
@@ -245,6 +245,7 @@ function toFormData(project?: Project): ProjectFormData {
     boda_hospedaje_title: (project.extra_config?.hospedaje_title as string) ?? '',
     boda_hospedaje_text: (project.extra_config?.hospedaje_text as string) ?? '',
     boda_petalo_url: (project.extra_config?.petalo_url as string) ?? '',
+    boda_anillos_url: (project.extra_config?.anillos_url as string) ?? '',
     boda_familia_frase: (project.extra_config?.familia_frase as string) ?? '',
     boda_familia_foto_novia: (project.extra_config?.familia_foto_novia as string) ?? '',
     boda_familia_foto_novio: (project.extra_config?.familia_foto_novio as string) ?? '',
@@ -1708,6 +1709,43 @@ export default function ProjectForm({ project }: Props) {
             )}
           </SectionCard>
 
+          {form.template === 'bodasobre' && (
+            <SectionCard title="Frase «Nos casamos» y anillos">
+              <Field title="Frase">
+                <input
+                  type="text"
+                  value={form.esmeralda_mis_xv_text}
+                  onChange={e => set('esmeralda_mis_xv_text', e.target.value)}
+                  className={input}
+                  placeholder="¡Nos Casamos!"
+                />
+                <p className="text-xs text-gray-400 mt-1">Aparece en el sobre y como título al abrirlo. Vacío = «Nos casamos».</p>
+              </Field>
+              <Field title="Figura de los anillos">
+                <div className="flex items-center gap-4 mb-3">
+                  <img src={form.boda_anillos_url || '/images/bodasobre/anillos.png'} alt="Anillos" className="w-28 h-24 object-contain rounded-xl border border-gray-100 bg-white p-2" />
+                  {form.boda_anillos_url && (
+                    <button type="button" onClick={() => set('boda_anillos_url', '')} className="px-3 py-2.5 rounded-lg text-sm border-2 border-gray-100 bg-white text-gray-500 hover:border-gray-200 transition-all">
+                      Usar la original
+                    </button>
+                  )}
+                </div>
+                <input type="url" value={form.boda_anillos_url} onChange={e => set('boda_anillos_url', e.target.value)} className={input} placeholder="O pega una URL directamente..." />
+                {project?.id ? (
+                  <MediaUploader sizeHint="Horizontal · 600 × 500 px, PNG con transparencia. Se muestra bajo la foto de portada"
+                    projectId={project.id}
+                    bucket="invitation-media"
+                    accept="image/*"
+                    onUploadComplete={url => set('boda_anillos_url', url)}
+                    label="Subir figura"
+                  />
+                ) : (
+                  <p className="text-xs text-gray-400 mt-1">Guarda el proyecto primero para subir archivos.</p>
+                )}
+              </Field>
+            </SectionCard>
+          )}
+
           {(form.template === 'esmeralda-especial' || esBoda) && (
             <SectionCard title={esBoda ? 'Portada, adornos y pétalos' : 'Elementos decorativos'}>
               {form.template === 'esmeralda-especial' && (
@@ -1751,54 +1789,56 @@ export default function ProjectForm({ project }: Props) {
               ))}
               </>
               )}
-              <Field title={esBoda ? 'Título de la portada' : 'Título "Mis XV"'}>
-                <div className="flex items-center gap-3 mb-3">
-                  <span className={`text-sm font-medium ${form.esmeralda_mis_xv_mode !== 'imagen' ? 'text-gray-800' : 'text-gray-400'}`}>Texto</span>
-                  <Toggle
-                    checked={form.esmeralda_mis_xv_mode === 'imagen'}
-                    onChange={v => set('esmeralda_mis_xv_mode', v ? 'imagen' : 'texto')}
-                    label="Usar imagen como título"
-                  />
-                  <span className={`text-sm font-medium ${form.esmeralda_mis_xv_mode === 'imagen' ? 'text-gray-800' : 'text-gray-400'}`}>Imagen</span>
-                </div>
-                {form.esmeralda_mis_xv_mode === 'imagen' ? (
-                  <>
-                    <input
-                      type="url"
-                      value={form.esmeralda_mis_xv_image_url}
-                      onChange={e => set('esmeralda_mis_xv_image_url', e.target.value)}
-                      className={input}
-                      placeholder="https://..."
+              {form.template !== 'bodasobre' && (
+                <Field title={esBoda ? 'Título de la portada' : 'Título "Mis XV"'}>
+                  <div className="flex items-center gap-3 mb-3">
+                    <span className={`text-sm font-medium ${form.esmeralda_mis_xv_mode !== 'imagen' ? 'text-gray-800' : 'text-gray-400'}`}>Texto</span>
+                    <Toggle
+                      checked={form.esmeralda_mis_xv_mode === 'imagen'}
+                      onChange={v => set('esmeralda_mis_xv_mode', v ? 'imagen' : 'texto')}
+                      label="Usar imagen como título"
                     />
-                    {project?.id ? (
-                      <MediaUploader sizeHint="Horizontal · 1000 × 340 px, PNG con transparencia"
-                        projectId={project.id}
-                        bucket="invitation-media"
-                        accept="image/*"
-                        onUploadComplete={url => set('esmeralda_mis_xv_image_url', url)}
-                        label="Subir imagen del título"
+                    <span className={`text-sm font-medium ${form.esmeralda_mis_xv_mode === 'imagen' ? 'text-gray-800' : 'text-gray-400'}`}>Imagen</span>
+                  </div>
+                  {form.esmeralda_mis_xv_mode === 'imagen' ? (
+                    <>
+                      <input
+                        type="url"
+                        value={form.esmeralda_mis_xv_image_url}
+                        onChange={e => set('esmeralda_mis_xv_image_url', e.target.value)}
+                        className={input}
+                        placeholder="https://..."
                       />
-                    ) : (
-                      <p className="text-xs text-gray-400 mt-1">Guarda el proyecto primero para subir archivos.</p>
-                    )}
-                    {form.template === 'esmeralda-especial' && (
-                    <p className="text-xs text-gray-400 mt-2">
-                      Tamaño recomendado: <b>640 × 270 px</b> (proporción 2.4:1), PNG con fondo transparente.
-                      Ocupa el mismo alto que el texto (59 px en celular, 90 px en escritorio); si tu imagen
-                      es más ancha o más angosta se ajusta sin deformarse.
-                    </p>
-                    )}
-                  </>
-                ) : (
-                  <input
-                    type="text"
-                    value={form.esmeralda_mis_xv_text}
-                    onChange={e => set('esmeralda_mis_xv_text', e.target.value)}
-                    className={input}
-                    placeholder={esBoda ? '¡Nos Casamos!' : '¡Mis XV!'}
-                  />
-                )}
-              </Field>
+                      {project?.id ? (
+                        <MediaUploader sizeHint="Horizontal · 1000 × 340 px, PNG con transparencia"
+                          projectId={project.id}
+                          bucket="invitation-media"
+                          accept="image/*"
+                          onUploadComplete={url => set('esmeralda_mis_xv_image_url', url)}
+                          label="Subir imagen del título"
+                        />
+                      ) : (
+                        <p className="text-xs text-gray-400 mt-1">Guarda el proyecto primero para subir archivos.</p>
+                      )}
+                      {form.template === 'esmeralda-especial' && (
+                      <p className="text-xs text-gray-400 mt-2">
+                        Tamaño recomendado: <b>640 × 270 px</b> (proporción 2.4:1), PNG con fondo transparente.
+                        Ocupa el mismo alto que el texto (59 px en celular, 90 px en escritorio); si tu imagen
+                        es más ancha o más angosta se ajusta sin deformarse.
+                      </p>
+                      )}
+                    </>
+                  ) : (
+                    <input
+                      type="text"
+                      value={form.esmeralda_mis_xv_text}
+                      onChange={e => set('esmeralda_mis_xv_text', e.target.value)}
+                      className={input}
+                      placeholder={esBoda ? '¡Nos Casamos!' : '¡Mis XV!'}
+                    />
+                  )}
+                </Field>
+              )}
               {esBoda && (
                 <>
                   {([

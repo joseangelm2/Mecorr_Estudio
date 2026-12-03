@@ -40,3 +40,4 @@
 - [2026-06-25] [orquestador] → decisions.md — Módulo ListaInvitados: agregar a projects, ruta inteligente, JWT efímero
 - [2026-06-25] [coder] → decisions.md — ListaInvitados implementado completo (7 fases) en rama ListaInvitados; npm run check ✅
 - [2026-11-13] [coder] → code-notes.md — PDF de preguntas y respuestas del formulario del cliente (bucket privado client-forms, migración 0015)
+- [2026-12-02] code-notes: Boda Sobre, frase y anillos editables desde el admin

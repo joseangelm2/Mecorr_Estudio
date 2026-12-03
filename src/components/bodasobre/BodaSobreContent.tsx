@@ -174,7 +174,7 @@ export default function BodaSobreContent({ project }: Props) {
       {/* Primera pantalla tras abrir: frase, cuenta regresiva y familias (compactas para caber juntas) */}
       <div id="portada" className="bs-inicio">
         <div className="bs-inicio-primera">
-        <h2 className="bs-section-title bs-inicio-titulo">Nos casamos</h2>
+        <h2 className="bs-section-title bs-inicio-titulo">{(extra.mis_xv_text as string) || "Nos casamos"}</h2>
         <div className="bs-inicio-frase">
           <p className="bs-text">
             {project.invitation_text ?? "Con la bendición de Dios y de nuestras familias, queremos compartir contigo el día más especial de nuestras vidas."}
@@ -186,7 +186,7 @@ export default function BodaSobreContent({ project }: Props) {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={project.hero_photo_url} alt="" className="bs-inicio-foto" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/bodasobre/anillos.png" alt="" className="bs-inicio-anillos" />
+            <img src={(extra.anillos_url as string) || "/images/bodasobre/anillos.png"} alt="" className="bs-inicio-anillos" />
           </div>
         )}
         </div>
