@@ -1,4 +1,4 @@
-import { shadeHex } from '@/lib/color'
+import { hexToHsl, shadeHex } from '@/lib/color'
 
 export interface EleganceTheme {
   id: string
@@ -156,7 +156,30 @@ export const DEFAULT_ELEGANCE_THEME = ELEGANCE_THEMES.find(t => t.id === 'blanco
 // aclara (80% color + 20% blanco), lo que en temas claros (p. ej. Blanco Dorado) deja la textura
 // blanco sobre casi-blanco, es decir invisible. Para esos temas se oscurece en su lugar.
 export function texturaFor(colorPrincipal: string): string | null {
-  const n = parseInt(colorPrincipal.replace('#', ''), 16)
-  const lum = (0.2126 * (n >> 16) + 0.7152 * ((n >> 8) & 0xff) + 0.0722 * (n & 0xff)) / 255
-  return lum > 0.6 ? shadeHex(colorPrincipal, -14) : null
+  return isLight(colorPrincipal) ? shadeHex(colorPrincipal, -14) : null
+}
+
+function isLight(hex: string): boolean {
+  const n = parseInt(hex.replace('#', ''), 16)
+  return (0.2126 * (n >> 16) + 0.7152 * ((n >> 8) & 0xff) + 0.0722 * (n & 0xff)) / 255 > 0.6
+}
+
+/**
+ * Tema armado a partir del color elegido en el admin. Con fondos claros hereda los textos
+ * dorados oscuros de Blanco Dorado; con fondos oscuros, el dorado claro de los demás temas.
+ */
+export function customEleganceTheme(color: string): EleganceTheme {
+  const base = { id: 'custom', label: 'Personalizado', swatch: color, colorPrincipal: color, bgColor: color }
+  if (isLight(color)) {
+    return { ...DEFAULT_ELEGANCE_THEME, ...base, cuentaFondo: shadeHex(color, -10) }
+  }
+  // Los íconos se tiñen del mismo matiz: los temas fijos usan un hue-rotate de ≈ matiz - 38°.
+  const { h, s } = hexToHsl(color)
+  const hue = Math.round((h - 38 + 360) % 360)
+  return {
+    ...ELEGANCE_THEMES[0],
+    ...base,
+    cuentaFondo: shadeHex(color, -12),
+    iconFilter: `brightness(0) invert(1) sepia(1) hue-rotate(${hue}deg) saturate(${s < 0.15 ? 0 : 5}) brightness(0.45)`,
+  }
 }
