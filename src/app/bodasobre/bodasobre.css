@@ -1305,7 +1305,7 @@ body:has(.t-bodasobre.bs-con-fondo)::after {
 .t-bodasobre .bs-familia-titulo {
   margin: 10px 0 4px;
   font-family: var(--bs-titulo-font, Georgia, serif);
-  font-size: clamp(0.95rem, 3.8vw, 1.2rem);
+  font-size: clamp(1.2rem, 5vw, 1.6rem);
   font-weight: 400;
   line-height: 1.15;
   color: var(--bs-titulos-color, var(--bs-primary, #a89270));
@@ -1326,11 +1326,11 @@ body:has(.t-bodasobre.bs-con-fondo)::after {
 
 .t-bodasobre .bs-familias-frase {
   margin: 0 auto 22px;
-  max-width: 320px;
+  max-width: 380px;
   padding: 0 20px;
   text-align: center;
   font-family: var(--bs-titulo-font, Georgia, serif);
-  font-size: clamp(1.1rem, 4.6vw, 1.45rem);
+  font-size: clamp(1.45rem, 6.2vw, 1.9rem);
   line-height: 1.35;
   color: var(--bs-titulos-color, var(--bs-dark, #7d6b4c));
 }

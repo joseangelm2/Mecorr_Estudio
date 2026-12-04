@@ -115,3 +115,6 @@ Ajuste (mismo día): el PDF ya no viaja en base64; la pantalla final (`RegistroD
 - La sección no tenía tamaños de escritorio (h3 a 10vw = 128px); se añadieron en el media query de `elegance.css`.
 - Sin frase de confirmación, el título de Elegance es "RSVP".
 - Fecha límite de confirmación: usar `formatRsvpDate` (src/lib/rsvp.ts); formatea en UTC para no restar un día (Elegance, Esmeralda, Especial).
+
+### [2026-12-04] orquestador — Boda Sobre: letra más grande en familias
+- `.bs-familias-frase` y `.bs-familia-titulo` en `bodasobre.css`. Ojo: Turbopack sirvió CSS viejo hasta borrar `.next/dev`.

@@ -42,3 +42,4 @@
 - [2026-11-13] [coder] → code-notes.md — PDF de preguntas y respuestas del formulario del cliente (bucket privado client-forms, migración 0015)
 - [2026-12-02] code-notes: Boda Sobre, frase y anillos editables desde el admin
 - [2026-12-03] code-notes: Elegance, formato de la fecha de confirmación y tamaños de escritorio
+- [2026-12-04] code-notes: Boda Sobre, tamaños de letra en la sección de familias
