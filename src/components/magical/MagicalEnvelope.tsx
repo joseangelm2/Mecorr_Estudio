@@ -16,11 +16,14 @@ export default function MagicalEnvelope({ onOpen }: Props) {
   function handleOpen() {
     if (opened) return;
     setOpened(true);
+    // El sobre tapa la pantalla: la invitación se acomoda al inicio antes de descubrirse.
+    window.scrollTo({ top: 0, behavior: "instant" });
     firstRef.current?.classList.add("up_1");
     secondRef.current?.classList.add("down_1");
     buttonRef.current?.classList.add("button_hiden");
     setTimeout(() => {
       sobreRef.current?.classList.add("sobre_hiden");
+      window.scrollTo({ top: 0, behavior: "instant" });
       onOpen();
     }, 3000);
   }

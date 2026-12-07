@@ -1303,9 +1303,10 @@ body:has(.t-bodasobre.bs-con-fondo)::after {
 
 .t-bodasobre .bs-familia-nombre {
   margin: 0;
-  font-size: clamp(11px, 3.2vw, 13.5px);
+  font-size: clamp(13.5px, 4vw, 17px);
+  font-weight: 500;
   line-height: 1.35;
-  color: #444;
+  color: #333;
   overflow-wrap: anywhere;
 }
 

@@ -13,7 +13,7 @@ export default function MagicalParents({ project }: Props) {
       {project.parent_names?.length > 0 && (
         <section className="parents-container no-print">
           <h2>{parentsTitle}</h2>
-          <img className="vector-long" src="/images/magical/separador.png" alt="" />
+          <img className="vector-long" src="/images/magical/9_separador.png" alt="" />
           <div className="parents texto">
             <p>
               {project.parent_names.map((name, i) => (
@@ -30,7 +30,7 @@ export default function MagicalParents({ project }: Props) {
       {project.padrinos?.length > 0 && (
         <section className="parents-container no-print" style={{ marginTop: "5%" }}>
           <h2>{padrinosTitle}</h2>
-          <img className="vector-long" src="/images/magical/separador.png" alt="" />
+          <img className="vector-long" src="/images/magical/9_separador.png" alt="" />
           <div className="parents texto">
             <p>
               {project.padrinos.map((name, i) => (

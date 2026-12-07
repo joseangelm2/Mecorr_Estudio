@@ -188,6 +188,7 @@ body:has(.t-magical) {
 
 .t-magical .mensaje {
   width: 90%;
+  margin-inline: auto;
   font-size: 4vw;
   font-family: var(--font-playfair), "Playfair Display", serif;
   font-style: italic;

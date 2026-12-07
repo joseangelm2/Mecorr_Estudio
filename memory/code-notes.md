@@ -128,3 +128,11 @@ Ajuste (mismo día): el PDF ya no viaja en base64; la pantalla final (`RegistroD
 ### [2026-12-07] orquestador — Pie "MeCorr Estudio" común
 - `src/components/MecorrFooter.tsx`: enlaza a https://www.invitaxv.lol, sin ícono; recibe la variable de color del tema y calcula texto blanco/negro. Toda plantilla nueva debe incluirlo.
 - Estilos en línea a propósito: los resets de cada plantilla anulan las utilidades de Tailwind.
+
+### [2026-12-07] orquestador — Magical: frase centrada y scroll al inicio
+- `.mensaje` con margin-inline auto. Al recargar y al abrir el sello se vuelve arriba (MagicalScrollInit, MagicalEnvelope).
+- Imágenes inexistentes (nunca en git): `luna.png`, `destello.png` (MagicalDecorations), `separador.png` (MagicalParents).
+- Resuelto: `luna.png` (194×208) y `destello.png` (239×244) creadas; el separador usa `9_separador.png`.
+
+### [2026-12-07] orquestador — Boda Sobre: nombres de familias más grandes
+- `.bs-familia-nombre`: clamp(13.5px, 4vw, 17px), peso 500.
