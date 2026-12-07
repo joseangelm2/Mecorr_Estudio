@@ -526,16 +526,6 @@ body:has(.t-sellorosa) {
    FOOTER
    ====================================== */
 
-.t-sellorosa .sr-footer {
-  background: #a4717a;
-  padding: 20px;
-  text-align: center;
-  color: rgba(255, 255, 255, 0.8);
-  font-size: 12px;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-}
-
 /* ======================================
    SCROLL ANIMATIONS
    ====================================== */

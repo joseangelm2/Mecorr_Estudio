@@ -19,6 +19,7 @@ import {
 } from "@/components/zafiro";
 import FloatingMusicToggle from "@/components/FloatingMusicToggle";
 import FloatingSectionNav from "@/components/FloatingSectionNav";
+import MecorrFooter from '@/components/MecorrFooter'
 
 const NAV_CANDIDATES = [
   { id: "portada", label: "Portada" },
@@ -174,6 +175,7 @@ export default function ZafiroTemplate({ project }: Props) {
           </div>
         )}
         <div className="despedida">¡Te Esperamos!</div>
+        <MecorrFooter bg="var(--color-principal, #b08968)" />
       </div>
     </div>
   );

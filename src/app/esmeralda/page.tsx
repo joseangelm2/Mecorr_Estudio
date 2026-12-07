@@ -9,6 +9,7 @@ import EsmeraldaLocations from "@/components/esmeralda/EsmeraldaLocations";
 import EsmeraldaPhotoGrid from "@/components/esmeralda/EsmeraldaPhotoGrid";
 import EsmeraldaItinerario from "@/components/esmeralda/EsmeraldaItinerario";
 import EsmeraldaGifts from "@/components/esmeralda/EsmeraldaGifts";
+import EsmeraldaFooter from "@/components/esmeralda/EsmeraldaFooter";
 import EsmeraldaRSVP from "@/components/esmeralda/EsmeraldaRSVP";
 import EsmeraldaDecorations from "@/components/esmeralda/EsmeraldaDecorations";
 import EsmeraldaScrollInit from "@/components/esmeralda/EsmeraldaScrollInit";
@@ -47,6 +48,7 @@ export default function EsmeraldaPage() {
         <div id="itinerario"><EsmeraldaItinerario project={DEMO_PROJECT} /></div>
         <div id="regalos"><EsmeraldaGifts project={DEMO_PROJECT} /></div>
         <div id="confirmar"><EsmeraldaRSVP project={DEMO_PROJECT} /></div>
+        <div id="despedida"><EsmeraldaFooter /></div>
       </div>
     </div>
   );

@@ -833,12 +833,3 @@ body:has(.t-rosagold) {
    FOOTER
    ====================================== */
 
-.t-rosagold .rg-footer {
-  text-align: center;
-  padding: 20px;
-  font-family: var(--font-raleway, 'Raleway', sans-serif);
-  color: #b0ae97;
-  font-size: 13px;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-}

@@ -738,23 +738,6 @@ body:has(.t-esmeralda) {
    FOOTER
    ====================================== */
 
-.t-esmeralda .footer {
-  text-decoration: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: calc(100% - 10px);
-  padding: 5px;
-  color: rgb(68, 68, 68);
-  border-bottom-left-radius: 2vw;
-  border-bottom-right-radius: 2vw;
-  background: var(--color-elementos);
-}
-
-.t-esmeralda .footer span span {
-  color: var(--texto-color);
-}
-
 /* ======================================
    SOBRE (ENVELOPE)
    ====================================== */

@@ -1,3 +1,4 @@
+import MecorrFooter from '@/components/MecorrFooter'
 interface Props {
   /** Carpeta base de las imágenes (cada demo usa la suya). Por defecto, la raíz /images. */
   assetBase?: string;
@@ -11,6 +12,7 @@ export default function FinalSection({
   finalPhotoUrl = `${assetBase}/IMG_8206.JPG`,
 }: Props) {
   return (
+    <>
     <section
       id="nombre"
       className="padding-final bg-overlay-contador bg-img"
@@ -32,5 +34,7 @@ export default function FinalSection({
         </div>
       </div>
     </section>
+    <MecorrFooter bg="var(--inv-primary-dark, #5c4a2a)" />
+    </>
   );
 }

@@ -52,10 +52,10 @@ export default function MagicalRSVP({ project }: Props) {
 
   return (
     <>
-      {project.dress_code?.notes && (
+      {project.important_info_text && (
         <section className="informacion-importante no-print" style={{ marginTop: "1%", marginBottom: "2%" }}>
           <h2>Información Importante</h2>
-          <p className="texto">❖ {project.dress_code.notes}</p>
+          <p className="texto" style={{ whiteSpace: "pre-line" }}>❖ {project.important_info_text}</p>
         </section>
       )}
 

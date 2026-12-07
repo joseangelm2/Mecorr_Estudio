@@ -37,7 +37,7 @@ export default function MagicalPage() {
   const audioRef = useRef<HTMLAudioElement>(null);
 
   const photos = MAGICAL_PHOTOS;
-  const project = { ...DEMO_PROJECT, hero_photo_url: "/images/magical/foto.jpg" };
+  const project = { ...DEMO_PROJECT, hero_photo_url: "/images/magical/foto.jpg", important_info_text: "Favor de llegar puntual." };
 
   function handleOpen() {
     setEnvelopeOpen(true);
@@ -61,7 +61,7 @@ export default function MagicalPage() {
         <MagicalPhotoGrid photos={photos} />
         {DEMO_PROJECT.show_itinerary && <div id="itinerario"><MagicalItinerario project={DEMO_PROJECT} /></div>}
         <div id="regalos"><MagicalGifts project={DEMO_PROJECT} /></div>
-        <div id="confirmar"><MagicalRSVP project={DEMO_PROJECT} /></div>
+        <div id="confirmar"><MagicalRSVP project={project} /></div>
         <div id="despedida"><MagicalFooter /></div>
       </div>
     </div>

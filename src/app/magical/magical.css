@@ -149,8 +149,7 @@ body:has(.t-magical) {
 .t-magical .foto {
   width: 80%;
   position: relative;
-  margin-bottom: -4%;
-  margin-top: -3%;
+  margin: -3% auto -4%;
 }
 
 .t-magical .foto .principal,.t-magical 
@@ -160,8 +159,8 @@ body:has(.t-magical) {
   width: 75%;
   height: 75%;
   object-fit: cover;
-  left: 12%;
-  top: 12%;
+  left: 12.5%;
+  top: 12.5%;
 }
 
 .t-magical .foto .aro {
@@ -640,6 +639,15 @@ body:has(.t-magical) {
   width: 25vw;
 }
 
+/* Los logos de otras tiendas son oscuros: fondo claro para que se lean sobre el morado. */
+.t-magical .liverpool-container img.logo-tienda {
+  box-sizing: border-box;
+  height: auto;
+  padding: 3vw;
+  background: #fff;
+  border-radius: 12px;
+}
+
 .t-magical .liverpool-container a {
   text-decoration: none;
   font-weight: 800;
@@ -751,24 +759,6 @@ body:has(.t-magical) {
 /* ======================================
    FOOTER
    ====================================== */
-
-.t-magical .footer {
-  text-decoration: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: calc(100% - 10px);
-  padding: 5px;
-  color: #f0e6ff;
-  border-bottom-left-radius: 2vw;
-  border-bottom-right-radius: 2vw;
-  background: linear-gradient(135deg, #2d1b69, #1a0a3e);
-  border-top: 1px solid rgba(212, 175, 55, 0.2);
-}
-
-.t-magical .footer span span {
-  color: #d4af37;
-}
 
 /* ======================================
    SOBRE (ENVELOPE)
@@ -1088,6 +1078,7 @@ body:has(.t-magical)::before {
   .t-magical .gift-liverpool-container h2 { font-size: 40px; margin-bottom: 8px; }
   .t-magical .gift-liverpool-container p { font-size: 22px; width: 80%; }
   .t-magical .liverpool-container img { margin-bottom: 40px; width: 190px; }
+  .t-magical .liverpool-container img.logo-tienda { padding: 16px; }
   .t-magical .mensaje-buzon { font-size: 18px; border-radius: 8px; padding: 8px; border: 2px solid rgba(124, 58, 237, 0.6); }
   .t-magical .informacion-importante p { font-size: 18px; }
   .t-magical .informacion-importante h2 { font-size: 42px; }
@@ -1096,4 +1087,8 @@ body:has(.t-magical)::before {
   .t-magical .sello { font-size: 14px; }
   .t-magical .prev-btn { left: 100px; }
   .t-magical .next-btn { right: 100px; }
+}
+
+.t-magical #despedida {
+  width: 100%;
 }

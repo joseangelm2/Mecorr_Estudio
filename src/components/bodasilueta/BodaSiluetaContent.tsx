@@ -7,6 +7,7 @@ import DressCodePalette from "@/components/DressCodePalette";
 import BodaSiluetaRSVP from "./BodaSiluetaRSVP";
 import { decoracionBoda } from "@/lib/bodasilueta-deco";
 import BodaSiluetaMarco from "./BodaSiluetaMarco";
+import MecorrFooter from '@/components/MecorrFooter'
 
 const IMG = "/images/bodasilueta";
 
@@ -95,7 +96,6 @@ export default function BodaSiluetaContent({ project }: Props) {
   const [copied, setCopied] = useState(false);
   const [accountVisible, setAccountVisible] = useState(false);
   const extra = project.extra_config ?? {};
-  const year = new Date(project.event_date).getFullYear();
   const accountLabel = project.gift_registry?.bankAccountType === "tarjeta" ? "TARJETA" : "CLABE";
 
   // Familias: padres de la novia (parent_names), padres del novio y padrinos.
@@ -440,7 +440,7 @@ export default function BodaSiluetaContent({ project }: Props) {
       </div>
 
       {footerText && <p className="bs-text" style={{ textAlign: "center", padding: "16px 24px" }}>{footerText}</p>}
-      <div className="bs-footer">MeCorr Estudio · {year}</div>
+      <MecorrFooter bg="var(--bs-dark, #a4717a)" />
     </main>
   );
 }

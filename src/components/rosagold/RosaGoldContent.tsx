@@ -6,6 +6,7 @@ import { getRsvpContacts, getRsvpEmail } from "@/lib/rsvp";
 import DressCodePalette from "@/components/DressCodePalette";
 import RosaGoldCarousel from "./RosaGoldCarousel";
 import RosaGoldRSVP from "./RosaGoldRSVP";
+import MecorrFooter from '@/components/MecorrFooter'
 
 function RosaGoldCountdown({ eventDate }: { eventDate: string }) {
   const [t, setT] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
@@ -350,7 +351,7 @@ export default function RosaGoldContent({ project }: Props) {
         </div>
       </section>
 
-      <div className="rg-footer">© MeCorr Estudio</div>
+      <MecorrFooter bg="#b0ae97" />
     </div>
   );
 }

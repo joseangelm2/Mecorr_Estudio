@@ -8,6 +8,14 @@ interface Props {
   project: Project
 }
 
+const STORES: Record<string, { icon: string; label: string }> = {
+  liverpool: { icon: "/images/magical/liverpool.png", label: "Liverpool" },
+  amazon: { icon: "/images/elegance/amazon.svg", label: "Amazon" },
+  palacio: { icon: "/images/elegance/palacio.svg", label: "El Palacio de Hierro" },
+  sears: { icon: "/images/elegance/sears.svg", label: "Sears" },
+  generic: { icon: "/images/elegance/mesa_regalos.png", label: "Mesa de regalos" },
+};
+
 export default function MagicalGifts({ project }: Props) {
   const mensajeRef = useRef<HTMLTextAreaElement>(null);
   const [visible, setVisible] = useState(false);
@@ -27,6 +35,8 @@ export default function MagicalGifts({ project }: Props) {
     });
   }
 
+  const giftStore = project.gift_registry?.giftStore ?? "liverpool";
+  const store = STORES[giftStore] ?? STORES.liverpool;
   const hashtag = project.hashtag ?? "#XVMagical";
   const accountLabel = project.gift_registry?.bankAccountType === "tarjeta" ? "TARJETA" : "CLABE";
   const hashtagClean = hashtag.replace("#", "");
@@ -92,7 +102,7 @@ export default function MagicalGifts({ project }: Props) {
             <p className="texto">Valoro enormemente tu compañía por encima de cualquier obsequio.</p>
           </div>
           <div className="liverpool-container">
-            <img src="/images/magical/liverpool.png" alt="Liverpool" />
+            <img src={store.icon} alt={store.label} className={giftStore === "liverpool" ? undefined : "logo-tienda"} />
             <a
               className="button"
               href={project.gift_registry.liverpoolLink}

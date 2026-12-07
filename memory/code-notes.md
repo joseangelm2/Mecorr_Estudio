@@ -118,3 +118,13 @@ Ajuste (mismo día): el PDF ya no viaja en base64; la pantalla final (`RegistroD
 
 ### [2026-12-04] orquestador — Boda Sobre: letra más grande en familias
 - `.bs-familias-frase` y `.bs-familia-titulo` en `bodasobre.css`. Ojo: Turbopack sirvió CSS viejo hasta borrar `.next/dev`.
+
+### [2026-12-07] orquestador — Magical: hero, información importante, íconos
+- "Información Importante" usa `important_info_text` (ya no `dress_code.notes`).
+- `.foto` centrada con margin auto. Pendiente: faltan `luna.png`, `separador.png`, `destello.png` en public/images/magical (404).
+- Magical: el logo de la mesa de regalos sigue `gift_registry.giftStore` (logos oscuros sobre fondo blanco, `.logo-tienda`).
+- Magical: el pie "MeCorr Estudio" ya no lleva el ícono de Facebook; enlaza a https://www.invitaxv.lol.
+
+### [2026-12-07] orquestador — Pie "MeCorr Estudio" común
+- `src/components/MecorrFooter.tsx`: enlaza a https://www.invitaxv.lol, sin ícono; recibe la variable de color del tema y calcula texto blanco/negro. Toda plantilla nueva debe incluirlo.
+- Estilos en línea a propósito: los resets de cada plantilla anulan las utilidades de Tailwind.

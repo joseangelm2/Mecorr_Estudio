@@ -9,6 +9,7 @@ import { VESTIMENTA_IMAGEN_DEFAULT, VESTIMENTA_PALETA_DEFAULT } from "@/lib/boda
 import BodaSobreRSVP from "./BodaSobreRSVP";
 import { decoracionBoda } from "@/lib/bodasobre-deco";
 import BodaSobreMarco from "./BodaSobreMarco";
+import MecorrFooter from '@/components/MecorrFooter'
 
 const IMG = "/images/bodasobre";
 
@@ -97,7 +98,6 @@ export default function BodaSobreContent({ project }: Props) {
   const [copied, setCopied] = useState(false);
   const [accountVisible, setAccountVisible] = useState(false);
   const extra = project.extra_config ?? {};
-  const year = new Date(project.event_date).getFullYear();
   const accountLabel = project.gift_registry?.bankAccountType === "tarjeta" ? "TARJETA" : "CLABE";
 
   // Familias: padres de la novia (parent_names), padres del novio y padrinos.
@@ -473,7 +473,7 @@ export default function BodaSobreContent({ project }: Props) {
       </div>
 
       {footerText && <p className="bs-text" style={{ textAlign: "center", padding: "16px 24px" }}>{footerText}</p>}
-      <div className="bs-footer">MeCorr Estudio · {year}</div>
+      <MecorrFooter bg="var(--bs-dark, #7d6b4c)" />
     </main>
   );
 }
