@@ -4,6 +4,10 @@ import { useEffect } from "react";
 
 export default function MagicalScrollInit() {
   useEffect(() => {
+    // Al recargar (F5) se empieza arriba, no donde se quedó el visitante.
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    window.scrollTo({ top: 0, behavior: "instant" });
+
     const classMap: Record<string, string> = {
       "show-p-y": "active-p-y",
       "show-n-x": "active-n-x",
