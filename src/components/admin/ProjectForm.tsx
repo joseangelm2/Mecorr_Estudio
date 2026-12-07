@@ -747,7 +747,7 @@ export default function ProjectForm({ project }: Props) {
           <Field title="Fecha resaltada en confirmación">
             <input type="date" value={form.confirmation_highlight_date} onChange={e => set('confirmation_highlight_date', e.target.value)} className={input} />
           </Field>
-          {form.template === 'zafiro' && (
+          {(form.template === 'zafiro' || form.template === 'magical') && (
             <Field title="Información importante">
               <textarea value={form.important_info_text} onChange={e => set('important_info_text', e.target.value)} className={input} rows={2} placeholder="Texto para la sección 'Información Importante' (déjalo vacío para ocultarla)" />
             </Field>
@@ -978,13 +978,15 @@ export default function ProjectForm({ project }: Props) {
               <div className="flex gap-3 items-center">
                 {item.icon && item.icon.length <= 4 ? (
                   <span className="w-12 h-12 rounded-xl border border-gray-200 bg-white flex items-center justify-center text-2xl shrink-0">{item.icon}</span>
-                ) : item.icon?.startsWith('http') ? (
+                ) : item.icon?.startsWith('http') || item.icon?.startsWith('/') ? (
                   <img src={item.icon} alt="" className="w-12 h-12 rounded-xl border border-gray-200 object-contain bg-white shrink-0" />
                 ) : null}
                 <input type="text" value={item.icon} onChange={e => setItineraryItem(i, 'icon', e.target.value)} className={input} placeholder="⛪ Emoji o URL del ícono" />
               </div>
-              {project?.id && (
+              {project?.id ? (
                 <MediaUploader sizeHint="Cuadrada · 400 × 400 px, PNG con transparencia" projectId={project.id} bucket="invitation-media" onUploadComplete={url => setItineraryItem(i, 'icon', url)} label="Subir ícono personalizado" />
+              ) : (
+                <p className="text-sm text-amber-600 bg-amber-50 border border-amber-200 rounded-xl px-4 py-3">Guarda el proyecto primero para poder subir un ícono.</p>
               )}
             </div>
           ))}

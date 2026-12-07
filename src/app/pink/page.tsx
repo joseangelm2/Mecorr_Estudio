@@ -17,6 +17,7 @@ import {
 } from "@/components/pink";
 import DemoFloatingControls from "@/components/DemoFloatingControls";
 import { NAV_PINK_ZAFIRO } from "@/lib/demo-nav";
+import MecorrFooter from '@/components/MecorrFooter'
 
 const DEMO_PROJECT = demoProjectFor("pink");
 
@@ -77,6 +78,7 @@ export default function PinkPage() {
           <img src="/images/pink/base/v2.png" style={{ width: "40%", marginBottom: "-8%" }} alt="" />
         </div>
         <div className="despedida">¡Te Esperamos!</div>
+        <MecorrFooter bg="#c48602" />
       </div>
     </div>
   );

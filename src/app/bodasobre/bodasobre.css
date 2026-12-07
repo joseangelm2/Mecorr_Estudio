@@ -538,16 +538,6 @@ body:has(.t-bodasobre) {
    FOOTER
    ====================================== */
 
-.t-bodasobre .bs-footer {
-  background: var(--bs-dark, #a4717a);
-  padding: 20px;
-  text-align: center;
-  color: rgba(255, 255, 255, 0.8);
-  font-size: 12px;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-}
-
 /* ======================================
    SCROLL ANIMATIONS
    ====================================== */

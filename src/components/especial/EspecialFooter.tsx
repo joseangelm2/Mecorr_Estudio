@@ -1,4 +1,5 @@
 import type { Project } from '@/types/invitation'
+import MecorrFooter from '@/components/MecorrFooter'
 
 interface Props {
   project: Project
@@ -10,6 +11,7 @@ export default function EspecialFooter({ project }: Props) {
   const finalPhoto = (project.extra_config?.final_photo_url as string) || ''
 
   return (
+    <>
     <section
       id="despedida"
       className="padding-final text-center bg-img bg-overlay-contador"
@@ -33,5 +35,7 @@ export default function EspecialFooter({ project }: Props) {
         </div>
       </div>
     </section>
+    <MecorrFooter bg="var(--inv-primary-dark, #5c4a2a)" />
+    </>
   )
 }

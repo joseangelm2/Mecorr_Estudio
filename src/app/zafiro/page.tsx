@@ -17,6 +17,7 @@ import {
 } from "@/components/zafiro";
 import DemoFloatingControls from "@/components/DemoFloatingControls";
 import { NAV_PINK_ZAFIRO } from "@/lib/demo-nav";
+import MecorrFooter from '@/components/MecorrFooter'
 
 const DEMO_PROJECT = demoProjectFor("zafiro");
 
@@ -100,6 +101,7 @@ export default function ZafiroPage() {
           </div>
         )}
         <div className="despedida">¡Te Esperamos!</div>
+        <MecorrFooter bg="var(--color-principal, #b08968)" />
       </div>
     </div>
   );

@@ -5,6 +5,7 @@ import type { Project } from "@/types/invitation";
 import { getRsvpContacts, getRsvpEmail } from "@/lib/rsvp";
 import DressCodePalette from "@/components/DressCodePalette";
 import SelloRosaRSVP from "./SelloRosaRSVP";
+import MecorrFooter from '@/components/MecorrFooter'
 
 interface Props {
   project: Project
@@ -55,7 +56,6 @@ export default function SelloRosaContent({ project }: Props) {
   const [accountVisible, setAccountVisible] = useState(false);
 
   const eventDate = new Date(project.event_date);
-  const year = eventDate.getFullYear();
 
   const nameParts = project.quinceanera_name.split(" ");
   const firstName = nameParts[0];
@@ -308,7 +308,7 @@ export default function SelloRosaContent({ project }: Props) {
         </section>
       </div>
 
-      <div className="sr-footer">MeCorr Estudio · {year}</div>
+      <MecorrFooter bg="#a4717a" />
     </main>
   );
 }

@@ -728,17 +728,6 @@ body:has(.t-love) {
    FOOTER
    ====================================== */
 
-.t-love .footer {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 2vw;
-  padding: 5vw;
-  color: #809eff;
-  text-decoration: none;
-  font-size: 3.5vw;
-}
-
 /* ======================================
    SCROLL ANIMATIONS
    ====================================== */

@@ -17,6 +17,7 @@ import {
 } from "@/components/pink";
 import FloatingMusicToggle from "@/components/FloatingMusicToggle";
 import FloatingSectionNav from "@/components/FloatingSectionNav";
+import MecorrFooter from '@/components/MecorrFooter'
 
 const PRIMARY = "#c48602";
 
@@ -93,6 +94,7 @@ export default function PinkTemplate({ project }: Props) {
           <img src="/images/pink/base/v2.png" style={{ width: "40%", marginBottom: "-8%" }} alt="" />
         </div>
         <div className="despedida">¡Te Esperamos!</div>
+        <MecorrFooter bg="#c48602" />
       </div>
     </div>
   );

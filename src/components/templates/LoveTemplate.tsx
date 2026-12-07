@@ -16,6 +16,7 @@ import {
 } from "@/components/love";
 import FloatingMusicToggle from "@/components/FloatingMusicToggle";
 import FloatingSectionNav from "@/components/FloatingSectionNav";
+import MecorrFooter from '@/components/MecorrFooter'
 
 const NAV_CANDIDATES = [
   { id: "portada", label: "Portada" },
@@ -81,6 +82,7 @@ export default function LoveTemplate({ project }: Props) {
         <section className="parallax-container parallax-5" />
         <LoveGifts project={project} />
         <LoveRSVP project={project} />
+        <MecorrFooter bg="#d50f12" />
       </main>
     </div>
   );

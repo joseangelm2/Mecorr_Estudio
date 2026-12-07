@@ -16,6 +16,7 @@ import {
 } from "@/components/love";
 import DemoFloatingControls from "@/components/DemoFloatingControls";
 import { NAV_LOVE } from "@/lib/demo-nav";
+import MecorrFooter from '@/components/MecorrFooter'
 
 const DEFAULT_PHOTOS = [
   "/images/love/foto1.jpg",
@@ -72,6 +73,7 @@ export default function LovePage() {
         />
         <LoveGifts project={DEMO_PROJECT} />
         <LoveRSVP project={DEMO_PROJECT} />
+        <MecorrFooter bg="#d50f12" />
       </main>
     </div>
   );
