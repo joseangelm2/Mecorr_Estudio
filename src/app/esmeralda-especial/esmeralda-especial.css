@@ -1102,3 +1102,6 @@ body:has(.t-esmeralda-especial)::after {
 @media (min-width: 1100px) {
   .t-esmeralda-especial .event-img { height: 90px; }
 }
+
+/* Buzón de deseos: texto y placeholder centrados */
+.t-esmeralda-especial .mensaje-buzon { text-align: center; }

@@ -4,6 +4,8 @@ import { useRef, useState } from "react";
 import Image from "next/image";
 import type { Project } from "@/types/invitation";
 import DressCodePalette from "@/components/DressCodePalette";
+import WishSendButton from "@/components/WishSendButton";
+import { showWishBox } from "@/lib/rsvp";
 
 interface Props {
   project: Project;
@@ -39,19 +41,11 @@ export default function ZafiroGifts({ project }: Props) {
   const messageRef = useRef<HTMLTextAreaElement>(null);
   const [copied, setCopied] = useState(false);
   const [visible, setVisible] = useState(false);
-  const phone = project.rsvp_phone ?? "";
   const accountLabel = project.gift_registry?.bankAccountType === "tarjeta" ? "TARJETA" : "CLABE";
   const giftStore = project.gift_registry?.giftStore ?? "liverpool";
   const storeIcon = STORE_ICONS[giftStore] ?? STORE_ICONS.liverpool;
   const storeLabel = STORE_LABELS[giftStore] ?? STORE_LABELS.liverpool;
   const storeIconSize = STORE_ICON_SIZE[giftStore] ?? STORE_ICON_SIZE.liverpool;
-
-  function sendWA(msg: string) {
-    window.open(
-      `https://api.whatsapp.com/send?phone=52${phone}&text=${encodeURIComponent(msg)}`,
-      "_self"
-    );
-  }
 
   function handleCopy() {
     const account = (project.gift_registry?.bankAccount ?? "").replace(/\s/g, "");
@@ -150,7 +144,8 @@ export default function ZafiroGifts({ project }: Props) {
       )}
 
       {/* Buzón de Deseos */}
-      <div id="whatsappLink" className="extra show-p-y">
+      {showWishBox(project) && (
+<div id="whatsappLink" className="extra show-p-y">
         <Image
           src="/images/zafiro/buzon.png"
           style={{ width: "25%", height: "auto", marginBottom: "3%", filter: "var(--zafiro-dark-filter)" }}
@@ -161,14 +156,9 @@ export default function ZafiroGifts({ project }: Props) {
         <h3>Buzón de Deseos</h3>
         <p className="texto" style={{ width: "90%" }}>Déjame un lindo mensaje por mis XV años:</p>
         <textarea className="mensaje" ref={messageRef} placeholder="Escribe tu mensaje aquí" />
-        <div
-          className="boton"
-          style={{ width: "30%" }}
-          onClick={() => sendWA(messageRef.current?.value ?? "")}
-        >
-          Enviar Mensaje
-        </div>
+        <WishSendButton project={project} prefix="52" target="_self" getMessage={() => messageRef.current?.value ?? ""} className="boton" style={{ width: "30%" }} />
       </div>
+      )}
 
       {/* Hashtag */}
       {project.show_instagram_album && project.hashtag && (

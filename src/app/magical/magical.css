@@ -1106,3 +1106,6 @@ body:has(.t-magical)::after {
   background-position: center;
   opacity: var(--mg-bg-opacity, 1);
 }
+
+/* Buzón de deseos: texto y placeholder centrados */
+.t-magical .mensaje-buzon { text-align: center; }

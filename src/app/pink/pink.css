@@ -544,3 +544,6 @@ html:has(.t-pink), body:has(.t-pink) {
   .t-pink .sello { font-size: 18px; width: 150px; height: 150px; }
   .t-pink .despedida { font-size: 60px; }
 }
+
+/* Buzón de deseos: texto y placeholder centrados */
+.t-pink .mensaje { text-align: center; }

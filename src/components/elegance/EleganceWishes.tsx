@@ -2,16 +2,12 @@
 
 import { useRef } from 'react'
 import AlbumQRCode from '@/components/AlbumQRCode'
-
-function sendWhatsApp(phone: string, message: string) {
-  window.open(
-    `https://api.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(message)}`,
-    '_self'
-  )
-}
+import WishSendButton from '@/components/WishSendButton'
+import { showWishBox } from '@/lib/rsvp'
+import type { Project } from '@/types/invitation'
 
 interface Props {
-  phone: string
+  project: Project
   hashtag: string
   mode?: 'instagram' | 'album'
   slug?: string
@@ -19,24 +15,20 @@ interface Props {
   showInstagramAlbum?: boolean
 }
 
-export default function EleganceWishes({ phone, hashtag, mode = 'instagram', slug, dressCodeNotes, showInstagramAlbum = true }: Props) {
+export default function EleganceWishes({ project, hashtag, mode = 'instagram', slug, dressCodeNotes, showInstagramAlbum = true }: Props) {
   const messageRef = useRef<HTMLTextAreaElement>(null)
 
   return (
     <>
-      <div id="whatsappLink" className="extra show-p-y">
+      {showWishBox(project) && (
+<div id="whatsappLink" className="extra show-p-y">
         <img src="/images/elegance/buzon.png" style={{ width: '25%', marginBottom: '3%' }} alt="Buzón" />
         <h3>Buzón de Deseos</h3>
         <p className="texto" style={{ width: '90%' }}>Déjame un lindo mensaje por mis XV años, recibo tus palabras con cariño en este buzón:</p>
         <textarea className="mensaje" ref={messageRef} placeholder="Escribe tu mensaje aquí" />
-        <div
-          className="boton"
-          style={{ width: '30%' }}
-          onClick={() => sendWhatsApp(phone, messageRef.current?.value ?? '')}
-        >
-          Enviar Mensaje
-        </div>
+        <WishSendButton project={project} target="_self" getMessage={() => messageRef.current?.value ?? ''} className="boton" style={{ width: '30%' }} />
       </div>
+      )}
 
       {showInstagramAlbum && (mode === 'album' && slug ? (
         <div className="extra show-p-y">

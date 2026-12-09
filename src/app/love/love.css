@@ -778,3 +778,6 @@ body:has(.t-love) {
   .t-love .texto { font-size: 2.5vw; }
   .t-love .button { font-size: 2vw; padding: 1.5vw 5vw; }
 }
+
+/* Buzón de deseos: texto y placeholder centrados */
+.t-love .mensaje { text-align: center; }

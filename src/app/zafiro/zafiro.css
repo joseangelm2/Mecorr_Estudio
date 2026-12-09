@@ -879,3 +879,6 @@ html:has(.t-zafiro), body:has(.t-zafiro) {
     font-size: 60px;
   }
 }
+
+/* Buzón de deseos: texto y placeholder centrados */
+.t-zafiro .mensaje { text-align: center; }

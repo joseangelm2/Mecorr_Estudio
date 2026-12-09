@@ -141,3 +141,8 @@ Ajuste (mismo día): el PDF ya no viaja en base64; la pantalla final (`RegistroD
 - `src/lib/magical-themes.ts`: 6 paletas + color personalizado + ajustes sueltos. Variables `--mg-*` (con respaldo = diseño original) que consume magical.css.
 - extra_config: custom_color, titulos_color, texto_color, fondo_color, boton_color, boton_texto_color, background_url, bg_opacity.
 - Los números/etiquetas de la cuenta regresiva quedan fijos: van sobre el listón crema.
+
+### [2026-12-08] [coder] — Buzón de deseos: toggle + selector de WhatsApp
+- `extra_config.show_buzon` (solo se guarda si es `false`); `showWishBox(project)` en src/lib/rsvp.ts = toggle activo Y hay al menos un teléfono (`getAllRsvpContacts`: principal + adicionales).
+- `src/components/WishSendButton.tsx`: 1 contacto → abre WhatsApp directo; >1 → selector "Elige a quién enviar" + "Volver" (igual que confirmación). Aplicado en Magical, Esmeralda, Zafiro, Pink, Love, RosaGold, Elegance (prefijo "52" se conserva por plantilla).
+- Trampa: al envolver secciones con `{cond && (...)}` en JSX, si hay `<CutLine />` + `<section>` hermanos hace falta fragmento.

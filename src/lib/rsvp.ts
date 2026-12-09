@@ -37,3 +37,8 @@ export function formatRsvpDate(value: string): string {
     timeZone: "UTC",
   });
 }
+
+/** El buzón de deseos se muestra si no se apagó en el admin y hay a qué número enviar. */
+export function showWishBox(project: Project): boolean {
+  return project.extra_config?.show_buzon !== false && getAllRsvpContacts(project).length > 0;
+}

@@ -3,6 +3,8 @@
 import { useRef, useState } from "react";
 import type { Project } from "@/types/invitation";
 import DressCodePalette from "@/components/DressCodePalette";
+import WishSendButton from "@/components/WishSendButton";
+import { showWishBox } from "@/lib/rsvp";
 
 interface Props {
   project: Project;
@@ -32,7 +34,6 @@ export default function EsmeraldaGifts({ project }: Props) {
   const messageRef = useRef<HTMLTextAreaElement>(null);
   const [copied, setCopied] = useState(false);
   const [visible, setVisible] = useState(false);
-  const phone = project.rsvp_phone ?? "";
   const accountLabel = project.gift_registry?.bankAccountType === "tarjeta" ? "TARJETA" : "CLABE";
   const giftStore = project.gift_registry?.giftStore ?? "liverpool";
   const storeLabel = STORE_LABELS[giftStore] ?? "Liverpool";
@@ -63,12 +64,6 @@ export default function EsmeraldaGifts({ project }: Props) {
   const iconoMesaRegalos = (project.extra_config?.icono_mesa_regalos_url as string) || "/images/esmeralda/mesa_regalos.png";
   const iconoBuzon = (project.extra_config?.icono_buzon_url as string) || "/images/esmeralda/buzon.png";
   const iconoInstagram = (project.extra_config?.icono_instagram_url as string) || "/images/esmeralda/instagram.png";
-
-  function enviarMensaje() {
-    const msg = messageRef.current?.value ?? "";
-    const url = `https://api.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(msg)}`;
-    window.open(url, "_blank");
-  }
 
   function handleCopy() {
     const account = (project.gift_registry?.bankAccount ?? "").replace(/\s/g, "");
@@ -185,6 +180,8 @@ export default function EsmeraldaGifts({ project }: Props) {
       )}
 
       {/* Buzón de Deseos */}
+      {showWishBox(project) && (
+        <>
       <CutLine />
       <section className="gift-container show-p-y no-print" style={{ marginTop: "4vw" }}>
         <h2>Buzón de Deseos</h2>
@@ -199,11 +196,11 @@ export default function EsmeraldaGifts({ project }: Props) {
             ref={messageRef}
             placeholder="Escribe tu mensaje aquí"
           />
-          <div className="button" onClick={enviarMensaje}>
-            Enviar Mensaje
-          </div>
+          <WishSendButton project={project} getMessage={() => messageRef.current?.value ?? ""} className="button" />
         </div>
       </section>
+        </>
+      )}
 
       {/* Hashtag Instagram */}
       {project.show_instagram_album && project.hashtag && (

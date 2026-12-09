@@ -1053,3 +1053,6 @@ body:has(.t-esmeralda) {
   .t-esmeralda .prev-btn { left: 100px; }
   .t-esmeralda .next-btn { right: 100px; }
 }
+
+/* Buzón de deseos: texto y placeholder centrados */
+.t-esmeralda .mensaje-buzon { text-align: center; }

@@ -48,6 +48,7 @@ export interface ProjectFormData {
   video_youtube_id: string
   video_url: string
   show_lluvia_sobres: boolean
+  show_buzon: boolean
   lluvia_sobres_text: string
   show_datos_bancarios: boolean
   datos_bancarios_text: string
@@ -255,6 +256,7 @@ async function formDataToProject(data: ProjectFormData) {
       ...(data.esmeralda_separador_url  ? { separador_url:  data.esmeralda_separador_url  } : {}),
       ...(data.esmeralda_banda_url      ? { banda_url:      data.esmeralda_banda_url      } : {}),
       ...(data.esmeralda_numero_url     ? { numero_url:     data.esmeralda_numero_url     } : {}),
+      ...(data.show_buzon === false ? { show_buzon: false } : {}),
       ...(data.esmeralda_mis_xv_text    ? { mis_xv_text:    data.esmeralda_mis_xv_text    } : {}),
       ...(data.esmeralda_mis_xv_mode === 'imagen' ? { mis_xv_mode: 'imagen' } : {}),
       ...(data.esmeralda_mis_xv_image_url ? { mis_xv_image_url: data.esmeralda_mis_xv_image_url } : {}),
