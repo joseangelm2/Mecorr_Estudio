@@ -10,6 +10,7 @@ import { ELEGANCE_THEMES } from '@/lib/elegance-themes'
 import { ESMERALDA_THEMES } from '@/lib/esmeralda-themes'
 import { BODA_THEMES } from '@/lib/bodasilueta-themes'
 import { BODASOBRE_THEMES } from '@/lib/bodasobre-themes'
+import { MAGICAL_THEMES } from '@/lib/magical-themes'
 import { VESTIMENTA_IMAGEN_DEFAULT, VESTIMENTA_PALETA_DEFAULT } from '@/lib/bodasobre-vestimenta'
 import { ESPECIAL_THEMES } from '@/lib/especial-themes'
 import { ZAFIRO_THEMES } from '@/lib/zafiro-themes'
@@ -110,7 +111,7 @@ function toFormData(project?: Project): ProjectFormData {
       esmeralda_mis_xv_image_url: '',
       esmeralda_titulos_color: '',
       esmeralda_titulo_fuente: 'carattere',
-      esmeralda_boton_texto_color: '',
+      esmeralda_boton_texto_color: '', magical_texto_color: '', magical_fondo_color: '', magical_boton_color: '',
       esmeralda_reloj_url: '',
       esmeralda_aro_url: '',
       esmeralda_aro_gif_url: '',
@@ -216,6 +217,9 @@ function toFormData(project?: Project): ProjectFormData {
     esmeralda_titulos_color: (project.extra_config?.titulos_color as string) ?? '',
     esmeralda_titulo_fuente: (project.extra_config?.titulo_fuente as string) ?? 'carattere',
     esmeralda_boton_texto_color: (project.extra_config?.boton_texto_color as string) ?? '',
+    magical_texto_color: (project.extra_config?.texto_color as string) ?? '',
+    magical_fondo_color: (project.extra_config?.fondo_color as string) ?? '',
+    magical_boton_color: (project.extra_config?.boton_color as string) ?? '',
     esmeralda_reloj_url: (project.extra_config?.reloj_url as string) ?? '',
     esmeralda_aro_url: (project.extra_config?.aro_url as string) ?? '',
     esmeralda_aro_gif_url: (project.extra_config?.aro_gif_url as string) ?? '',
@@ -513,7 +517,7 @@ export default function ProjectForm({ project }: Props) {
                       if (!form.dress_palette.length) { set('dress_palette', VESTIMENTA_PALETA_DEFAULT); set('show_dress_palette', true) }
                       if (!form.dress_code_image_url) set('dress_code_image_url', VESTIMENTA_IMAGEN_DEFAULT)
                     }
-                    const temasDe = t.value === 'bodasobre' ? BODASOBRE_THEMES : t.value === 'bodasilueta' ? BODA_THEMES : null
+                    const temasDe = t.value === 'bodasobre' ? BODASOBRE_THEMES : t.value === 'bodasilueta' ? BODA_THEMES : t.value === 'magical' ? MAGICAL_THEMES : null
                     if (temasDe && form.color_theme !== 'custom' && !temasDe.some(th => th.id === form.color_theme)) set('color_theme', temasDe[0].id)
                   }}
                   className={`flex flex-col items-center gap-2 p-3.5 rounded-xl border-2 text-center transition-all ${
@@ -529,13 +533,14 @@ export default function ProjectForm({ project }: Props) {
             </div>
           </Field>
 
-          {(form.template === 'sobre' || form.template === 'elegance' || form.template === 'especial' || form.template === 'zafiro' || form.template === 'esmeralda' || form.template === 'esmeralda-especial' || esBoda) && (
+          {(form.template === 'sobre' || form.template === 'elegance' || form.template === 'especial' || form.template === 'zafiro' || form.template === 'esmeralda' || form.template === 'esmeralda-especial' || form.template === 'magical' || esBoda) && (
             <Field title="Paleta de color">
               <div className="flex flex-wrap gap-4">
                 {(
                   form.template === 'sobre' ? THEMES :
                   form.template === 'especial' ? ESPECIAL_THEMES :
                   form.template === 'zafiro' ? ZAFIRO_THEMES :
+                  form.template === 'magical' ? MAGICAL_THEMES :
                   esBoda ? temasBoda :
                   (form.template === 'esmeralda' || form.template === 'esmeralda-especial') ? ESMERALDA_THEMES :
                   ELEGANCE_THEMES
@@ -558,7 +563,7 @@ export default function ProjectForm({ project }: Props) {
                     <span className={`text-xs font-medium ${form.color_theme === theme.id ? 'text-rose-500' : 'text-gray-400'}`}>{theme.label}</span>
                   </button>
                 ))}
-                {(form.template === 'elegance' || form.template === 'especial' || form.template === 'zafiro' || form.template === 'esmeralda-especial' || esBoda) && (
+                {(form.template === 'elegance' || form.template === 'especial' || form.template === 'zafiro' || form.template === 'esmeralda-especial' || form.template === 'magical' || esBoda) && (
                   <div className="flex flex-col items-center gap-2">
                     <label
                       className="w-10 h-10 rounded-full border-4 cursor-pointer transition-all relative overflow-hidden block"
@@ -578,6 +583,41 @@ export default function ProjectForm({ project }: Props) {
                     </label>
                     <span className={`text-xs font-medium ${form.color_theme === 'custom' ? 'text-rose-500' : 'text-gray-400'}`}>Personalizado</span>
                   </div>
+                )}
+                {form.template === 'magical' && (
+                  <>
+                    {([
+                      { key: 'esmeralda_titulos_color' as const, title: 'Títulos y nombre', fallback: '#d4af37' },
+                      { key: 'magical_texto_color' as const, title: 'Textos', fallback: '#f0e6ff' },
+                      { key: 'magical_fondo_color' as const, title: 'Fondo', fallback: '#0a0418' },
+                      { key: 'magical_boton_color' as const, title: 'Botones', fallback: '#d4af37' },
+                      { key: 'esmeralda_boton_texto_color' as const, title: 'Texto de botones', fallback: '#0a0418' },
+                    ]).map(({ key, title, fallback }) => (
+                      <div key={key} className="flex flex-col items-center gap-2">
+                        <label
+                          className="w-10 h-10 rounded-full border-4 cursor-pointer transition-all relative overflow-hidden block"
+                          style={{
+                            background: form[key] || 'repeating-conic-gradient(#e5e7eb 0% 25%, white 0% 50%) 50% / 10px 10px',
+                            borderColor: form[key] ? '#f43f5e' : '#e5e7eb',
+                          }}
+                          title={title}
+                        >
+                          <input
+                            type="color"
+                            value={form[key] || fallback}
+                            onChange={e => set(key, e.target.value)}
+                            className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                          />
+                        </label>
+                        <span className={`text-xs font-medium ${form[key] ? 'text-rose-500' : 'text-gray-400'}`}>{title}</span>
+                        {form[key] && (
+                          <button type="button" onClick={() => set(key, '')} className="text-xs text-gray-400 hover:text-rose-500">
+                            Quitar
+                          </button>
+                        )}
+                      </div>
+                    ))}
+                  </>
                 )}
                 {(form.template === 'esmeralda-especial' || esBoda) && (
                   <div className="flex flex-col items-center gap-2">
@@ -1017,6 +1057,29 @@ export default function ProjectForm({ project }: Props) {
             )}
             <input type="url" value={form.hero_photo_url} onChange={e => set('hero_photo_url', e.target.value)} className={input} placeholder="O pega una URL directamente..." />
           </SectionCard>
+
+          {form.template === 'magical' && (
+            <SectionCard title="Fondo de la invitación" description="Opcional: una imagen sobre el color de fondo. El color, los títulos, los textos y los botones se eligen en General › Paleta de color.">
+              {project?.id ? (
+                <MediaUploader sizeHint="Vertical · 1080 × 1920 px (9:16), cubre toda la pantalla" projectId={project.id} bucket="invitation-media" accept="image/*" onUploadComplete={url => set('especial_background_url', url)} label="Subir imagen de fondo" />
+              ) : (
+                <p className="text-sm text-amber-600 bg-amber-50 border border-amber-200 rounded-xl px-4 py-3">Guarda el proyecto primero para poder subir archivos.</p>
+              )}
+              {form.especial_background_url && (
+                <div className="relative rounded-xl overflow-hidden border border-gray-100">
+                  <img src={form.especial_background_url} alt="Fondo" className="w-full max-h-56 object-cover" />
+                  <button type="button" onClick={() => set('especial_background_url', '')} className="absolute top-2 right-2 w-7 h-7 rounded-full bg-black/50 text-white text-sm flex items-center justify-center hover:bg-black/70">✕</button>
+                </div>
+              )}
+              <input type="url" value={form.especial_background_url} onChange={e => set('especial_background_url', e.target.value)} className={input} placeholder="O pega una URL directamente..." />
+              <Field title="Opacidad de la imagen">
+                <div className="flex items-center gap-3">
+                  <input type="range" min={0} max={100} value={form.especial_bg_opacity} onChange={e => set('especial_bg_opacity', e.target.value)} className="flex-1" />
+                  <span className="text-sm text-gray-500 w-12 text-right">{form.especial_bg_opacity}%</span>
+                </div>
+              </Field>
+            </SectionCard>
+          )}
 
           {(form.template === 'sobre' || form.template === 'zafiro' || form.template === 'especial') && (
             <SectionCard title="Foto de cierre" description="Imagen del fondo en la última sección. Si no se define, se reutiliza la última foto del álbum o la foto de portada.">

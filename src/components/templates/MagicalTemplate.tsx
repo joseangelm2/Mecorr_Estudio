@@ -1,7 +1,7 @@
 'use client'
 
 import '@/app/magical/magical.css'
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect, useMemo } from 'react'
 import type { Project } from '@/types/invitation'
 import MagicalEnvelope from '@/components/magical/MagicalEnvelope'
 import MagicalHero from '@/components/magical/MagicalHero'
@@ -15,6 +15,7 @@ import MagicalRSVP from '@/components/magical/MagicalRSVP'
 import MagicalFooter from '@/components/magical/MagicalFooter'
 import MagicalDecorations from '@/components/magical/MagicalDecorations'
 import MagicalScrollInit from '@/components/magical/MagicalScrollInit'
+import { MAGICAL_THEMES, DEFAULT_MAGICAL_THEME, magicalThemeFromColor, magicalVars } from '@/lib/magical-themes'
 import FloatingMusicToggle from '@/components/FloatingMusicToggle'
 import FloatingSectionNav from '@/components/FloatingSectionNav'
 
@@ -51,6 +52,35 @@ export default function MagicalTemplate({ project }: Props) {
   const audioRef = useRef<HTMLAudioElement>(null)
 
   const photos = project.photos?.length ? project.photos : FALLBACK_PHOTOS
+
+  // Paleta (o color personalizado) y ajustes sueltos de títulos, textos, fondo y botones.
+  const extra = project.extra_config ?? {}
+  const customColor = (extra.custom_color as string) || ''
+  const titulos = (extra.titulos_color as string) || ''
+  const texto = (extra.texto_color as string) || ''
+  const fondo = (extra.fondo_color as string) || ''
+  const boton = (extra.boton_color as string) || ''
+  const botonTexto = (extra.boton_texto_color as string) || ''
+  const bgUrl = (extra.background_url as string) || ''
+  const bgOpacity = Number(extra.bg_opacity ?? 50) / 100
+  const vars = useMemo(() => {
+    const theme = project.color_theme === 'custom' && customColor
+      ? magicalThemeFromColor(customColor)
+      : MAGICAL_THEMES.find(t => t.id === project.color_theme) ?? DEFAULT_MAGICAL_THEME
+    const v = magicalVars(theme, { titulos, texto, fondo, boton, botonTexto })
+    if (bgUrl) {
+      v['--mg-bg-url'] = `url("${bgUrl}")`
+      v['--mg-bg-opacity'] = String(bgOpacity)
+    }
+    return v
+  }, [project.color_theme, customColor, titulos, texto, fondo, boton, botonTexto, bgUrl, bgOpacity])
+
+  // En :root para que también lo vean el <body> (fondo) y los botones flotantes.
+  useEffect(() => {
+    const root = document.documentElement
+    Object.entries(vars).forEach(([k, v]) => root.style.setProperty(k, v))
+    return () => { Object.keys(vars).forEach(k => root.style.removeProperty(k)) }
+  }, [vars])
 
   function handleOpen() {
     setEnvelopeOpen(true)

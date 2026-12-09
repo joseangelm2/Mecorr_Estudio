@@ -136,3 +136,8 @@ Ajuste (mismo día): el PDF ya no viaja en base64; la pantalla final (`RegistroD
 
 ### [2026-12-07] orquestador — Boda Sobre: nombres de familias más grandes
 - `.bs-familia-nombre`: clamp(13.5px, 4vw, 17px), peso 500.
+
+### [2026-12-08] orquestador — Magical: paleta y personalización desde el admin
+- `src/lib/magical-themes.ts`: 6 paletas + color personalizado + ajustes sueltos. Variables `--mg-*` (con respaldo = diseño original) que consume magical.css.
+- extra_config: custom_color, titulos_color, texto_color, fondo_color, boton_color, boton_texto_color, background_url, bg_opacity.
+- Los números/etiquetas de la cuenta regresiva quedan fijos: van sobre el listón crema.
