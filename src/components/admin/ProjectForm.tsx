@@ -71,7 +71,7 @@ function toFormData(project?: Project): ProjectFormData {
       color_theme: 'rosagold',
       invitation_text: '',
       show_video: false, video_youtube_id: '', video_url: '',
-      show_lluvia_sobres: false, lluvia_sobres_text: '',
+      show_lluvia_sobres: false, show_buzon: true, lluvia_sobres_text: '',
       show_datos_bancarios: false, datos_bancarios_text: '',
       show_itinerary: true,
       show_floating_controls: true,
@@ -261,6 +261,7 @@ function toFormData(project?: Project): ProjectFormData {
     video_youtube_id: project.video_youtube_id ?? '',
     video_url: project.video_url ?? '',
     show_lluvia_sobres: project.show_lluvia_sobres ?? false,
+    show_buzon: project.extra_config?.show_buzon !== false,
     lluvia_sobres_text: project.lluvia_sobres_text ?? '',
     show_datos_bancarios: project.show_datos_bancarios ?? false,
     datos_bancarios_text: project.datos_bancarios_text ?? '',
@@ -1449,6 +1450,17 @@ export default function ProjectForm({ project }: Props) {
                   </Field>
                 </div>
               )}
+            </div>
+
+            {/* Buzón de deseos */}
+            <div className="rounded-xl border border-gray-100 bg-gray-50/50 overflow-hidden">
+              <div className="flex items-center justify-between px-5 py-4">
+                <div>
+                  <p className="text-base font-semibold text-gray-800">Buzón de deseos</p>
+                  <p className="text-sm text-gray-400 mt-0.5">Se envía por WhatsApp al teléfono principal; si no hay, a los adicionales (si hay varios, el invitado elige)</p>
+                </div>
+                <Toggle checked={form.show_buzon} onChange={v => set('show_buzon', v)} label="Mostrar buzón de deseos" />
+              </div>
             </div>
 
             {/* Lluvia de sobres */}

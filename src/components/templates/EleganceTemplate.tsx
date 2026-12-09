@@ -150,7 +150,7 @@ export default function EleganceTemplate({ project }: Props) {
         )}
         {(project.extra_config?.photo_after_itinerary as string) && <GalleryPhoto src={project.extra_config.photo_after_itinerary as string} />}
         <div id="deseos">
-          <EleganceWishes phone={project.rsvp_phone ?? ''} hashtag={hashtag} mode={project.instagram_mode} slug={project.slug} dressCodeNotes={project.dress_code?.notes || undefined} showInstagramAlbum={project.show_instagram_album} />
+          <EleganceWishes project={project} hashtag={hashtag} mode={project.instagram_mode} slug={project.slug} dressCodeNotes={project.dress_code?.notes || undefined} showInstagramAlbum={project.show_instagram_album} />
         </div>
         <EleganceRSVP project={project} />
         {(project.extra_config?.photo_after_rsvp as string) && <GalleryPhoto src={project.extra_config.photo_after_rsvp as string} />}

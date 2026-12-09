@@ -833,3 +833,6 @@ body:has(.t-rosagold) {
    FOOTER
    ====================================== */
 
+
+/* Buzón de deseos: texto y placeholder centrados */
+.t-rosagold .rg-form-campo { text-align: center; }

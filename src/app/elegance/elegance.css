@@ -614,3 +614,6 @@ html:has(.t-elegance), body:has(.t-elegance) {
   .t-elegance .sello { font-size: 42px; width: 150px; height: 150px; }
   .t-elegance .despedida { font-size: 54px; }
 }
+
+/* Buzón de deseos: texto y placeholder centrados */
+.t-elegance .mensaje { text-align: center; }

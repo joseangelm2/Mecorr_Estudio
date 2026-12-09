@@ -3,6 +3,8 @@
 import { useRef, useState } from "react";
 import type { Project } from "@/types/invitation";
 import DressCodePalette from "@/components/DressCodePalette";
+import WishSendButton from "@/components/WishSendButton";
+import { showWishBox } from "@/lib/rsvp";
 
 interface Props {
   project: Project
@@ -20,12 +22,6 @@ export default function MagicalGifts({ project }: Props) {
   const mensajeRef = useRef<HTMLTextAreaElement>(null);
   const [visible, setVisible] = useState(false);
   const [copied, setCopied] = useState(false);
-
-  function enviarMensaje() {
-    const msg = mensajeRef.current?.value ?? "";
-    const url = `https://api.whatsapp.com/send?phone=52${project.rsvp_phone ?? ""}&text=${encodeURIComponent(msg)}`;
-    window.open(url, "_blank");
-  }
 
   function handleCopy() {
     const account = (project.gift_registry?.bankAccount ?? "").replace(/\s/g, "");
@@ -116,7 +112,8 @@ export default function MagicalGifts({ project }: Props) {
       )}
 
       {/* Buzón de Deseos */}
-      <section className="gift-container show-p-y no-print" style={{ marginTop: "8%" }}>
+      {showWishBox(project) && (
+<section className="gift-container show-p-y no-print" style={{ marginTop: "8%" }}>
         <h2>Buzón de Deseos</h2>
         <div className="cut-line" />
         <div className="gift-object-container">
@@ -129,11 +126,10 @@ export default function MagicalGifts({ project }: Props) {
             ref={mensajeRef}
             placeholder="Escribe tu mensaje aquí"
           />
-          <div className="button" onClick={enviarMensaje}>
-            Enviar Mensaje
-          </div>
+          <WishSendButton project={project} prefix="52" getMessage={() => mensajeRef.current?.value ?? ""} className="button" />
         </div>
       </section>
+)}
 
       {/* Hashtag Instagram */}
       {project.show_instagram_album && hashtag && (

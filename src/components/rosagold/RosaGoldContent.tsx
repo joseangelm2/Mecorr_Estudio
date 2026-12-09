@@ -2,11 +2,12 @@
 
 import { useState, useEffect, useRef } from "react";
 import type { Project } from "@/types/invitation";
-import { getRsvpContacts, getRsvpEmail } from "@/lib/rsvp";
+import { getRsvpContacts, getRsvpEmail, showWishBox } from "@/lib/rsvp";
 import DressCodePalette from "@/components/DressCodePalette";
 import RosaGoldCarousel from "./RosaGoldCarousel";
 import RosaGoldRSVP from "./RosaGoldRSVP";
 import MecorrFooter from '@/components/MecorrFooter'
+import WishSendButton from "@/components/WishSendButton";
 
 function RosaGoldCountdown({ eventDate }: { eventDate: string }) {
   const [t, setT] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
@@ -53,7 +54,6 @@ export default function RosaGoldContent({ project }: Props) {
 
   const events = project.itinerary.map((e) => ({ ...e, icon: e.icon || "misa.png" }));
 
-  const phone = project.rsvp_phone ?? "";
   const accountLabel = project.gift_registry?.bankAccountType === "tarjeta" ? "TARJETA" : "CLABE";
 
   function handleCopy() {
@@ -62,11 +62,6 @@ export default function RosaGoldContent({ project }: Props) {
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     });
-  }
-
-  function enviarMensaje() {
-    const msg = mensajeRef.current?.value ?? "";
-    window.open(`https://api.whatsapp.com/send?phone=52${phone}&text=${encodeURIComponent(msg)}`, "_blank");
   }
 
   return (
@@ -308,7 +303,8 @@ export default function RosaGoldContent({ project }: Props) {
       )}
 
       {/* BUZÓN DE DESEOS */}
-      <section id="deseos" className="rg-cuando-donde" style={{ paddingTop: "30px" }}>
+      {showWishBox(project) && (
+<section id="deseos" className="rg-cuando-donde" style={{ paddingTop: "30px" }}>
         <div className="rg-announcement anim-up">Buzón de Deseos</div>
         <hr style={{ width: "230px", margin: "8px auto", border: "none", borderTop: "1px solid #ce9e5f" }} />
         <div className="esp-peq" />
@@ -317,10 +313,11 @@ export default function RosaGoldContent({ project }: Props) {
         <div style={{ maxWidth: "400px", margin: "0 auto", paddingBottom: "20px" }}>
           <textarea ref={mensajeRef} className="rg-form-campo" rows={4} placeholder="Escribe tu mensaje aquí..." style={{ marginBottom: "10px" }} />
           <div style={{ textAlign: "center" }}>
-            <button onClick={enviarMensaje} className="rg-btn-form">Enviar Mensaje</button>
+            <WishSendButton project={project} prefix="52" as="button" textClassName="rg-text" getMessage={() => mensajeRef.current?.value ?? ""} className="rg-btn-form" />
           </div>
         </div>
       </section>
+)}
 
       {/* CONFIRMACIÓN */}
       <section id="confirmar" className="rg-confirmacion">

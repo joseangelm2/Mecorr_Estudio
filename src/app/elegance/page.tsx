@@ -204,7 +204,7 @@ export default function ElegancePage() {
         {project.show_itinerary && project.itinerary.length > 0 && <GalleryPhoto src={photos[4]} />}
         {project.show_itinerary && project.itinerary.length > 0 && <div id="itinerario"><EleganceItinerary project={project} /></div>}
         <GalleryPhoto src={photos[5]} />
-        <div id="deseos"><EleganceWishes phone={project.rsvp_phone ?? ''} hashtag={hashtag} dressCodeNotes={project.dress_code?.notes || undefined} /></div>
+        <div id="deseos"><EleganceWishes project={project} hashtag={hashtag} dressCodeNotes={project.dress_code?.notes || undefined} /></div>
         <EleganceRSVP project={project} />
         <GalleryPhoto src={photos[6]} />
         <div id="despedida"><EleganceFooter /></div>

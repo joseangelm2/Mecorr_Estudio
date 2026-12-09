@@ -48,3 +48,4 @@
 - [2026-12-07] code-notes: Magical, frase centrada, scroll al inicio e imágenes faltantes
 - [2026-12-07] code-notes: Boda Sobre, nombres de padres y padrinos más grandes
 - [2026-12-08] code-notes: Magical, paleta y colores personalizables desde el admin
+- [2026-12-08] code-notes: Buzón de deseos con toggle y selector de WhatsApp (todas las plantillas)

@@ -3,6 +3,8 @@
 import { useRef, useState } from "react";
 import type { Project } from "@/types/invitation";
 import DressCodePalette from "@/components/DressCodePalette";
+import WishSendButton from "@/components/WishSendButton";
+import { showWishBox } from "@/lib/rsvp";
 
 interface Props {
   project: Project;
@@ -12,16 +14,7 @@ export default function LoveGifts({ project }: Props) {
   const mensajeRef = useRef<HTMLTextAreaElement>(null);
   const [copied, setCopied] = useState(false);
   const [visible, setVisible] = useState(false);
-  const phone = project.rsvp_phone ?? "";
   const accountLabel = project.gift_registry?.bankAccountType === "tarjeta" ? "TARJETA" : "CLABE";
-
-  function enviarMensaje() {
-    const msg = mensajeRef.current?.value ?? "";
-    window.open(
-      `https://api.whatsapp.com/send?phone=52${phone}&text=${encodeURIComponent(msg)}`,
-      "_blank"
-    );
-  }
 
   function copiarCuenta() {
     const account = (project.gift_registry?.bankAccount ?? "").replace(/\s/g, "");
@@ -124,7 +117,8 @@ export default function LoveGifts({ project }: Props) {
         )}
 
         {/* Buzón de Deseos */}
-        <section className="gift-container show-p-y" style={{ marginTop: "8%" }}>
+        {showWishBox(project) && (
+<section className="gift-container show-p-y" style={{ marginTop: "8%" }}>
           <h2 className="subtitulo">Buzón de Deseos</h2>
           <img src="/images/love/9_separador.png" className="separador" alt="" />
           <div className="gift-object-container">
@@ -133,11 +127,10 @@ export default function LoveGifts({ project }: Props) {
               Si quieres dejarme un lindo mensaje por mis XV, puedes hacerlo aquí:
             </p>
             <textarea ref={mensajeRef} className="mensaje" placeholder="Escribe tu mensaje aquí" />
-            <button className="button" style={{ width: "60%" }} onClick={enviarMensaje}>
-              Enviar Mensaje
-            </button>
+            <WishSendButton project={project} prefix="52" as="button" getMessage={() => mensajeRef.current?.value ?? ""} className="button" style={{ width: "60%" }} />
           </div>
         </section>
+)}
 
         {/* Hashtag Instagram */}
         {project.show_instagram_album && project.hashtag && (
