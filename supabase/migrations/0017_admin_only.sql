@@ -56,6 +56,12 @@ CREATE POLICY "admin_manage_invitation_media" ON storage.objects FOR ALL
   USING (bucket_id IN ('invitation-media', 'invitation-audio') AND public.is_admin())
   WITH CHECK (bucket_id IN ('invitation-media', 'invitation-audio') AND public.is_admin());
 
+-- Políticas creadas a mano en producción: dejaban subir y borrar a cualquier sesión.
+DROP POLICY IF EXISTS "Admin upload" ON storage.objects;
+DROP POLICY IF EXISTS "Admin delete" ON storage.objects;
+DROP POLICY IF EXISTS "invitation-audio admin upload" ON storage.objects;
+DROP POLICY IF EXISTS "invitation-audio admin delete" ON storage.objects;
+
 DROP POLICY IF EXISTS "admin_manage_client_uploads" ON storage.objects;
 CREATE POLICY "admin_manage_client_uploads" ON storage.objects FOR ALL
   USING (bucket_id = 'client-uploads' AND public.is_admin())
