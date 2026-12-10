@@ -4,6 +4,10 @@ import ProjectForm from '@/components/admin/ProjectForm'
 import Link from 'next/link'
 import { ClientLinkPanel } from '@/components/admin/ClientLinkPanel'
 import type { ClientLinkRow } from '@/lib/registro/link'
+import { ProtectedLinksPanel } from '@/components/admin/ProtectedLinksPanel'
+import type { LinkAdminRow } from '@/app/admin/protected-link-actions'
+import { createServiceClient } from '@/lib/supabase/service'
+import { headers } from 'next/headers'
 import type { Project } from '@/types/invitation'
 
 interface Props {
@@ -30,6 +34,16 @@ export default async function EditProjectPage({ params }: Props) {
     .eq('project_id', id)
     .maybeSingle()
 
+  // Sin acceso para `authenticated`: se lee con service role tras confirmar la sesión.
+  const { data: session } = await supabase.auth.getUser()
+  const { data: protection } = session.user
+    ? await createServiceClient().from('project_link_admin').select('enabled, token').eq('project_id', id).maybeSingle()
+    : { data: null }
+  const h = await headers()
+  const baseUrl =
+    (process.env.NEXT_PUBLIC_APP_URL ?? '').replace(/\/+$/, '') ||
+    `${h.get('x-forwarded-proto') ?? 'http'}://${h.get('host')}`
+
   return (
     <div className="p-4 md:p-8 max-w-3xl">
       <div className="flex items-center gap-2 mb-6 text-sm">
@@ -38,6 +52,7 @@ export default async function EditProjectPage({ params }: Props) {
         <span className="text-gray-700 font-medium">{project.quinceanera_name}</span>
       </div>
       <ClientLinkPanel projectId={project.id} clientName={project.quinceanera_name} initial={(linkData as ClientLinkRow | null) ?? null} music={(project.extra_config?.musica_sugerida as { cancion: string; enlace: string } | undefined) ?? null} />
+      <ProtectedLinksPanel projectId={project.id} clientName={project.quinceanera_name} baseUrl={baseUrl} initial={(protection as LinkAdminRow | null) ?? null} />
       <div className="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm">
         <div className="mb-6 pb-5 border-b border-gray-100 flex items-start justify-between">
           <div>
