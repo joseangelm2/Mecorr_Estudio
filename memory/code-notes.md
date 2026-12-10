@@ -152,4 +152,4 @@ Ajuste (mismo día): el PDF ya no viaja en base64; la pantalla final (`RegistroD
 - Admin activa en la ficha del proyecto (`ProtectedLinksPanel`); el cliente administra en `/enlaces/<token>`. Invitado entra por `/i/<slug>?p=<token>`; cookie httpOnly `inv_dev`.
 - El bloqueo está en el server (`checkAccess`), antes de renderizar la plantilla. Admin con sesión siempre ve. No combina con Lista de invitados.
 - Pendiente (fase 2): los proyectos publicados siguen legibles con la anon key.
-- Probado con PostgREST simulado; el SQL no se ha probado en Postgres real (Docker apagado).
+- ~~Probado con PostgREST simulado; SQL sin probar.~~ Probado en Supabase local: permisos, 25 aperturas simultáneas (cupo respetado) y E2E con admin.

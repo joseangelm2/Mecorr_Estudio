@@ -1,10 +1,9 @@
-import { createClient } from '@/lib/supabase/server'
+import { getPublishedProject } from '@/lib/projects/public'
 import { notFound } from 'next/navigation'
 import { TemplateRenderer } from '@/components/templates/TemplateRenderer'
 import { PINLoginScreen } from '@/components/lista/PINLoginScreen'
 import { checkAccess } from '@/lib/enlaces/server'
 import { Gate } from '@/components/enlaces/Gate'
-import type { Project } from '@/types/invitation'
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -14,18 +13,8 @@ interface Props {
 export default async function InvitationPage({ params, searchParams }: Props) {
   const { slug } = await params
   const { p } = await searchParams
-  const supabase = await createClient()
-
-  const { data, error } = await supabase
-    .from('projects')
-    .select('*')
-    .eq('slug', slug)
-    .eq('status', 'published')
-    .single()
-
-  if (error || !data) notFound()
-
-  const project = data as Project
+  const project = await getPublishedProject(slug)
+  if (!project) notFound()
 
   // Enlaces protegidos: sin permiso no se envía nada de la plantilla al navegador.
   // Con Lista de invitados y sin `p`, la ruta sigue siendo su portal de admin (PIN).

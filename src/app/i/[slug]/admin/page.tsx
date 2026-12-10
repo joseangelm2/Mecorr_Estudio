@@ -1,7 +1,6 @@
-import { createClient } from '@/lib/supabase/server'
+import { getPublishedProject } from '@/lib/projects/public'
 import { notFound, redirect } from 'next/navigation'
 import { AdminShell } from '@/components/lista/AdminShell'
-import type { Project } from '@/types/invitation'
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -9,17 +8,8 @@ interface Props {
 
 export default async function AdminPage({ params }: Props) {
   const { slug } = await params
-  const supabase = await createClient()
-
-  const { data, error } = await supabase
-    .from('projects')
-    .select('id, slug, quinceanera_name, rsvp_phone, ceremony, tiene_lista_invitados, event_date')
-    .eq('slug', slug)
-    .single()
-
-  if (error || !data) notFound()
-
-  const project = data as Project
+  const project = await getPublishedProject(slug)
+  if (!project) notFound()
   if (!project.tiene_lista_invitados) redirect(`/i/${slug}`)
 
   return (

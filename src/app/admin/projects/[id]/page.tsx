@@ -1,3 +1,4 @@
+import { isAdmin } from '@/lib/auth/is-admin'
 import { createClient } from '@/lib/supabase/server'
 import { notFound } from 'next/navigation'
 import ProjectForm from '@/components/admin/ProjectForm'
@@ -35,8 +36,7 @@ export default async function EditProjectPage({ params }: Props) {
     .maybeSingle()
 
   // Sin acceso para `authenticated`: se lee con service role tras confirmar la sesión.
-  const { data: session } = await supabase.auth.getUser()
-  const { data: protection } = session.user
+  const { data: protection } = (await isAdmin(supabase))
     ? await createServiceClient().from('project_link_admin').select('enabled, token').eq('project_id', id).maybeSingle()
     : { data: null }
   const h = await headers()

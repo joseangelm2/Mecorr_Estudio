@@ -1,6 +1,7 @@
 'use server'
 
 import { revalidatePath } from 'next/cache'
+import { requireAdmin as assertAdmin } from '@/lib/auth/is-admin'
 import { createClient } from '@/lib/supabase/server'
 import { createServiceClient } from '@/lib/supabase/service'
 import { newToken } from '@/lib/enlaces/server'
@@ -11,9 +12,7 @@ export interface LinkAdminRow {
 }
 
 async function requireAdmin() {
-  const supabase = await createClient()
-  const { data } = await supabase.auth.getUser()
-  if (!data.user) throw new Error('No autorizado')
+  await assertAdmin(await createClient())
 }
 
 /** Activa o desactiva la protección. La primera activación crea el enlace de administración. */

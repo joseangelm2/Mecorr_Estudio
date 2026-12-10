@@ -1,10 +1,15 @@
 import { NextResponse } from 'next/server'
 import JSZip from 'jszip'
 import { createServiceClient } from '@/lib/supabase/service'
+import { createClient } from '@/lib/supabase/server'
+import { isAdmin } from '@/lib/auth/is-admin'
 
 interface Params { params: Promise<{ projectId: string }> }
 
 export async function GET(_req: Request, { params }: Params) {
+  if (!(await isAdmin(await createClient()))) {
+    return NextResponse.json({ error: 'No autorizado' }, { status: 401 })
+  }
   const { projectId } = await params
   const supabase = createServiceClient()
 
