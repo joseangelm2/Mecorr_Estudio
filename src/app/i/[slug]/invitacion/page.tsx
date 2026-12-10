@@ -2,6 +2,8 @@ import { createClient } from '@/lib/supabase/server'
 import { notFound } from 'next/navigation'
 import { TemplateRenderer } from '@/components/templates/TemplateRenderer'
 import { GuestProvider } from '@/lib/lista/GuestContext'
+import { isProtected } from '@/lib/enlaces/server'
+import { Gate } from '@/components/enlaces/Gate'
 import type { Project } from '@/types/invitation'
 
 interface Props {
@@ -25,6 +27,11 @@ export default async function InvitacionPage({ params, searchParams }: Props) {
   if (error || !data) notFound()
 
   const project = data as Project
+
+  // Con enlaces protegidos esta ruta no puede ser una puerta alterna.
+  if (await isProtected(project.id)) {
+    return <Gate slug={slug} token="" festejada={project.quinceanera_name} access={{ state: 'invalid' }} />
+  }
 
   return (
     <GuestProvider

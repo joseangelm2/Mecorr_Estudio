@@ -49,3 +49,4 @@
 - [2026-12-07] code-notes: Boda Sobre, nombres de padres y padrinos más grandes
 - [2026-12-08] code-notes: Magical, paleta y colores personalizables desde el admin
 - [2026-12-08] code-notes: Buzón de deseos con toggle y selector de WhatsApp (todas las plantillas)
+- [2026-12-09] code-notes: Enlaces protegidos (/enlaces/<token>, migración 0016)

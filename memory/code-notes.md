@@ -146,3 +146,10 @@ Ajuste (mismo día): el PDF ya no viaja en base64; la pantalla final (`RegistroD
 - `extra_config.show_buzon` (solo se guarda si es `false`); `showWishBox(project)` en src/lib/rsvp.ts = toggle activo Y hay al menos un teléfono (`getAllRsvpContacts`: principal + adicionales).
 - `src/components/WishSendButton.tsx`: 1 contacto → abre WhatsApp directo; >1 → selector "Elige a quién enviar" + "Volver" (igual que confirmación). Aplicado en Magical, Esmeralda, Zafiro, Pink, Love, RosaGold, Elegance (prefijo "52" se conserva por plantilla).
 - Trampa: al envolver secciones con `{cond && (...)}` en JSX, si hay `<CutLine />` + `<section>` hermanos hace falta fragmento.
+
+### [2026-12-09] [coder] — Enlaces protegidos (módulo independiente)
+- Migración `0016_protected_links.sql` (aplicar en Supabase producción; sin ella `isProtected` devuelve false). Sin grants a anon/authenticated; cupo atómico con `claim_invitation_device`.
+- Admin activa en la ficha del proyecto (`ProtectedLinksPanel`); el cliente administra en `/enlaces/<token>`. Invitado entra por `/i/<slug>?p=<token>`; cookie httpOnly `inv_dev`.
+- El bloqueo está en el server (`checkAccess`), antes de renderizar la plantilla. Admin con sesión siempre ve. No combina con Lista de invitados.
+- Pendiente (fase 2): los proyectos publicados siguen legibles con la anon key.
+- Probado con PostgREST simulado; el SQL no se ha probado en Postgres real (Docker apagado).
