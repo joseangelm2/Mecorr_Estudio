@@ -1,7 +1,6 @@
-import { createClient } from '@/lib/supabase/server'
+import { getPublishedProject } from '@/lib/projects/public'
 import { notFound } from 'next/navigation'
 import AlbumUploadClient from '@/components/album/AlbumUploadClient'
-import type { Project } from '@/types/invitation'
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -9,18 +8,8 @@ interface Props {
 
 export default async function AlbumPage({ params }: Props) {
   const { slug } = await params
-  const supabase = await createClient()
-
-  const { data, error } = await supabase
-    .from('projects')
-    .select('*')
-    .eq('slug', slug)
-    .eq('status', 'published')
-    .single()
-
-  if (error || !data) notFound()
-
-  const project = data as Project
+  const project = await getPublishedProject(slug)
+  if (!project) notFound()
 
   if (project.instagram_mode !== 'album') notFound()
 

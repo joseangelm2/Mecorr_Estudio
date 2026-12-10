@@ -2,6 +2,7 @@ import 'server-only'
 import { createHash, randomBytes } from 'node:crypto'
 import { cookies } from 'next/headers'
 import { createClient } from '@/lib/supabase/server'
+import { isAdmin } from '@/lib/auth/is-admin'
 import { createServiceClient } from '@/lib/supabase/service'
 
 export const DEVICE_COOKIE = 'inv_dev'
@@ -42,13 +43,11 @@ export async function findLink(projectId: string, token: unknown): Promise<{ id:
 
 export type Access = { state: 'allowed' } | { state: 'claim'; name: string } | { state: 'blocked' } | { state: 'invalid' }
 
-/** Decide si esta visita puede ver la invitación. El admin con sesión siempre puede. */
+/** Decide si esta visita puede ver la invitación. El administrador siempre puede. */
 export async function checkAccess(projectId: string, token: unknown): Promise<Access> {
   if (!(await isProtected(projectId))) return { state: 'allowed' }
 
-  const auth = await createClient()
-  const { data: session } = await auth.auth.getUser()
-  if (session.user) return { state: 'allowed' }
+  if (await isAdmin(await createClient())) return { state: 'allowed' }
 
   const link = await findLink(projectId, token)
   if (!link) return { state: 'invalid' }

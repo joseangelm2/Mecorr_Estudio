@@ -1,10 +1,9 @@
-import { createClient } from '@/lib/supabase/server'
+import { getPublishedProject } from '@/lib/projects/public'
 import { notFound } from 'next/navigation'
 import { TemplateRenderer } from '@/components/templates/TemplateRenderer'
 import { GuestProvider } from '@/lib/lista/GuestContext'
 import { isProtected } from '@/lib/enlaces/server'
 import { Gate } from '@/components/enlaces/Gate'
-import type { Project } from '@/types/invitation'
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -15,18 +14,8 @@ export default async function InvitacionPage({ params, searchParams }: Props) {
   const { slug } = await params
   const { token } = await searchParams
 
-  const supabase = await createClient()
-
-  const { data, error } = await supabase
-    .from('projects')
-    .select('*')
-    .eq('slug', slug)
-    .eq('status', 'published')
-    .single()
-
-  if (error || !data) notFound()
-
-  const project = data as Project
+  const project = await getPublishedProject(slug)
+  if (!project) notFound()
 
   // Con enlaces protegidos esta ruta no puede ser una puerta alterna.
   if (await isProtected(project.id)) {

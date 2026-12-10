@@ -3,6 +3,7 @@
 import { randomBytes, randomInt } from 'node:crypto'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
+import { requireAdmin as assertAdmin } from '@/lib/auth/is-admin'
 import { createClient } from '@/lib/supabase/server'
 import { generateSlug } from '@/lib/slug'
 import { VESTIMENTA_IMAGEN_DEFAULT, VESTIMENTA_PALETA_DEFAULT } from '@/lib/bodasobre-vestimenta'
@@ -13,8 +14,7 @@ import type { TemplateId } from '@/types/invitation'
 /** Solo el admin autenticado puede gestionar links (a diferencia de actions.ts, aquí sí se verifica sesión). */
 async function requireAdmin() {
   const supabase = await createClient()
-  const { data } = await supabase.auth.getUser()
-  if (!data.user) throw new Error('No autorizado')
+  await assertAdmin(supabase)
   return supabase
 }
 

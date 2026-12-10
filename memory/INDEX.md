@@ -50,3 +50,4 @@
 - [2026-12-08] code-notes: Magical, paleta y colores personalizables desde el admin
 - [2026-12-08] code-notes: Buzón de deseos con toggle y selector de WhatsApp (todas las plantillas)
 - [2026-12-09] code-notes: Enlaces protegidos (/enlaces/<token>, migración 0016)
+- [2026-12-09] decisions: admin = app_admins; anon sin acceso a projects (0017, desplegar código antes de migrar)

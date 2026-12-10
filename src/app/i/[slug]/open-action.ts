@@ -1,14 +1,13 @@
 'use server'
 
 import { cookies } from 'next/headers'
-import { createClient } from '@/lib/supabase/server'
+import { getPublishedProject } from '@/lib/projects/public'
 import { createServiceClient } from '@/lib/supabase/service'
 import { DEVICE_COOKIE, findLink, hashDevice, isProtected, newToken } from '@/lib/enlaces/server'
 
 /** Vincula este navegador al enlace. Al fijar la cookie, Next vuelve a renderizar la página. */
 export async function openProtectedInvitation(slug: string, token: string): Promise<{ error: string } | null> {
-  const supabase = await createClient()
-  const { data: project } = await supabase.from('projects').select('id').eq('slug', slug).eq('status', 'published').maybeSingle()
+  const project = await getPublishedProject(slug)
   const link = project && (await isProtected(project.id)) ? await findLink(project.id, token) : null
   if (!link) return { error: 'Este enlace ya no está disponible.' }
 

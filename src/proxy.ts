@@ -1,5 +1,6 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
+import { isAdmin } from '@/lib/auth/is-admin'
 
 const publicUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!
 const internalUrl = process.env.SUPABASE_INTERNAL_URL
@@ -41,11 +42,11 @@ export default async function proxy(request: NextRequest) {
   )
 
   // Refresca la sesión — actualiza cookies antes de verificar
-  const { data: { user } } = await supabase.auth.getUser()
+  const admin = await isAdmin(supabase)
 
   const publicAdminPaths = ['/admin/login', '/admin/forgot-password', '/admin/reset-password']
 
-  if (!user && !publicAdminPaths.includes(pathname)) {
+  if (!admin && !publicAdminPaths.includes(pathname)) {
     return NextResponse.redirect(new URL('/admin/login', request.url))
   }
 

@@ -149,3 +149,6 @@
 **Contexto:** `npm run build` (y el deploy de Vercel) fallaba con `Can't resolve '@vercel/turbopack-next/internal/font/google/font'` / `next/font/google queries have exactly one entry`. No era un fallo de red: Google ahora sirve estas familias como fuentes variables y devuelve la MISMA URL de archivo para varios pesos; Turbopack no soporta ese caso.
 **Decisión:** declarar `Albert_Sans` (pink, zafiro, elegance, bodasilueta, bodasobre, `i/[slug]`) y `Playfair_Display` (magical) sin `weight` (= fuente variable completa). Los layouts que ya omitían `weight` en Playfair no fallaban.
 **Trampa activa:** si otra familia de Google empieza a fallar igual, quitar su `weight` o pasar a `next/font/local`.
+
+### [2026-12-09] [orquestador] — Permisos: admin = fila en `app_admins`; `anon` sin acceso a `projects`
+Contexto: las sesiones anónimas del álbum tienen rol `authenticated` y las políticas `auth.role() = 'authenticated'` les daban control total. Decisión (migración 0017): `is_admin()` sobre `app_admins`; páginas públicas leen con service role (`getPublishedProject`, sin `pin_admin`). Nunca usar `auth.role() = 'authenticated'` ni "hay sesión" como sinónimo de admin. Alta de admin: `INSERT INTO app_admins (user_id) SELECT id FROM auth.users WHERE email = '...'`.
