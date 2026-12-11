@@ -164,3 +164,9 @@ Ajuste (mismo día): el PDF ya no viaja en base64; la pantalla final (`RegistroD
 - `BoletoPDF.tsx`: `Page` solo con ancho (`size={{ width: 300 }}`); el alto sigue al contenido. Con alto fijo (420) la tarjeta se partía en dos páginas.
 - El PIN de lista solo autoriza su evento: toda consulta por `id` en `/i/[slug]/...` debe filtrar también por `project_id`.
 - El título del boleto es "Nuestra Boda" si `isBoda(template)`, si no "XV Años".
+
+### [2026-12-10] [coder] — Boleto PDF con el diseño de cada invitación
+- `lib/lista/boleto-theme.ts`: colores, fondo y decoraciones por plantilla. Al crear una plantilla nueva hay que agregar su caso.
+- `lib/lista/boleto-assets.ts`: convierte con sharp (react-pdf no lee webp/svg); solo descarga del propio origen o de Supabase.
+- La foto va completa sobre copia difuminada: recortar dejaba fuera la cara.
+- `public/images/pink/452.png` y `453.png` están dañados (son HTML).

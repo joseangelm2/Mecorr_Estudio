@@ -53,3 +53,4 @@
 - [2026-12-09] decisions: admin = app_admins; anon sin acceso a projects (0017, desplegar código antes de migrar)
 - [2026-12-10] code-notes: Magical sin imagen fallback de lugares y frase con saltos de línea
 - [2026-12-10] code-notes: boleto PDF con alto automático (sin página extra)
+- [2026-12-10] code-notes: boleto con fondo, decoraciones y foto de cada invitación

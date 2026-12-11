@@ -4,6 +4,7 @@ import QRCode from 'qrcode'
 import { createServiceClient } from '@/lib/supabase/service'
 import { extractBearerToken, verifyToken } from '@/lib/lista/auth'
 import { BoletoPDF } from '@/components/lista/BoletoPDF'
+import { loadBoletoAssets } from '@/lib/lista/boleto-assets'
 import type { Invitado } from '@/types/invitation'
 import React from 'react'
 
@@ -19,7 +20,7 @@ export async function GET(req: NextRequest, { params }: Params) {
   const supabase = createServiceClient()
   const { data: project } = await supabase
     .from('projects')
-    .select('id, template, quinceanera_name, event_date, ceremony')
+    .select('id, template, quinceanera_name, event_date, ceremony, color_theme, extra_config, hero_photo_url, photos')
     .eq('slug', slug)
     .single()
 
@@ -46,7 +47,10 @@ export async function GET(req: NextRequest, { params }: Params) {
     }
   }
 
+  const assets = await loadBoletoAssets(project, req.nextUrl.origin)
+
   const element = React.createElement(BoletoPDF, {
+    assets,
     invitados: invitados as Invitado[],
     template: project.template,
     festejada: project.quinceanera_name,
