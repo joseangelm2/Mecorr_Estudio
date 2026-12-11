@@ -159,3 +159,8 @@ Ajuste (mismo día): el PDF ya no viaja en base64; la pantalla final (`RegistroD
 - Frase principal (`invitation_text`) con `white-space: pre-line`.
 - Nombre de iglesia/salón: textarea en admin y /registro; `pre-line` solo en Magical (otras plantillas muestran el salto como espacio).
 - Magical muestra el nombre completo (antes solo la primera palabra); la letra se ajusta con `--name-length`.
+
+### [2026-12-10] [coder] — Boleto PDF: sin segunda página
+- `BoletoPDF.tsx`: `Page` solo con ancho (`size={{ width: 300 }}`); el alto sigue al contenido. Con alto fijo (420) la tarjeta se partía en dos páginas.
+- El PIN de lista solo autoriza su evento: toda consulta por `id` en `/i/[slug]/...` debe filtrar también por `project_id`.
+- El título del boleto es "Nuestra Boda" si `isBoda(template)`, si no "XV Años".

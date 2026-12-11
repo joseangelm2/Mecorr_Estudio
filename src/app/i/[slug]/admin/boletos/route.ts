@@ -19,7 +19,7 @@ export async function GET(req: NextRequest, { params }: Params) {
   const supabase = createServiceClient()
   const { data: project } = await supabase
     .from('projects')
-    .select('id, quinceanera_name, event_date, ceremony')
+    .select('id, template, quinceanera_name, event_date, ceremony')
     .eq('slug', slug)
     .single()
 
@@ -48,6 +48,7 @@ export async function GET(req: NextRequest, { params }: Params) {
 
   const element = React.createElement(BoletoPDF, {
     invitados: invitados as Invitado[],
+    template: project.template,
     festejada: project.quinceanera_name,
     eventDate: project.event_date,
     venue,

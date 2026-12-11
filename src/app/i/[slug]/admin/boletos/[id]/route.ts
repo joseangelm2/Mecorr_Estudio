@@ -18,12 +18,23 @@ export async function GET(req: NextRequest, { params }: Params) {
 
   const supabase = createServiceClient()
 
-  const [{ data: project }, { data: invitado }] = await Promise.all([
-    supabase.from('projects').select('quinceanera_name, event_date, ceremony').eq('slug', slug).single(),
-    supabase.from('invitados').select('*, grupo:grupos_evento(id, nombre, color, orden)').eq('id', id).single(),
-  ])
+  const { data: project } = await supabase
+    .from('projects')
+    .select('id, template, quinceanera_name, event_date, ceremony')
+    .eq('slug', slug)
+    .single()
 
-  if (!project || !invitado) {
+  if (!project) return NextResponse.json({ error: 'No encontrado' }, { status: 404 })
+
+  // El invitado debe pertenecer a este evento
+  const { data: invitado } = await supabase
+    .from('invitados')
+    .select('*, grupo:grupos_evento(id, nombre, color, orden)')
+    .eq('id', id)
+    .eq('project_id', project.id)
+    .single()
+
+  if (!invitado) {
     return NextResponse.json({ error: 'No encontrado' }, { status: 404 })
   }
 
@@ -41,6 +52,7 @@ export async function GET(req: NextRequest, { params }: Params) {
 
   const element = React.createElement(BoletoPDF, {
     invitados: [invitado as Invitado],
+    template: project.template,
     festejada: project.quinceanera_name,
     eventDate: project.event_date,
     venue,

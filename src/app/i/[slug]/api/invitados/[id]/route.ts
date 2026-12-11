@@ -9,6 +9,16 @@ function unauthorized() {
   return NextResponse.json({ error: 'No autorizado' }, { status: 401 })
 }
 
+// El PIN solo da acceso a los invitados de su propio evento
+async function projectIdFor(supabase: ReturnType<typeof createServiceClient>, slug: string) {
+  const { data } = await supabase.from('projects').select('id').eq('slug', slug).single()
+  return data?.id as string | undefined
+}
+
+function notFound() {
+  return NextResponse.json({ error: 'No encontrado' }, { status: 404 })
+}
+
 const VALID_ESTADOS: EstadoInvitado[] = ['alta', 'enviado', 'confirmo', 'baja']
 
 export async function PUT(req: NextRequest, { params }: Params) {
@@ -41,14 +51,19 @@ export async function PUT(req: NextRequest, { params }: Params) {
   // num_invitados = 0 cuando confirma NO
   if (body.confirmacion === 'NO') allowed.num_invitados = 0
 
+  const projectId = await projectIdFor(supabase, slug)
+  if (!projectId) return notFound()
+
   const { data, error } = await supabase
     .from('invitados')
     .update(allowed)
     .eq('id', id)
+    .eq('project_id', projectId)
     .select('*, grupo:grupos_evento(id, nombre, color, orden)')
-    .single()
+    .maybeSingle()
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 })
+  if (!data) return notFound()
   return NextResponse.json(data)
 }
 
@@ -59,14 +74,18 @@ export async function DELETE(req: NextRequest, { params }: Params) {
 
   const supabase = createServiceClient()
 
+  const projectId = await projectIdFor(supabase, slug)
+  if (!projectId) return notFound()
+
   // Solo se puede eliminar si estado = 'alta'
   const { data: inv } = await supabase
     .from('invitados')
     .select('estado')
     .eq('id', id)
+    .eq('project_id', projectId)
     .single()
 
-  if (!inv) return NextResponse.json({ error: 'No encontrado' }, { status: 404 })
+  if (!inv) return notFound()
   if (inv.estado !== 'alta') {
     return NextResponse.json(
       { error: 'Solo se puede eliminar un invitado en estado "alta"' },
@@ -74,7 +93,7 @@ export async function DELETE(req: NextRequest, { params }: Params) {
     )
   }
 
-  const { error } = await supabase.from('invitados').delete().eq('id', id)
+  const { error } = await supabase.from('invitados').delete().eq('id', id).eq('project_id', projectId)
   if (error) return NextResponse.json({ error: error.message }, { status: 500 })
   return new NextResponse(null, { status: 204 })
 }
