@@ -15,7 +15,9 @@ export default function MagicalLocations({ project }: Props) {
           target="_blank"
           rel="noopener noreferrer"
         >
-          <img className="con-foto" src={project.ceremony.photoUrl ?? "/images/magical/iglesia.jpg"} alt="Iglesia" />
+          {project.ceremony.photoUrl && (
+            <img className="con-foto" src={project.ceremony.photoUrl} alt="Iglesia" />
+          )}
           <h4 className="nombre texto">{project.ceremony.venue}</h4>
           <h4 className="direccion texto">{project.ceremony.address}</h4>
           <div className="button no-print">Ir al Mapa</div>
@@ -31,7 +33,9 @@ export default function MagicalLocations({ project }: Props) {
           target="_blank"
           rel="noopener noreferrer"
         >
-          <img className="con-foto" src={project.reception.photoUrl ?? "/images/magical/evento.jpg"} alt="Salón" />
+          {project.reception.photoUrl && (
+            <img className="con-foto" src={project.reception.photoUrl} alt="Salón" />
+          )}
           <h4 className="nombre texto">{project.reception.venue}</h4>
           <h4 className="direccion texto">{project.reception.address}</h4>
           <div className="button no-print">Ir al Mapa</div>

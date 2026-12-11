@@ -228,7 +228,8 @@ body:has(.t-magical) {
 
 .t-magical .person-name {
   color: var(--nombre-color) !important;
-  font-size: 11vw;
+  /* Nombre completo: los largos se reducen para caber en el listón */
+  font-size: min(11vw, calc(140vw / var(--name-length, 8)));
   text-shadow:
     0.5px 0.5px 0 rgba(180, 130, 10, 0.9),
     -0.5px -0.5px 0 rgba(180, 130, 10, 0.9),
@@ -1045,7 +1046,7 @@ body:has(.t-magical)::before {
   .t-magical h5 { font-size: 24px; margin-top: 8px; }
   .t-magical .button { font-size: 18px; padding: 4px 30px; margin-top: -27px; }
   .t-magical .decorations { display: none; }
-  .t-magical .person-name { font-size: 58px; }
+  .t-magical .person-name { font-size: min(58px, calc(760px / var(--name-length, 8))); }
   .t-magical .photo .age { margin-top: -70px; }
   .t-magical .name { margin-top: 20px; }
   .t-magical .name img { height: 105px; }
@@ -1109,3 +1110,12 @@ body:has(.t-magical)::after {
 
 /* Buzón de deseos: texto y placeholder centrados */
 .t-magical .mensaje-buzon { text-align: center; }
+
+/* Frase principal: respeta los saltos de línea capturados */
+.t-magical p.mensaje { white-space: pre-line; }
+
+/* Sin foto del lugar, el bloque no debe encogerse al ancho del texto */
+.t-magical #ubicaciones { width: 100%; }
+
+/* Nombre de iglesia y salón: respeta los saltos de línea capturados */
+.t-magical .lugar .nombre { white-space: pre-line; }

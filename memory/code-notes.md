@@ -153,3 +153,9 @@ Ajuste (mismo día): el PDF ya no viaja en base64; la pantalla final (`RegistroD
 - El bloqueo está en el server (`checkAccess`), antes de renderizar la plantilla. Admin con sesión siempre ve. No combina con Lista de invitados.
 - Pendiente (fase 2): los proyectos publicados siguen legibles con la anon key.
 - ~~Probado con PostgREST simulado; SQL sin probar.~~ Probado en Supabase local: permisos, 25 aperturas simultáneas (cupo respetado) y E2E con admin.
+
+### [2026-12-10] [coder] — Magical: sin fallback en fotos de lugar y saltos de línea
+- Ceremonia/recepción sin `photoUrl` no muestran imagen; `#ubicaciones` necesita `width:100%` o el bloque se encoge.
+- Frase principal (`invitation_text`) con `white-space: pre-line`.
+- Nombre de iglesia/salón: textarea en admin y /registro; `pre-line` solo en Magical (otras plantillas muestran el salto como espacio).
+- Magical muestra el nombre completo (antes solo la primera palabra); la letra se ajusta con `--name-length`.
