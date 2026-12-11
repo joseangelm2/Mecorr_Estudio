@@ -11,7 +11,7 @@ export default function MagicalHero({ project }: Props) {
   const year = eventDate.getFullYear();
   const dateStr = `${day}.${month}.${year}`;
 
-  const firstName = project.quinceanera_name.split(" ")[0];
+  const name = project.quinceanera_name.trim();
 
   return (
     <>
@@ -30,13 +30,13 @@ export default function MagicalHero({ project }: Props) {
       </div>
 
       <p className="mensaje texto no-print" style={{ textAlign: "center" }}>
-        &ldquo;{project.invitation_text ?? "La magia no está en los sueños, sino en quienes los hacen realidad. Hoy, tú eres parte de mi magia"}&rdquo;
+        &ldquo;{project.invitation_text?.trim() || "La magia no está en los sueños, sino en quienes los hacen realidad. Hoy, tú eres parte de mi magia"}&rdquo;
       </p>
 
       <div className="name">
         <img className="tarjet" src="/images/magical/banda.png" alt="" />
-        <h2 className="person-name" style={{ textAlign: "center" }}>
-          {firstName}
+        <h2 className="person-name" style={{ textAlign: "center", "--name-length": Math.max(name.length, 1) } as React.CSSProperties}>
+          {name}
         </h2>
       </div>
 

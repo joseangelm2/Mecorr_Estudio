@@ -420,7 +420,7 @@ export function RegistroForm({ token, template, initial }: Props) {
             <fieldset className="space-y-3 rounded-xl border border-gray-200 p-4">
               <legend className="px-1 text-sm font-semibold text-gray-800">{title}</legend>
               <Field label="Nombre del lugar">
-                <TextInput value={p.venue} onChange={v => up({ venue: v })} placeholder="Parroquia de San Miguel" />
+                <textarea rows={2} value={p.venue} onChange={e => up({ venue: e.target.value })} className={inputCls} placeholder="Parroquia de San Miguel" />
               </Field>
               <Field label="Dirección">
                 <TextInput value={p.address} onChange={v => up({ address: v })} />

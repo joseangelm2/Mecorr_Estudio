@@ -877,7 +877,7 @@ export default function ProjectForm({ project }: Props) {
         <div className="space-y-6">
           <div className="grid grid-cols-2 gap-5">
             <Field title="Nombre del lugar">
-              <input type="text" value={form.ceremony_venue} onChange={e => set('ceremony_venue', e.target.value)} className={input} placeholder="Parroquia de San Juan" />
+              <textarea rows={2} value={form.ceremony_venue} onChange={e => set('ceremony_venue', e.target.value)} className={input} placeholder="Parroquia de San Juan" />
             </Field>
             <Field title="Hora">
               <input type="text" value={form.ceremony_time} onChange={e => set('ceremony_time', e.target.value)} className={input} placeholder="3:00 PM" />
@@ -911,7 +911,7 @@ export default function ProjectForm({ project }: Props) {
         <div className="space-y-6">
           <div className="grid grid-cols-2 gap-5">
             <Field title="Nombre del salón">
-              <input type="text" value={form.reception_venue} onChange={e => set('reception_venue', e.target.value)} className={input} placeholder="Salón Imperial" />
+              <textarea rows={2} value={form.reception_venue} onChange={e => set('reception_venue', e.target.value)} className={input} placeholder="Salón Imperial" />
             </Field>
             <Field title="Hora">
               <input type="text" value={form.reception_time} onChange={e => set('reception_time', e.target.value)} className={input} placeholder="5:00 PM" />
