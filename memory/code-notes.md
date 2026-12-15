@@ -170,3 +170,9 @@ Ajuste (mismo día): el PDF ya no viaja en base64; la pantalla final (`RegistroD
 - `lib/lista/boleto-assets.ts`: convierte con sharp (react-pdf no lee webp/svg); solo descarga del propio origen o de Supabase.
 - La foto va completa sobre copia difuminada: recortar dejaba fuera la cara.
 - `public/images/pink/452.png` y `453.png` están dañados (son HTML).
+
+### [2026-12-15] [coder] — Enlace de boletos (1 a 6 asientos), independiente de la Lista
+- Migración `0018_ticket_links.sql`: `project_ticket_links` (solo service role). Aplicar en producción antes de usar el panel.
+- `ensureTicketLink` (lib/boletos/server.ts) se llama al publicar (`togglePublish`, crear/actualizar con status published) solo si quien publica es admin; nunca lanza.
+- Público: `/boletos/<token>` y `/boletos/<token>/pdf?n=1..6` (sin `n`, los 6). Solo proyectos publicados. Boletos con `titular` vacío → línea para escribir el nombre.
+- `lib/lista/boleto-render.ts` unifica la generación del PDF para la Lista y para este enlace.

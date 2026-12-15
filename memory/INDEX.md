@@ -54,3 +54,4 @@
 - [2026-12-10] code-notes: Magical sin imagen fallback de lugares y frase con saltos de línea
 - [2026-12-10] code-notes: boleto PDF con alto automático (sin página extra)
 - [2026-12-10] code-notes: boleto con fondo, decoraciones y foto de cada invitación
+- [2026-12-15] code-notes: enlace público de boletos 1 a 6 asientos (migración 0018)
