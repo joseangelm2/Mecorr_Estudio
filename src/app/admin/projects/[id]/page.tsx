@@ -7,6 +7,7 @@ import { ClientLinkPanel } from '@/components/admin/ClientLinkPanel'
 import type { ClientLinkRow } from '@/lib/registro/link'
 import { ProtectedLinksPanel } from '@/components/admin/ProtectedLinksPanel'
 import type { LinkAdminRow } from '@/app/admin/protected-link-actions'
+import { TicketLinkPanel } from '@/components/admin/TicketLinkPanel'
 import { createServiceClient } from '@/lib/supabase/service'
 import { headers } from 'next/headers'
 import type { Project } from '@/types/invitation'
@@ -39,6 +40,10 @@ export default async function EditProjectPage({ params }: Props) {
   const { data: protection } = (await isAdmin(supabase))
     ? await createServiceClient().from('project_link_admin').select('enabled, token').eq('project_id', id).maybeSingle()
     : { data: null }
+  // Si la migración 0018 aún no está aplicada, la consulta falla y el panel simplemente sale sin enlace
+  const { data: ticketLink } = (await isAdmin(supabase))
+    ? await createServiceClient().from('project_ticket_links').select('token').eq('project_id', id).maybeSingle()
+    : { data: null }
   const h = await headers()
   const baseUrl =
     (process.env.NEXT_PUBLIC_APP_URL ?? '').replace(/\/+$/, '') ||
@@ -53,6 +58,7 @@ export default async function EditProjectPage({ params }: Props) {
       </div>
       <ClientLinkPanel projectId={project.id} clientName={project.quinceanera_name} initial={(linkData as ClientLinkRow | null) ?? null} music={(project.extra_config?.musica_sugerida as { cancion: string; enlace: string } | undefined) ?? null} />
       <ProtectedLinksPanel projectId={project.id} clientName={project.quinceanera_name} baseUrl={baseUrl} initial={(protection as LinkAdminRow | null) ?? null} />
+      <TicketLinkPanel projectId={project.id} clientName={project.quinceanera_name} baseUrl={baseUrl} published={project.status === 'published'} initialToken={ticketLink?.token ?? null} />
       <div className="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm">
         <div className="mb-6 pb-5 border-b border-gray-100 flex items-start justify-between">
           <div>

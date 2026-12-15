@@ -31,8 +31,11 @@ const styles = StyleSheet.create({
   qrCaption: { fontSize: 8, marginTop: 5 },
 })
 
+/** Los boletos genéricos van sin nombre: `titular` vacío deja una línea para escribirlo. */
+export type BoletoGuest = Pick<Invitado, 'id' | 'titular' | 'num_invitados'>
+
 interface Props {
-  invitados: Invitado[]
+  invitados: BoletoGuest[]
   template: string
   festejada: string
   eventDate: string
@@ -85,7 +88,9 @@ export function BoletoPDF({ invitados, template, festejada, eventDate, venue, qr
               <View style={styles.row}>
                 <View>
                   <Text style={label}>Invitado</Text>
-                  <Text style={[styles.guest, { color: theme.text }]}>{inv.titular}</Text>
+                  {inv.titular
+                    ? <Text style={[styles.guest, { color: theme.text }]}>{inv.titular}</Text>
+                    : <View style={{ width: 140, height: 16, borderBottom: `1 solid ${theme.label}` }} />}
                 </View>
                 <View style={{ alignItems: 'flex-end' }}>
                   <Text style={label}>Asientos</Text>

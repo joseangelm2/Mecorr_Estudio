@@ -1,6 +1,8 @@
 'use server'
 
 import { createClient } from '@/lib/supabase/server'
+import { isAdmin } from '@/lib/auth/is-admin'
+import { ensureTicketLink } from '@/lib/boletos/server'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import bcrypt from 'bcryptjs'
@@ -325,6 +327,7 @@ export async function createProject(data: ProjectFormData): Promise<void> {
     .single()
 
   if (error) throw new Error(error.message)
+  if (data.status === 'published' && await isAdmin(supabase)) await ensureTicketLink(created.id)
   revalidatePath('/admin')
   redirect(`/admin/projects/${created.id}`)
 }
@@ -337,6 +340,7 @@ export async function updateProject(id: string, data: ProjectFormData): Promise<
     .eq('id', id)
 
   if (error) throw new Error(error.message)
+  if (data.status === 'published' && await isAdmin(supabase)) await ensureTicketLink(id)
   revalidatePath(`/admin/projects/${id}`)
   revalidatePath('/admin')
 }
@@ -349,6 +353,7 @@ export async function togglePublish(id: string, newStatus: 'draft' | 'published'
     .eq('id', id)
 
   if (error) throw new Error(error.message)
+  if (newStatus === 'published' && await isAdmin(supabase)) await ensureTicketLink(id)
   revalidatePath('/admin')
 }
 
