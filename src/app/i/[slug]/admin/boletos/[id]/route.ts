@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabase/service'
 import { extractBearerToken, verifyToken } from '@/lib/lista/auth'
-import { renderBoletosPdf, type BoletoEvent } from '@/lib/lista/boleto-render'
+import { renderBoletoImage, type BoletoEvent } from '@/lib/boletos/render-png'
 import type { Invitado } from '@/types/invitation'
 
 interface Params { params: Promise<{ slug: string; id: string }> }
@@ -39,13 +39,9 @@ export async function GET(req: NextRequest, { params }: Params) {
     return NextResponse.json({ error: 'El invitado no ha confirmado asistencia' }, { status: 422 })
   }
 
-  const uint8 = await renderBoletosPdf(project as BoletoEvent, [invitado as Invitado], req.nextUrl.origin)
-
-  const filename = `boleto-${(invitado as Invitado).titular.replace(/\s+/g, '-')}.pdf`
-  return new NextResponse(uint8, {
-    headers: {
-      'Content-Type': 'application/pdf',
-      'Content-Disposition': `attachment; filename="${filename}"`,
-    },
+  const { titular, num_invitados } = invitado as Invitado
+  const slugName = titular.trim().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'invitado'
+  return renderBoletoImage(project as BoletoEvent, num_invitados, titular, req.nextUrl.origin, {
+    'Content-Disposition': `attachment; filename*=UTF-8''boleto-${encodeURIComponent(slugName)}.png`,
   })
 }

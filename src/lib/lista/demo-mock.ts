@@ -118,7 +118,7 @@ export function instalarMockLista(): () => void {
     }
     if (ruta === 'api/importar') return json({ summary: 'Demo: la importación de CSV está disponible en la versión real.' })
 
-    // Boletos en PDF: no se generan en el demo (el botón no hace nada).
+    // Boletos (PNG): no se generan en el demo (el botón no hace nada).
     return json({ error: 'No disponible en el demo' }, 404)
   }
 
