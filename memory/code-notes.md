@@ -176,3 +176,14 @@ Ajuste (mismo día): el PDF ya no viaja en base64; la pantalla final (`RegistroD
 - `ensureTicketLink` (lib/boletos/server.ts) se llama al publicar (`togglePublish`, crear/actualizar con status published) solo si quien publica es admin; nunca lanza.
 - Público: `/boletos/<token>` y `/boletos/<token>/pdf?n=1..6` (sin `n`, los 6). Solo proyectos publicados. Boletos con `titular` vacío → línea para escribir el nombre.
 - `lib/lista/boleto-render.ts` unifica la generación del PDF para la Lista y para este enlace.
+
+### [2026-12-15] coder — Página pública de boletos con formulario y PNG
+- /boletos/[token] ya no ofrece PDF (se borró /pdf): formulario (nombre, teléfono, asientos 1–6, mensaje) + vista previa del PNG, con fondo/colores de la invitación.
+- /boletos/[token]/png?n=&name= usa next/og (Satori: todo div con >1 hijo necesita display:flex; alto fijo estimado según contenido; solo fuente regular).
+- actions.ts `prepareTicketMessage`: token = credencial. Lista activa → invitado (grupo "Boletos") + `/invitacion?token=`; protección activa → invitation_links + `/i/slug?p=`; ambos → gana el protegido (la invitación protegida no usa GuestProvider). Reutiliza por teléfono. Teléfono de 10 dígitos → +52. Confirmación = rsvp_phone.
+- Los PDFs de la Lista de invitados (admin) siguen igual.
+
+### [2026-12-15] coder — Boletos de la Lista de invitados en PNG
+- Render único `renderBoletoImage` (src/lib/boletos/render-png.tsx) para la página pública y la Lista. Se borraron BoletoPDF.tsx y boleto-render.ts.
+- ya no hay ZIP ni "Todos": solo el PNG individual (/i/[slug]/admin/boletos/[id]).
+- El boleto lleva "Pase digital para N persona(s)". Asientos = num_invitados (mín. 1, sin tope de 6 en la Lista).

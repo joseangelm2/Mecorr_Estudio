@@ -13,23 +13,13 @@ export function BoletosTab({ invitados, slug, festejada, authHeader }: Props) {
   void festejada
   const confirmados = invitados.filter(i => i.confirmacion === 'SI')
 
-  async function descargarTodos() {
-    const res = await fetch(`/i/${slug}/admin/boletos`, { headers: authHeader() })
-    if (!res.ok) return
-    const blob = await res.blob()
-    const a = document.createElement('a')
-    a.href = URL.createObjectURL(blob)
-    a.download = `boletos-${slug}.pdf`
-    a.click()
-  }
-
   async function descargarIndividual(inv: Invitado) {
     const res = await fetch(`/i/${slug}/admin/boletos/${inv.id}`, { headers: authHeader() })
     if (!res.ok) return
     const blob = await res.blob()
     const a = document.createElement('a')
     a.href = URL.createObjectURL(blob)
-    a.download = `boleto-${inv.titular.replace(/\s+/g, '-')}.pdf`
+    a.download = `boleto-${inv.titular.replace(/\s+/g, '-')}.png`
     a.click()
   }
 
@@ -37,14 +27,6 @@ export function BoletosTab({ invitados, slug, festejada, authHeader }: Props) {
     <div style={{ padding: '56px 20px 20px' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
         <h1 style={{ fontFamily: 'Playfair Display, serif', fontSize: 22, fontWeight: 700, color: '#1C1917', margin: 0 }}>Boletos</h1>
-        {confirmados.length > 0 && (
-          <button
-            onClick={descargarTodos}
-            style={{ background: '#7C5C4A', color: '#fff', border: 'none', borderRadius: 20, padding: '7px 14px', fontFamily: 'DM Sans, sans-serif', fontSize: 13, fontWeight: 600, cursor: 'pointer' }}
-          >
-            ⬇ Todos
-          </button>
-        )}
       </div>
 
       {confirmados.length === 0 ? (

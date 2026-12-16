@@ -55,3 +55,5 @@
 - [2026-12-10] code-notes: boleto PDF con alto automático (sin página extra)
 - [2026-12-10] code-notes: boleto con fondo, decoraciones y foto de cada invitación
 - [2026-12-15] code-notes: enlace público de boletos 1 a 6 asientos (migración 0018)
+- [2026-12-15] code-notes — boletos públicos: formulario + PNG + mensaje WhatsApp
+- [2026-12-15] code-notes — Lista de invitados: boletos PNG/ZIP, render compartido
