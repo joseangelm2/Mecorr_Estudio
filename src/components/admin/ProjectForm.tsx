@@ -67,7 +67,7 @@ function toFormData(project?: Project): ProjectFormData {
       dress_code_colors: '', dress_code_notes: '',
       photos: [''],
       liverpool_link: '', bank_account: '', bank_beneficiary: '', bank_account_type: 'clabe', gift_store: 'liverpool', mesa_regalos_text: '',
-      parents_title: '', padrinos_title: '',
+      parents_title: '', padrinos_title: '', nickname: '',
       color_theme: 'rosagold',
       invitation_text: '',
       show_video: false, video_youtube_id: '', video_url: '',
@@ -180,6 +180,7 @@ function toFormData(project?: Project): ProjectFormData {
     gift_store: project.gift_registry?.giftStore ?? 'liverpool',
     parents_title:  (project.extra_config?.parents_title  as string) ?? '',
     padrinos_title: (project.extra_config?.padrinos_title as string) ?? '',
+    nickname: (project.extra_config?.nickname as string) ?? '',
     especial_background_url: (project.extra_config?.background_url as string) ?? '',
     especial_bg_opacity: String((project.extra_config?.bg_opacity as number) ?? 50),
     especial_custom_color: (project.extra_config?.custom_color as string) ?? '',
@@ -483,6 +484,12 @@ export default function ProjectForm({ project }: Props) {
           ) : (
             <Field title="Nombre de la quinceañera *">
               <input type="text" value={form.quinceanera_name} onChange={handleNameChange} required className={input} placeholder="Ej. Valeria García" />
+            </Field>
+          )}
+
+          {form.template === 'magical' && !esBoda && (
+            <Field title="Diminutivo de la quinceañera">
+              <input type="text" value={form.nickname} onChange={e => set('nickname', e.target.value)} className={input} placeholder="Ej. Vale (se usa en el mensaje de confirmación; vacío = primer nombre)" maxLength={30} />
             </Field>
           )}
 

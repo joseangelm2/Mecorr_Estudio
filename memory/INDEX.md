@@ -59,3 +59,5 @@
 - [2026-12-15] code-notes — Lista de invitados: boletos PNG/ZIP, render compartido
 - [2026-12-16] code-notes — boleto: QR recepción y banner
 - [2026-12-16] code-notes — boleto: vista previa WhatsApp (pase + preview JPEG)
+- [2026-12-17] code-notes — Magical: separador entre padres y padrinos
+- [2026-12-17] code-notes — Magical: confirmación con nombre de la festejada + campo diminutivo
