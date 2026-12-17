@@ -57,3 +57,4 @@
 - [2026-12-15] code-notes: enlace público de boletos 1 a 6 asientos (migración 0018)
 - [2026-12-15] code-notes — boletos públicos: formulario + PNG + mensaje WhatsApp
 - [2026-12-15] code-notes — Lista de invitados: boletos PNG/ZIP, render compartido
+- [2026-12-16] code-notes — boleto: QR recepción y banner

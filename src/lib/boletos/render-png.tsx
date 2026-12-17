@@ -3,15 +3,18 @@ import { ImageResponse } from 'next/og'
 import QRCode from 'qrcode'
 import { loadBoletoAssets } from '@/lib/lista/boleto-assets'
 import type { BoletoProject } from '@/lib/lista/boleto-theme'
+import { LOGO_DATA_URI, LOGO_HEIGHT, LOGO_WIDTH } from '@/lib/registro/logo-data'
 import { isBoda } from '@/lib/registro/schema'
 
 export interface BoletoEvent extends BoletoProject {
   quinceanera_name: string
   event_date: string
   ceremony: { venue?: string; mapsUrl?: string } | null
+  reception?: { venue?: string; mapsUrl?: string; mapLink?: string } | null
 }
 
 const W = 600
+const BANNER = 84
 
 /**
  * Boleto en PNG con el diseño de la invitación. Lo usan la página pública de boletos y la
@@ -28,9 +31,10 @@ export async function renderBoletoImage(
   const guest = guestName.replace(/\s+/g, ' ').trim().slice(0, 60)
   const assets = await loadBoletoAssets(project, origin)
   const { theme, photo, background, separator, decorations } = assets
-  const mapsUrl = project.ceremony?.mapsUrl ?? ''
+  // El QR lleva a la recepción, no a la ceremonia
+  const mapsUrl = project.reception?.mapsUrl || project.reception?.mapLink || ''
   const qr = mapsUrl ? await QRCode.toDataURL(mapsUrl, { width: 240, margin: 1 }) : ''
-  const venue = project.ceremony?.venue ?? ''
+  const venue = project.reception?.venue ?? ''
   const raw = new Date(project.event_date).toLocaleDateString('es-MX', {
     weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
   })
@@ -39,7 +43,7 @@ export async function renderBoletoImage(
   // Satori no calcula alto automático: se estima según el contenido
   const sepH = separator ? Math.round(240 / separator.ratio) + 14 : 0
   const height =
-    92 + 100 + (photo ? 446 + 24 : 0) + 150 + sepH +
+    92 + 100 + 40 + (photo ? 446 + 24 : 0) + 150 + sepH +
     56 + 110 + 64 + (guest.length > 16 ? 34 : 0) + 70 + (date.length > 30 ? 34 : 70) + (venue.length > 30 ? 34 : 0) + (qr ? 230 : 0)
 
   const label = { display: 'flex', fontSize: 16, textTransform: 'uppercase' as const, letterSpacing: 2, color: theme.label, marginBottom: 6 }
@@ -47,7 +51,7 @@ export async function renderBoletoImage(
 
   return new ImageResponse(
     (
-      <div style={{ display: 'flex', flexDirection: 'column', width: W, height, backgroundColor: theme.page, padding: '92px 52px 100px', position: 'relative' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', width: W, height, backgroundColor: theme.page, padding: `92px 52px ${100 + 40}px`, position: 'relative' }}>
         {/* eslint-disable @next/next/no-img-element, jsx-a11y/alt-text */}
         {background && <img src={background.data} width={W} height={height} style={{ position: 'absolute', top: 0, left: 0, objectFit: 'cover' }} />}
 
@@ -92,7 +96,7 @@ export async function renderBoletoImage(
               <div style={{ display: 'flex', backgroundColor: '#ffffff', padding: 6, borderRadius: 8 }}>
                 <img src={qr} width={160} height={160} />
               </div>
-              <div style={{ display: 'flex', fontSize: 16, color: theme.label, marginTop: 10 }}>Escanea para ubicación</div>
+              <div style={{ display: 'flex', fontSize: 16, color: theme.label, marginTop: 10 }}>Escanea para llegar a la recepción</div>
             </div>
           )}
         </div>
@@ -101,11 +105,16 @@ export async function renderBoletoImage(
           const full = d.place === 'top' || d.place === 'bottom'
           const w = full ? W : (d.width ?? 70) * 2
           const pos = {
-            top: { top: 0, left: 0 }, bottom: { bottom: 0, left: 0 },
-            tl: { top: 8, left: 8 }, tr: { top: 8, right: 8 }, bl: { bottom: 8, left: 8 }, br: { bottom: 8, right: 8 },
+            top: { top: 0, left: 0 }, bottom: { bottom: BANNER, left: 0 },
+            tl: { top: 8, left: 8 }, tr: { top: 8, right: 8 }, bl: { bottom: BANNER + 8, left: 8 }, br: { bottom: BANNER + 8, right: 8 },
           }[d.place]
           return <img key={i} src={d.data} width={w} height={Math.round(w / d.ratio)} style={{ position: 'absolute', ...pos }} />
         })}
+
+        <div style={{ position: 'absolute', bottom: 0, left: 0, width: W, height: BANNER, display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#1c1917' }}>
+          <img src={LOGO_DATA_URI} width={Math.round(56 * LOGO_WIDTH / LOGO_HEIGHT)} height={56} />
+          <div style={{ display: 'flex', fontSize: 20, letterSpacing: 2, color: '#d6d3d1', marginLeft: 18 }}>Invitaciones digitales</div>
+        </div>
       </div>
     ),
     { width: W, height, headers },

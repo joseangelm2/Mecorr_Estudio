@@ -35,7 +35,7 @@ export async function ensureTicketLink(projectId: string): Promise<string | null
 
 export type TicketProject = Pick<
   Project,
-  'id' | 'slug' | 'template' | 'quinceanera_name' | 'event_date' | 'ceremony' | 'color_theme' | 'extra_config' | 'hero_photo_url' | 'photos' | 'rsvp_phone' | 'tiene_lista_invitados'
+  'id' | 'slug' | 'template' | 'quinceanera_name' | 'event_date' | 'ceremony' | 'reception' | 'color_theme' | 'extra_config' | 'hero_photo_url' | 'photos' | 'rsvp_phone' | 'tiene_lista_invitados'
 >
 
 /** Proyecto PUBLICADO al que pertenece el token; null si no existe o está en borrador. */
@@ -46,7 +46,7 @@ export async function findTicketProject(token: unknown): Promise<TicketProject |
   if (!link) return null
   const { data } = await db
     .from('projects')
-    .select('id, slug, template, quinceanera_name, event_date, ceremony, color_theme, extra_config, hero_photo_url, photos, rsvp_phone, tiene_lista_invitados')
+    .select('id, slug, template, quinceanera_name, event_date, ceremony, reception, color_theme, extra_config, hero_photo_url, photos, rsvp_phone, tiene_lista_invitados')
     .eq('id', link.project_id)
     .eq('status', 'published')
     .maybeSingle()
