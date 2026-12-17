@@ -21,10 +21,15 @@ export default function MagicalRSVP({ project }: Props) {
   const contacts = getRsvpContacts(project);
   const email = getRsvpEmail(project);
 
+  // Diminutivo capturado en el admin; sin él, solo el primer nombre
+  const festejada =
+    (project.extra_config?.nickname as string | undefined)?.trim() ||
+    project.quinceanera_name.trim().split(/\s+/)[0]
+
   function buildMessage(familia: string) {
     return attending
-      ? `Hola, soy ${familia} y confirmo mi asistencia.`
-      : `Hola, soy ${familia} y lamentablemente, no podré asistir.`;
+      ? `Hola, soy ${familia} y confirmo mi asistencia a los XV años de ${festejada}.`
+      : `Hola, soy ${familia} y no podré asistir a los XV años de ${festejada}.`;
   }
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {

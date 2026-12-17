@@ -194,3 +194,9 @@ Ajuste (mismo día): el PDF ya no viaja en base64; la pantalla final (`RegistroD
 ### [2026-12-16] coder — Boleto como imagen en la vista previa de WhatsApp
 - El mensaje lleva /boletos/[token]/pase?n=&name= (página con og:image) en vez del PNG directo; og:image = /preview (JPEG ~50 KB; el PNG pesa ~300 KB y WhatsApp lo degrada). PNG de descarga sigue en /png.
 - [2026-12-16] Cambio: /preview (og:image del pase) ahora devuelve la foto hero de la invitación en JPEG 1200 px; sin foto cae al boleto.
+
+### [2026-12-17] coder — Magical: separador entre padres y padrinos
+- MagicalParents: el separador ya no va bajo cada título; sale una sola vez entre las secciones (solo si hay padres y padrinos). Clase .parents-divider en magical.css.
+
+### [2026-12-17] coder — Magical: mensaje de confirmación con la festejada
+- Mensaje: "Hola, soy X y confirmo mi asistencia a los XV años de <diminutivo>." Diminutivo = extra_config.nickname (campo nuevo en ProjectForm, solo magical, sin migración); vacío → primer nombre de quinceanera_name. Solo MagicalRSVP; las otras plantillas no cambian.

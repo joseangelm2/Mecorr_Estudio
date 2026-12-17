@@ -44,6 +44,7 @@ export interface ProjectFormData {
   gift_store: string
   parents_title: string
   padrinos_title: string
+  nickname: string
   color_theme: string
   invitation_text: string
   show_video: boolean
@@ -221,6 +222,7 @@ async function formDataToProject(data: ProjectFormData) {
     extra_config: {
       ...(data.parents_title  ? { parents_title:  data.parents_title  } : {}),
       ...(data.padrinos_title ? { padrinos_title: data.padrinos_title } : {}),
+      ...(data.nickname?.trim() ? { nickname: data.nickname.trim().slice(0, 30) } : {}),
       // dress code palette / reference image — disponible para todas las plantillas
       ...(data.show_dress_palette ? { show_dress_palette: true } : {}),
       ...(data.dress_palette.length > 0 ? { dress_palette: data.dress_palette } : {}),
