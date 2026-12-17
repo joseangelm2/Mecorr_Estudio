@@ -190,3 +190,6 @@ Ajuste (mismo día): el PDF ya no viaja en base64; la pantalla final (`RegistroD
 
 ### [2026-12-16] coder — Boleto: QR a la recepción + banner MeCorr
 - "Lugar" y QR salen de la recepción (sin recepción no hay Lugar ni QR). QR usa reception.mapsUrl (fallback mapLink), sin caer a la ceremonia; sin dato de recepción no hay QR. Banner oscuro al pie con LOGO_DATA_URI; decoraciones inferiores se suben BANNER px.
+
+### [2026-12-16] coder — Boleto como imagen en la vista previa de WhatsApp
+- El mensaje lleva /boletos/[token]/pase?n=&name= (página con og:image) en vez del PNG directo; og:image = /preview (JPEG ~50 KB; el PNG pesa ~300 KB y WhatsApp lo degrada). PNG de descarga sigue en /png.
