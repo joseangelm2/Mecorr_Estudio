@@ -66,7 +66,7 @@ export default function EsmeraldaRSVP({ project }: Props) {
       {project.template !== "esmeralda-especial" && project.dress_code?.notes && (
         <section className="informacion-importante no-print" style={{ marginTop: "1%", marginBottom: "2%" }}>
           <h2>Información Importante</h2>
-          <p className="texto">❖ {project.dress_code.notes}</p>
+          <p className="texto whitespace-pre-wrap">❖ {project.dress_code.notes}</p>
         </section>
       )}
 

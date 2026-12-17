@@ -339,7 +339,7 @@ export default function RosaGoldContent({ project }: Props) {
               <img src="/images/rosagold/base/vestimenta.png" alt="Vestimenta" className="rg-vestimenta-img" />
               <div className="esp-peq" />
               <div className="rg-greeting">{project.dress_code.colors || "Formal"}</div>
-              {project.dress_code.notes && <><br /><div className="rg-text">{project.dress_code.notes}</div></>}
+              {project.dress_code.notes && <><br /><div className="rg-text whitespace-pre-wrap">{project.dress_code.notes}</div></>}
               <DressCodePalette project={project} />
               <br />
               <div className="rg-announcement-color" style={{ fontSize: "clamp(1.5rem, 4vw, 2rem)" }}>Te Espero</div>

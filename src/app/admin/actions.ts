@@ -23,11 +23,13 @@ export interface ProjectFormData {
   hero_photo_url: string
   parent_names: string[]
   padrinos: string[]
+  ceremony_title: string
   ceremony_venue: string
   ceremony_address: string
   ceremony_time: string
   ceremony_map_link: string
   ceremony_photo_url: string
+  reception_title: string
   reception_venue: string
   reception_address: string
   reception_time: string
@@ -168,6 +170,7 @@ async function formDataToProject(data: ProjectFormData) {
     parent_names: data.parent_names.filter(Boolean),
     padrinos: data.padrinos.filter(Boolean),
     ceremony: (data.ceremony_venue || data.ceremony_address) ? {
+      ...(data.ceremony_title?.trim() ? { title: data.ceremony_title.trim() } : {}),
       venue: data.ceremony_venue,
       address: data.ceremony_address,
       time: data.ceremony_time,
@@ -176,6 +179,7 @@ async function formDataToProject(data: ProjectFormData) {
       photoUrl: data.ceremony_photo_url || undefined,
     } : null,
     reception: (data.reception_venue || data.reception_address) ? {
+      ...(data.reception_title?.trim() ? { title: data.reception_title.trim() } : {}),
       venue: data.reception_venue,
       address: data.reception_address,
       time: data.reception_time,

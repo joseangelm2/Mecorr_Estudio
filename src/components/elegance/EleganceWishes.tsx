@@ -50,7 +50,7 @@ export default function EleganceWishes({ project, hashtag, mode = 'instagram', s
       {dressCodeNotes && (
         <div className="extra show-p-y">
           <h3>Información Importante</h3>
-          <p className="importante">❖ {dressCodeNotes}</p>
+          <p className="importante whitespace-pre-wrap">❖ {dressCodeNotes}</p>
         </div>
       )}
     </>

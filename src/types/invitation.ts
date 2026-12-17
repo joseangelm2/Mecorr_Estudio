@@ -7,6 +7,8 @@ export interface TimelineItem {
 }
 
 export interface LocationInfo {
+  /** Título opcional de la tarjeta (Magical); vacío usa "La Ceremonia será en:" / "La Recepción será en:" */
+  title?: string;
   time: string;
   venue: string;
   address: string;

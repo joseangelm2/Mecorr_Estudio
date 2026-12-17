@@ -86,7 +86,7 @@ export default function EsmeraldaGifts({ project }: Props) {
               <p className="texto">{project.dress_code.colors || "Vestimenta Formal"}</p>
               {/* En Especial las notas van aquí; en Esmeralda siguen en "Información Importante". */}
               {project.template === "esmeralda-especial" && project.dress_code.notes && (
-                <p className="texto">❖ {project.dress_code.notes}</p>
+                <p className="texto whitespace-pre-wrap">❖ {project.dress_code.notes}</p>
               )}
               <DressCodePalette project={project} />
             </div>

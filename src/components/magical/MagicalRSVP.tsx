@@ -60,7 +60,7 @@ export default function MagicalRSVP({ project }: Props) {
       {project.important_info_text && (
         <section className="informacion-importante no-print" style={{ marginTop: "1%", marginBottom: "2%" }}>
           <h2>Información Importante</h2>
-          <p className="texto" style={{ whiteSpace: "pre-line" }}>❖ {project.important_info_text}</p>
+          <p className="texto whitespace-pre-wrap" style={{ whiteSpace: "pre-wrap" }}>❖ {project.important_info_text}</p>
         </section>
       )}
 
