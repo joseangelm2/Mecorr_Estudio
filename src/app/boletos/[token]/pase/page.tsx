@@ -39,7 +39,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
     title,
     description,
     robots: { index: false, follow: false },
-    openGraph: { title, description, type: 'website', images: [{ url: image, width: 600, height: 1000, type: 'image/jpeg' }] },
+    openGraph: { title, description, type: 'website', images: [{ url: image, type: 'image/jpeg' }] },
     twitter: { card: 'summary_large_image', title, description, images: [image] },
   }
 }

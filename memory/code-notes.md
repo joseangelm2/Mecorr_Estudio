@@ -193,3 +193,4 @@ Ajuste (mismo día): el PDF ya no viaja en base64; la pantalla final (`RegistroD
 
 ### [2026-12-16] coder — Boleto como imagen en la vista previa de WhatsApp
 - El mensaje lleva /boletos/[token]/pase?n=&name= (página con og:image) en vez del PNG directo; og:image = /preview (JPEG ~50 KB; el PNG pesa ~300 KB y WhatsApp lo degrada). PNG de descarga sigue en /png.
+- [2026-12-16] Cambio: /preview (og:image del pase) ahora devuelve la foto hero de la invitación en JPEG 1200 px; sin foto cae al boleto.

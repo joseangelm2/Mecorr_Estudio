@@ -16,7 +16,7 @@ export interface BoletoAssets {
 }
 
 /** Solo imágenes del propio sitio o del Storage del proyecto: nunca URLs arbitrarias. */
-async function download(src: string, origin: string): Promise<Buffer | null> {
+export async function download(src: string, origin: string): Promise<Buffer | null> {
   try {
     const url = new URL(src, origin)
     const allowed = [origin, process.env.NEXT_PUBLIC_SUPABASE_URL].filter(Boolean).map(u => new URL(u!).host)
