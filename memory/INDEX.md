@@ -61,3 +61,5 @@
 - [2026-12-16] code-notes — boleto: vista previa WhatsApp (pase + preview JPEG)
 - [2026-12-17] code-notes — Magical: separador entre padres y padrinos
 - [2026-12-17] code-notes — Magical: confirmación con nombre de la festejada + campo diminutivo
+- [2026-12-17] code-notes — notas importantes respetan saltos y espacios
+- [2026-12-17] code-notes — Magical: título de ceremonia/recepción, hora antes del mapa

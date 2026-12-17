@@ -200,3 +200,9 @@ Ajuste (mismo día): el PDF ya no viaja en base64; la pantalla final (`RegistroD
 
 ### [2026-12-17] coder — Magical: mensaje de confirmación con la festejada
 - Mensaje: "Hola, soy X y confirmo mi asistencia a los XV años de <diminutivo>." Diminutivo = extra_config.nickname (campo nuevo en ProjectForm, solo magical, sin migración); vacío → primer nombre de quinceanera_name. Solo MagicalRSVP; las otras plantillas no cambian.
+
+### [2026-12-17] coder — Respetar saltos y espacios en notas importantes
+- whitespace-pre-wrap en todos los textos que muestran dress_code.notes ("Notas adicionales") e important_info_text (Información Importante) en 14 plantillas + VestimentaSection. Love ya parte por líneas (items con ❖) y descarta líneas vacías.
+
+### [2026-12-17] coder — Magical: título en Ceremonia/Recepción y hora antes del mapa
+- LocationInfo.title (jsonb, sin migración) con campo en ProjectForm (solo magical); por defecto 'La Ceremonia será en:' / 'La Recepción será en:'. Orden de la tarjeta: título, lugar, dirección, hora, botón mapa.

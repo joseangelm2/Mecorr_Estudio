@@ -61,8 +61,8 @@ function toFormData(project?: Project): ProjectFormData {
       quinceanera_name: '', guest_name: '', event_date: '',
       rsvp_phone: '', hashtag: '', instagram_mode: 'instagram', show_instagram_album: true, music_url: '', hero_photo_url: '',
       parent_names: ['', ''], padrinos: ['', ''],
-      ceremony_venue: '', ceremony_address: '', ceremony_time: '', ceremony_map_link: '', ceremony_photo_url: '',
-      reception_venue: '', reception_address: '', reception_time: '', reception_map_link: '', reception_photo_url: '',
+      ceremony_title: '', ceremony_venue: '', ceremony_address: '', ceremony_time: '', ceremony_map_link: '', ceremony_photo_url: '',
+      reception_title: '', reception_venue: '', reception_address: '', reception_time: '', reception_map_link: '', reception_photo_url: '',
       itinerary: [{ time: '', description: '', icon: '' }],
       dress_code_colors: '', dress_code_notes: '',
       photos: [''],
@@ -156,11 +156,13 @@ function toFormData(project?: Project): ProjectFormData {
     hero_photo_url: project.hero_photo_url ?? '',
     parent_names: project.parent_names.length ? project.parent_names : ['', ''],
     padrinos: project.padrinos.length ? project.padrinos : ['', ''],
+    ceremony_title: project.ceremony?.title ?? '',
     ceremony_venue: project.ceremony?.venue ?? '',
     ceremony_address: project.ceremony?.address ?? '',
     ceremony_time: project.ceremony?.time ?? '',
     ceremony_map_link: project.ceremony?.mapsUrl ?? project.ceremony?.mapLink ?? '',
     ceremony_photo_url: project.ceremony?.photoUrl ?? '',
+    reception_title: project.reception?.title ?? '',
     reception_venue: project.reception?.venue ?? '',
     reception_address: project.reception?.address ?? '',
     reception_time: project.reception?.time ?? '',
@@ -882,6 +884,11 @@ export default function ProjectForm({ project }: Props) {
       {/* Tab 3: Ceremonia */}
       {activeTab === 3 && (
         <div className="space-y-6">
+          {form.template === 'magical' && (
+            <Field title="Título (solo Magical)">
+              <input type="text" value={form.ceremony_title} onChange={e => set('ceremony_title', e.target.value)} className={input} placeholder="La Ceremonia será en:" maxLength={60} />
+            </Field>
+          )}
           <div className="grid grid-cols-2 gap-5">
             <Field title="Nombre del lugar">
               <textarea rows={2} value={form.ceremony_venue} onChange={e => set('ceremony_venue', e.target.value)} className={input} placeholder="Parroquia de San Juan" />
@@ -916,6 +923,11 @@ export default function ProjectForm({ project }: Props) {
       {/* Tab 4: Recepción */}
       {activeTab === 4 && (
         <div className="space-y-6">
+          {form.template === 'magical' && (
+            <Field title="Título (solo Magical)">
+              <input type="text" value={form.reception_title} onChange={e => set('reception_title', e.target.value)} className={input} placeholder="La Recepción será en:" maxLength={60} />
+            </Field>
+          )}
           <div className="grid grid-cols-2 gap-5">
             <Field title="Nombre del salón">
               <textarea rows={2} value={form.reception_venue} onChange={e => set('reception_venue', e.target.value)} className={input} placeholder="Salón Imperial" />

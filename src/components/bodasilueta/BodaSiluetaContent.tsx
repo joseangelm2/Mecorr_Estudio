@@ -317,7 +317,7 @@ export default function BodaSiluetaContent({ project }: Props) {
             <img src={iconoVestimenta} alt="Vestimenta" className="bs-vestimenta-img" />
             <p className="bs-text">{project.dress_code.colors}</p>
             {project.dress_code.notes && (
-              <p className="bs-text" style={{ marginTop: "8px", fontSize: "13px", color: "var(--bs-primary, #cb997e)" }}>❖ {project.dress_code.notes}</p>
+              <p className="bs-text whitespace-pre-wrap" style={{ marginTop: "8px", fontSize: "13px", color: "var(--bs-primary, #cb997e)" }}>❖ {project.dress_code.notes}</p>
             )}
             <DressCodePalette project={project} />
           </section>
@@ -412,7 +412,7 @@ export default function BodaSiluetaContent({ project }: Props) {
           <section className="bs-section">
             <h2 className="bs-section-title">Información Importante</h2>
             <hr className="bs-section-line" />
-            <p className="bs-info-item">{project.important_info_text}</p>
+            <p className="bs-info-item whitespace-pre-wrap">{project.important_info_text}</p>
           </section>
         </div>
       )}

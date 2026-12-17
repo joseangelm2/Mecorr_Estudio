@@ -275,7 +275,7 @@ export default function PinkContent({ project }: Props) {
           <img src="/images/pink/base/vestimenta.png" style={{ width: "30%", marginBottom: "3%" }} alt="Vestimenta" />
           <h3>Código de Vestimenta</h3>
           <p className="texto">{project.dress_code.colors || "Vestimenta Formal"}</p>
-          {project.dress_code.notes && <p className="texto">{project.dress_code.notes}</p>}
+          {project.dress_code.notes && <p className="texto whitespace-pre-wrap">{project.dress_code.notes}</p>}
         </div>
       )}
 
@@ -371,7 +371,7 @@ export default function PinkContent({ project }: Props) {
       {project.dress_code?.notes && (
         <div className="extra show-p-y">
           <h3>Información Importante</h3>
-          <p className="importante">❖ {project.dress_code.notes}</p>
+          <p className="importante whitespace-pre-wrap">❖ {project.dress_code.notes}</p>
         </div>
       )}
 

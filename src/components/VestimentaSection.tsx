@@ -47,7 +47,7 @@ export default function VestimentaSection({
             </p>
             {dressCode.notes ? (
               <p
-                className="mb-30 color-textos text-center wow fadeInUp"
+                className="mb-30 color-textos text-center wow fadeInUp whitespace-pre-wrap"
                 style={{ fontSize: "15px", fontStyle: "italic" }}
               >
                 {dressCode.notes}

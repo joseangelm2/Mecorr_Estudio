@@ -47,7 +47,7 @@ export default function MagicalGifts({ project }: Props) {
             <img src="/images/magical/vestimenta.png" alt="Vestimenta" />
             <p className="texto">{project.dress_code.colors}</p>
             {project.dress_code.notes && (
-              <p className="texto" style={{ fontSize: "3.5vw", marginTop: "2%" }}>❖ {project.dress_code.notes}</p>
+              <p className="texto whitespace-pre-wrap" style={{ fontSize: "3.5vw", marginTop: "2%" }}>❖ {project.dress_code.notes}</p>
             )}
             <DressCodePalette project={project} />
           </div>

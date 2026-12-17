@@ -138,7 +138,7 @@ export default function ZafiroGifts({ project }: Props) {
           />
           <h3>Código de Vestimenta</h3>
           <p className="texto">{project.dress_code.colors || "Vestimenta Formal"}</p>
-          {project.dress_code.notes && <p className="texto">{project.dress_code.notes}</p>}
+          {project.dress_code.notes && <p className="texto whitespace-pre-wrap">{project.dress_code.notes}</p>}
           <DressCodePalette project={project} />
         </div>
       )}
@@ -186,7 +186,7 @@ export default function ZafiroGifts({ project }: Props) {
       {project.important_info_text && (
         <div className="extra show-p-y">
           <h3>Información Importante</h3>
-          <p className="importante">❖ {project.important_info_text}</p>
+          <p className="importante whitespace-pre-wrap">❖ {project.important_info_text}</p>
         </div>
       )}
     </>

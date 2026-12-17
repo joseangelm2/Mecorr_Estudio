@@ -198,7 +198,7 @@ export default function SelloRosaContent({ project }: Props) {
             <img src="/images/sellorosa/base/vestimenta.png" alt="Vestimenta" className="sr-vestimenta-img" />
             <p className="sr-text">{project.dress_code.colors}</p>
             {project.dress_code.notes && (
-              <p className="sr-text" style={{ marginTop: "8px", fontSize: "13px", color: "#f5babc" }}>❖ {project.dress_code.notes}</p>
+              <p className="sr-text whitespace-pre-wrap" style={{ marginTop: "8px", fontSize: "13px", color: "#f5babc" }}>❖ {project.dress_code.notes}</p>
             )}
             <DressCodePalette project={project} />
           </section>
@@ -278,7 +278,7 @@ export default function SelloRosaContent({ project }: Props) {
           <h2 className="sr-section-title">Información Importante</h2>
           <hr className="sr-section-line" />
           {project.dress_code?.notes && (
-            <p className="sr-info-item">❖ {project.dress_code.notes}</p>
+            <p className="sr-info-item whitespace-pre-wrap">❖ {project.dress_code.notes}</p>
           )}
           {project.confirmation_phrase && (
             <p className="sr-info-item">❖ {project.confirmation_phrase}</p>
