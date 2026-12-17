@@ -187,3 +187,6 @@ Ajuste (mismo día): el PDF ya no viaja en base64; la pantalla final (`RegistroD
 - Render único `renderBoletoImage` (src/lib/boletos/render-png.tsx) para la página pública y la Lista. Se borraron BoletoPDF.tsx y boleto-render.ts.
 - ya no hay ZIP ni "Todos": solo el PNG individual (/i/[slug]/admin/boletos/[id]).
 - El boleto lleva "Pase digital para N persona(s)". Asientos = num_invitados (mín. 1, sin tope de 6 en la Lista).
+
+### [2026-12-16] coder — Boleto: QR a la recepción + banner MeCorr
+- "Lugar" y QR salen de la recepción (sin recepción no hay Lugar ni QR). QR usa reception.mapsUrl (fallback mapLink), sin caer a la ceremonia; sin dato de recepción no hay QR. Banner oscuro al pie con LOGO_DATA_URI; decoraciones inferiores se suben BANNER px.

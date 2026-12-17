@@ -17,7 +17,7 @@ export async function GET(req: NextRequest, { params }: Params) {
 
   const { data: project } = await supabase
     .from('projects')
-    .select('id, template, quinceanera_name, event_date, ceremony, color_theme, extra_config, hero_photo_url, photos')
+    .select('id, template, quinceanera_name, event_date, ceremony, reception, color_theme, extra_config, hero_photo_url, photos')
     .eq('slug', slug)
     .single()
 
