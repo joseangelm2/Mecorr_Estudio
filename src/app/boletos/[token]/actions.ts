@@ -9,6 +9,7 @@ export interface PreparedMessage {
   text: string
   waUrl: string
   ticketUrl: string
+  pngUrl: string
   inviteUrl: string
 }
 
@@ -105,7 +106,10 @@ export async function prepareTicketMessage(
     inviteUrl = `${base}/i/${project.slug}?p=${linkToken}`
   }
 
-  const ticketUrl = `${base}/boletos/${token}/png?n=${seats}&name=${encodeURIComponent(name)}`
+  const q = `n=${seats}&name=${encodeURIComponent(name)}`
+  // El mensaje lleva la página del pase: WhatsApp la muestra con el boleto como imagen grande
+  const ticketUrl = `${base}/boletos/${token}/pase?${q}`
+  const pngUrl = `${base}/boletos/${token}/png?${q}&download=1`
   const confirm = project.rsvp_phone?.trim()
   const lines = [
     intro.replaceAll('{nombre}', name),
@@ -115,5 +119,5 @@ export async function prepareTicketMessage(
   ].filter(Boolean)
   const text = lines.join('\n\n')
 
-  return { text, ticketUrl, inviteUrl, waUrl: `https://wa.me/${phone}?text=${encodeURIComponent(text)}` }
+  return { text, ticketUrl, pngUrl, inviteUrl, waUrl: `https://wa.me/${phone}?text=${encodeURIComponent(text)}` }
 }

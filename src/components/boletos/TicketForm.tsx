@@ -112,7 +112,7 @@ export function TicketForm({ token, festejada, evento, confirmPhone, colors }: P
             <button type="button" onClick={copy} className="rounded-xl border border-gray-200 px-3 py-2 text-sm">
               {copied ? '¡Copiado!' : 'Copiar mensaje'}
             </button>
-            <a href={`${result.ticketUrl}&download=1`} download={`boleto-${seats}.png`} className="rounded-xl border border-gray-200 px-3 py-2 text-center text-sm">
+            <a href={result.pngUrl} download={`boleto-${seats}.png`} className="rounded-xl border border-gray-200 px-3 py-2 text-center text-sm">
               Descargar PNG
             </a>
           </div>
