@@ -63,3 +63,4 @@
 - [2026-12-17] code-notes — Magical: confirmación con nombre de la festejada + campo diminutivo
 - [2026-12-17] code-notes — notas importantes respetan saltos y espacios
 - [2026-12-17] code-notes — Magical: título de ceremonia/recepción, hora antes del mapa
+- [2026-12-22] code-notes — Esmeralda Especial: sin foto de lugar no muestra imagen

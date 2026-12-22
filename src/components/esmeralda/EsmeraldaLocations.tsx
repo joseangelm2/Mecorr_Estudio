@@ -7,6 +7,11 @@ interface Props {
 export default function EsmeraldaLocations({ project }: Props) {
   if (!project.ceremony && !project.reception) return null;
 
+  // Esmeralda Especial: sin foto capturada no se muestra imagen (la normal usa una de respaldo)
+  const soloFotoPropia = project.template === "esmeralda-especial";
+  const fotoCeremonia = project.ceremony?.photoUrl || (soloFotoPropia ? "" : "/images/esmeralda/iglesia.jpg");
+  const fotoRecepcion = project.reception?.photoUrl || (soloFotoPropia ? "" : "/images/esmeralda/evento.jpg");
+
   return (
     <>
       {project.ceremony && (
@@ -17,7 +22,7 @@ export default function EsmeraldaLocations({ project }: Props) {
           target="_blank"
           rel="noopener noreferrer"
         >
-          <img className="con-foto" src={project.ceremony.photoUrl || "/images/esmeralda/iglesia.jpg"} alt="Iglesia" />
+          {fotoCeremonia && <img className="con-foto" src={fotoCeremonia} alt="Iglesia" />}
           <h4 className="nombre texto">{project.ceremony.venue}</h4>
           <h4 className="direccion texto">{project.ceremony.address}</h4>
           <div className="button no-print">Ir al Mapa</div>
@@ -33,7 +38,7 @@ export default function EsmeraldaLocations({ project }: Props) {
           target="_blank"
           rel="noopener noreferrer"
         >
-          <img className="con-foto" src={project.reception.photoUrl || "/images/esmeralda/evento.jpg"} alt="Evento" />
+          {fotoRecepcion && <img className="con-foto" src={fotoRecepcion} alt="Evento" />}
           <h4 className="nombre texto">{project.reception.venue}</h4>
           <h4 className="direccion texto">{project.reception.address}</h4>
           <div className="button no-print">Ir al Mapa</div>
