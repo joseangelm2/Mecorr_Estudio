@@ -206,3 +206,6 @@ Ajuste (mismo día): el PDF ya no viaja en base64; la pantalla final (`RegistroD
 
 ### [2026-12-17] coder — Magical: título en Ceremonia/Recepción y hora antes del mapa
 - LocationInfo.title (jsonb, sin migración) con campo en ProjectForm (solo magical); por defecto 'La Ceremonia será en:' / 'La Recepción será en:'. Orden de la tarjeta: título, lugar, dirección, hora, botón mapa.
+
+### [2026-12-22] coder — Esmeralda Especial: sin foto de ceremonia/recepción no se muestra imagen
+- EsmeraldaLocations es compartido con Esmeralda. Solo si project.template === "esmeralda-especial" se omite el <img> cuando no hay photoUrl; Esmeralda normal conserva sus imágenes de respaldo (/images/esmeralda/iglesia.jpg y evento.jpg).
