@@ -19,6 +19,7 @@ const templateMap: Record<TemplateId, TemplateComponent> = {
   'esmeralda-especial': dynamic(() => import('./EsmeraldaEspecialTemplate')),
   bodasilueta: dynamic(() => import('./BodaSiluetaTemplate')),
   bodasobre: dynamic(() => import('./BodaSobreTemplate')),
+  susurro: dynamic(() => import('./SusurroTemplate')),
 }
 
 interface Props {

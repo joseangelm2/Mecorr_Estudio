@@ -47,6 +47,7 @@ export type TemplateId =
   | 'esmeralda-especial'
   | 'bodasilueta'
   | 'bodasobre'
+  | 'susurro'
 
 export interface Project {
   id: string

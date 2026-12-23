@@ -17,7 +17,7 @@ export async function GET(req: NextRequest, { params }: Params) {
 
   const { data: inv } = await supabase
     .from('invitados')
-    .select('id, device_id, titular, estado')
+    .select('id, device_id, titular, estado, num_invitados')
     .eq('token', token)
     .single()
 
@@ -39,12 +39,12 @@ export async function GET(req: NextRequest, { params }: Params) {
       }
       await supabase.from('invitados').update(update).eq('id', inv.id)
     }
-    return NextResponse.json({ allowed: true, firstTime: true, invitadoId: inv.id, titular: inv.titular })
+    return NextResponse.json({ allowed: true, firstTime: true, invitadoId: inv.id, titular: inv.titular, pases: inv.num_invitados })
   }
 
   // Mismo dispositivo
   if (deviceId && inv.device_id === deviceId) {
-    return NextResponse.json({ allowed: true, firstTime: false, invitadoId: inv.id, titular: inv.titular })
+    return NextResponse.json({ allowed: true, firstTime: false, invitadoId: inv.id, titular: inv.titular, pases: inv.num_invitados })
   }
 
   // Dispositivo diferente → bloquear

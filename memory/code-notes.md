@@ -209,3 +209,11 @@ Ajuste (mismo día): el PDF ya no viaja en base64; la pantalla final (`RegistroD
 
 ### [2026-12-22] coder — Esmeralda Especial: sin foto de ceremonia/recepción no se muestra imagen
 - EsmeraldaLocations es compartido con Esmeralda. Solo si project.template === "esmeralda-especial" se omite el <img> cuando no hay photoUrl; Esmeralda normal conserva sus imágenes de respaldo (/images/esmeralda/iglesia.jpg y evento.jpg).
+
+### [2026-12-22] coder — Plantilla Susurro (clon de un diseño externo)
+- Nueva plantilla `susurro` (TemplateId, TemplateRenderer, ProjectForm, nuevo-cliente, client-link-actions, boleto-theme). Componente único `SusurroTemplate.tsx` + `src/app/susurro/susurro.css` (todo escopado a `.t-susurro`; paleta fija rosa/salvia/dorado, sin selector de tema). Imagen de rosas en `public/images/susurro/roses.png`.
+- Fuentes: Cormorant (normal+itálica, variable) y Jost en `/i/[slug]/layout.tsx` como `--font-susurro-serif` y `--font-jost`.
+- Trampa: `globals.css` tiene `* { font-family: Supreme }`, que rompe la herencia de fuentes. La hoja de Susurro pone `font-family: inherit` en `.t-susurro *`.
+- Datos: nombre en portada = primer nombre; un solo lugar = recepción (o ceremonia si no hay) con los dos horarios; si la ceremonia es en otro lugar se agrega una línea con su mapa. Secciones opcionales: itinerario, video, lluvia de sobres, datos bancarios. Campo `nickname` (diminutivo) ahora también para Susurro.
+- Invitación personalizada: la tarjeta de pases usa `pases` (nuevo en `GuestContext` y en `/api/verificar-dispositivo`, desde `invitados.num_invitados`). No hay selector de cantidad: `confirm()` solo guarda SI/NO.
+- Dev: abrir con `localhost:3111`, no `127.0.0.1` (Next bloquea los recursos de HMR y la página no hidrata).

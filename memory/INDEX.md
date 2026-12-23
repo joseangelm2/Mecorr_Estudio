@@ -64,3 +64,4 @@
 - [2026-12-17] code-notes — notas importantes respetan saltos y espacios
 - [2026-12-17] code-notes — Magical: título de ceremonia/recepción, hora antes del mapa
 - [2026-12-22] code-notes — Esmeralda Especial: sin foto de lugar no muestra imagen
+- [2026-12-22] code-notes — Plantilla Susurro (nueva) + pases en GuestContext

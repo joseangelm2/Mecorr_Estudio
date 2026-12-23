@@ -7,6 +7,8 @@ interface GuestContextValue {
   token: string | null
   slug: string
   titular: string
+  /** Pases asignados al invitado (num_invitados); 0 si aún no se conoce. */
+  pases: number
   rsvpPhone: string
   status: 'loading' | 'verified' | 'blocked' | 'confirmed'
   confirmacion: 'SI' | 'NO' | null
@@ -18,6 +20,7 @@ const GuestContext = createContext<GuestContextValue>({
   token: null,
   slug: '',
   titular: '',
+  pases: 0,
   rsvpPhone: '',
   status: 'loading',
   confirmacion: null,
@@ -35,6 +38,7 @@ interface ProviderProps {
 
 export function GuestProvider({ token, slug, rsvpPhone, festejada, children }: ProviderProps) {
   const [titular, setTitular] = useState('')
+  const [pases, setPases] = useState(0)
   const [status, setStatus] = useState<GuestContextValue['status']>(token ? 'loading' : 'verified')
   const [confirmacion, setConfirmacion] = useState<'SI' | 'NO' | null>(null)
   const [error, setError] = useState<string | null>(null)
@@ -58,6 +62,7 @@ export function GuestProvider({ token, slug, rsvpPhone, festejada, children }: P
       }
 
       setTitular(json.titular ?? '')
+      setPases(Number(json.pases) || 0)
       setStatus('verified')
     }
 
@@ -85,7 +90,7 @@ export function GuestProvider({ token, slug, rsvpPhone, festejada, children }: P
   }, [token, slug, rsvpPhone, titular, festejada])
 
   return (
-    <GuestContext.Provider value={{ token, slug, titular, rsvpPhone, status, confirmacion, error, confirm }}>
+    <GuestContext.Provider value={{ token, slug, titular, pases, rsvpPhone, status, confirmacion, error, confirm }}>
       {children}
     </GuestContext.Provider>
   )

@@ -16,6 +16,7 @@ const TEMPLATES = [
   { value: 'esmeralda-especial', label: 'Esmeralda Especial' },
   { value: 'bodasilueta', label: 'Boda Silueta' },
   { value: 'bodasobre', label: 'Boda Sobre' },
+  { value: 'susurro', label: 'Susurro' },
 ]
 
 export default function NuevoClientePage() {

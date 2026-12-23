@@ -160,6 +160,16 @@ export function boletoTheme(project: BoletoProject): BoletoTheme {
       }
     }
 
+    case 'susurro':
+      return {
+        page: '#fffaf4',
+        decorations: [
+          { src: '/images/susurro/roses.png', place: 'tl', width: 110 },
+          { src: '/images/susurro/roses.png', place: 'br', width: 110, flipX: true, flipY: true },
+        ],
+        heading: '#87525e', subheading: '#56634d', accent: '#ad8955', ...WHITE_CARD,
+      }
+
     case 'magical': {
       const t = custom ? magicalThemeFromColor(custom) : pick(MAGICAL_THEMES, DEFAULT_MAGICAL_THEME)
       const accent = titulos || t.accent

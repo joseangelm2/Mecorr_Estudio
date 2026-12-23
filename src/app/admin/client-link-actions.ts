@@ -20,7 +20,7 @@ async function requireAdmin() {
 
 const TEMPLATE_IDS: TemplateId[] = [
   'sobre', 'esmeralda', 'pink', 'love', 'zafiro', 'elegance', 'sellorosa', 'rosagold',
-  'magical', 'especial', 'esmeralda-especial', 'bodasilueta', 'bodasobre',
+  'magical', 'especial', 'esmeralda-especial', 'bodasilueta', 'bodasobre', 'susurro',
 ]
 
 const newToken = () => randomBytes(32).toString('base64url')
