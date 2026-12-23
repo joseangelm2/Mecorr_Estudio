@@ -81,9 +81,11 @@ export default function SusurroTemplate({ project }: Props) {
   const heroOffset = project.hero_photo_url ? 1 : 0
 
   // Un solo lugar con los dos horarios: el de la recepción, o el de la ceremonia si no hay.
-  const venue = project.reception ?? project.ceremony
+  // Un lugar cuenta si tiene nombre o dirección; la ceremonia puede traer solo título y hora.
+  const isPlace = (l: LocationInfo | null) => Boolean(l && (l.venue?.trim() || l.address?.trim()))
+  const venue = [project.reception, project.ceremony].find(isPlace) ?? null
   const ceremonyElsewhere =
-    project.ceremony && project.reception && project.ceremony.venue.trim() !== project.reception.venue.trim()
+    isPlace(project.ceremony) && isPlace(project.reception) && (project.ceremony?.venue ?? '').trim() !== (project.reception?.venue ?? '').trim()
       ? project.ceremony
       : null
   // Títulos personalizables desde el admin; por omisión, "Ceremonia" y "Recepción"
@@ -93,6 +95,7 @@ export default function SusurroTemplate({ project }: Props) {
     project.ceremony?.time ? { label: ceremonyLabel, time: project.ceremony.time } : null,
     project.reception?.time ? { label: receptionLabel, time: project.reception.time } : null,
   ].filter((x): x is { label: string; time: string } => x !== null)
+  const showEvent = Boolean(venue) || schedule.length > 0
   const venuePhoto = project.reception?.photoUrl || project.ceremony?.photoUrl || ''
 
   const store = project.gift_registry?.giftStore ?? 'liverpool'
@@ -189,7 +192,7 @@ export default function SusurroTemplate({ project }: Props) {
 
   const navLinks = [
     (parents.length > 0 || padrinos.length > 0) && { id: 'familia', label: 'Familia' },
-    venue && { id: 'eventos', label: 'Celebración' },
+    showEvent && { id: 'eventos', label: 'Celebración' },
     gallery.length > 0 && { id: 'fotos', label: 'Fotos' },
     hasDetails && { id: 'detalles', label: 'Detalles' },
     { id: 'confirmar', label: 'Confirmar' },
@@ -286,7 +289,7 @@ export default function SusurroTemplate({ project }: Props) {
             </section>
           )}
 
-          {venue && (
+          {showEvent && (
             <section className="section event scene paper" id="eventos">
               <div className="section-inner">
                 <div className="smallcaps">Un día para recordar</div>
@@ -296,7 +299,7 @@ export default function SusurroTemplate({ project }: Props) {
                   <article className="event-card">
                     <div className="photo">
                       {venuePhoto && !photoFailed && (
-                        <img src={venuePhoto} alt={venue.venue} referrerPolicy="no-referrer" onError={() => setPhotoFailed(true)} />
+                        <img src={venuePhoto} alt={venue?.venue ?? ''} referrerPolicy="no-referrer" onError={() => setPhotoFailed(true)} />
                       )}
                       {schedule.length > 0 && (
                         <div className="photo-caption schedule" style={schedule.length === 1 ? { gridTemplateColumns: '1fr' } : undefined}>
@@ -306,8 +309,9 @@ export default function SusurroTemplate({ project }: Props) {
                         </div>
                       )}
                     </div>
+                    {venue && (
                     <div className="event-copy">
-                      <h3>{venue.venue}</h3>
+                      {venue.venue.trim() && <h3>{venue.venue}</h3>}
                       {venue.address && <p>{venue.address}</p>}
                       {ceremonyElsewhere && (
                         <p className="note">
@@ -322,6 +326,7 @@ export default function SusurroTemplate({ project }: Props) {
                         <a className="btn" href={mapLink(venue)} target="_blank" rel="noopener noreferrer">Ver ubicación</a>
                       )}
                     </div>
+                    )}
                   </article>
                 </div>
                 <button type="button" className="btn secondary calendar" onClick={saveToCalendar}>Guardar fecha en mi calendario</button>

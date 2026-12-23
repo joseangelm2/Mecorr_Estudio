@@ -223,3 +223,6 @@ Ajuste (mismo día): el PDF ya no viaja en base64; la pantalla final (`RegistroD
 
 ### [2026-12-22] coder — Susurro: la confirmación abre WhatsApp directo
 - Contactos = getAllRsvpContacts (principal + adicionales). Con uno solo, el envío abre WhatsApp al confirmar; con varios, o correo, se elige. Mensaje igual que Magical (diminutivo o primer nombre). Teléfonos de 10 dígitos llevan lada 52.
+
+### [2026-12-22] coder — Susurro: ceremonia/recepción con solo título y hora
+- actions.ts guardaba ceremony/reception solo con venue o address; en Susurro ahora también con time o title (otras plantillas igual, para no dibujar tarjetas vacías). La plantilla toma como "lugar" el primero con nombre o dirección (recepción, luego ceremonia) y muestra los horarios aunque ninguno tenga lugar.
