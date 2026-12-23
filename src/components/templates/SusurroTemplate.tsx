@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import type { LocationInfo, Project } from '@/types/invitation'
 import { useGuestContext } from '@/lib/lista/GuestContext'
-import { formatRsvpDate, getRsvpContacts, getRsvpEmail } from '@/lib/rsvp'
+import { formatRsvpDate, getAllRsvpContacts, getRsvpEmail } from '@/lib/rsvp'
 import MecorrFooter from '@/components/MecorrFooter'
 
 interface Props {
@@ -86,9 +86,12 @@ export default function SusurroTemplate({ project }: Props) {
     project.ceremony && project.reception && project.ceremony.venue.trim() !== project.reception.venue.trim()
       ? project.ceremony
       : null
+  // Títulos personalizables desde el admin; por omisión, "Ceremonia" y "Recepción"
+  const ceremonyLabel = project.ceremony?.title?.trim() || 'Ceremonia'
+  const receptionLabel = project.reception?.title?.trim() || 'Recepción'
   const schedule = [
-    project.ceremony?.time ? { label: 'Ceremonia', time: project.ceremony.time } : null,
-    project.reception?.time ? { label: 'Recepción', time: project.reception.time } : null,
+    project.ceremony?.time ? { label: ceremonyLabel, time: project.ceremony.time } : null,
+    project.reception?.time ? { label: receptionLabel, time: project.reception.time } : null,
   ].filter((x): x is { label: string; time: string } => x !== null)
   const venuePhoto = project.reception?.photoUrl || project.ceremony?.photoUrl || ''
 
@@ -308,7 +311,7 @@ export default function SusurroTemplate({ project }: Props) {
                       {venue.address && <p>{venue.address}</p>}
                       {ceremonyElsewhere && (
                         <p className="note">
-                          Ceremonia en {ceremonyElsewhere.venue}
+                          {project.ceremony?.title?.trim() ? `${ceremonyLabel}: ` : 'Ceremonia en '}{ceremonyElsewhere.venue}
                           {ceremonyElsewhere.address ? `, ${ceremonyElsewhere.address}` : ''}
                           {mapLink(ceremonyElsewhere) && (
                             <> · <a href={mapLink(ceremonyElsewhere)} target="_blank" rel="noopener noreferrer">Ver ubicación</a></>
@@ -597,35 +600,52 @@ function Rsvp({ project, name }: { project: Project; name: string }) {
   }
 
   // ── Invitación general: confirma por WhatsApp o correo ──
-  const contacts = getRsvpContacts(project)
+  const contacts = getAllRsvpContacts(project)
   const email = getRsvpEmail(project)
-  const message = attending
-    ? `Hola, soy ${familia} y confirmo mi asistencia a los XV años de ${festejada}.`
-    : `Hola, soy ${familia} y no podré asistir a los XV años de ${festejada}.`
 
-  function sendWhatsApp(phone: string) {
-    window.open(`https://api.whatsapp.com/send?phone=52${phone}&text=${encodeURIComponent(message)}`, '_blank')
+  function buildMessage(nombre: string, asiste: boolean) {
+    return asiste
+      ? `Hola, soy ${nombre} y confirmo mi asistencia a los XV años de ${festejada}.`
+      : `Hola, soy ${nombre} y no podré asistir a los XV años de ${festejada}.`
+  }
+
+  // Teléfonos de 10 dígitos llevan lada de México; los que ya traen lada se respetan.
+  function waUrl(phone: string, text: string) {
+    const digits = phone.replace(/\D/g, '')
+    const full = digits.length === 10 ? `52${digits}` : digits
+    return `https://api.whatsapp.com/send?phone=${full}&text=${encodeURIComponent(text)}`
+  }
+
+  function sendWhatsApp(phone: string, nombre = familia, asiste = attending === true) {
+    window.open(waUrl(phone, buildMessage(nombre, asiste)), '_blank')
   }
 
   function sendEmail() {
     if (!email) return
     const subject = encodeURIComponent(`Confirmación XV ${project.quinceanera_name}`)
-    window.open(`mailto:${email}?subject=${subject}&body=${encodeURIComponent(message)}`, '_self')
+    window.open(`mailto:${email}?subject=${subject}&body=${encodeURIComponent(buildMessage(familia, attending === true))}`, '_self')
   }
+
+  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    if (attending === null) return
+    const nombre = ((e.currentTarget.elements.namedItem('familia') as HTMLInputElement).value).trim()
+    setFamilia(nombre)
+    // Con un solo WhatsApp se envía directo, igual que en las demás invitaciones
+    if (contacts.length === 1) {
+      sendWhatsApp(contacts[0].phone, nombre, attending)
+    }
+    setSubmitted(true)
+  }
+
+  const sentDirect = submitted && contacts.length === 1
 
   return (
     <>
       {deadline && <p>Confirma tu asistencia antes del {deadline}.</p>}
       <div className="rsvp-panel">
         {!submitted ? (
-          <form
-            onSubmit={(e: FormEvent<HTMLFormElement>) => {
-              e.preventDefault()
-              if (attending === null) return
-              setFamilia(((e.currentTarget.elements.namedItem('familia') as HTMLInputElement).value).trim())
-              setSubmitted(true)
-            }}
-          >
+          <form onSubmit={handleSubmit}>
             <label htmlFor="susurro-familia">Nombre y apellido</label>
             <input type="text" id="susurro-familia" name="familia" maxLength={40} placeholder="Tu nombre aquí" required />
             <fieldset>
@@ -639,13 +659,23 @@ function Rsvp({ project, name }: { project: Project; name: string }) {
           </form>
         ) : (
           <div>
-            <p>Elige cómo enviar tu confirmación:</p>
-            {contacts.map((c, i) => (
-              <button key={i} type="button" className="btn" onClick={() => sendWhatsApp(c.phone)}>
-                WhatsApp — {c.label || `Contacto ${i + 1}`}
-              </button>
-            ))}
-            {email && <button type="button" className="btn" onClick={sendEmail}>Enviar por correo</button>}
+            {sentDirect ? (
+              <>
+                <p>Se abrió WhatsApp con tu respuesta. Si no se abrió, envíala desde aquí:</p>
+                <button type="button" className="btn" onClick={() => sendWhatsApp(contacts[0].phone)}>Abrir WhatsApp</button>
+              </>
+            ) : (
+              <>
+                <p>Elige cómo enviar tu confirmación:</p>
+                {contacts.map((c, i) => (
+                  <button key={i} type="button" className="btn" onClick={() => sendWhatsApp(c.phone)}>
+                    WhatsApp — {c.label || `Contacto ${i + 1}`}
+                  </button>
+                ))}
+                {email && <button type="button" className="btn" onClick={sendEmail}>Enviar por correo</button>}
+                {contacts.length === 0 && !email && <p>Por ahora no hay un contacto para recibir tu confirmación.</p>}
+              </>
+            )}
             <button type="button" className="back" onClick={() => setSubmitted(false)}>← Volver</button>
           </div>
         )}

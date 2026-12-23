@@ -164,8 +164,8 @@ export function boletoTheme(project: BoletoProject): BoletoTheme {
       return {
         page: '#fffaf4',
         decorations: [
-          { src: '/images/susurro/roses.png', place: 'tl', width: 110 },
-          { src: '/images/susurro/roses.png', place: 'br', width: 110, flipX: true, flipY: true },
+          { src: '/images/susurro/roses.png', place: 'tl', width: 100 },
+          { src: '/images/susurro/roses.png', place: 'br', width: 90, flipX: true, flipY: true },
         ],
         heading: '#87525e', subheading: '#56634d', accent: '#ad8955', ...WHITE_CARD,
       }

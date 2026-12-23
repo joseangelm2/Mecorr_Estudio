@@ -885,9 +885,9 @@ export default function ProjectForm({ project }: Props) {
       {/* Tab 3: Ceremonia */}
       {activeTab === 3 && (
         <div className="space-y-6">
-          {form.template === 'magical' && (
-            <Field title="Título (solo Magical)">
-              <input type="text" value={form.ceremony_title} onChange={e => set('ceremony_title', e.target.value)} className={input} placeholder="La Ceremonia será en:" maxLength={60} />
+          {(form.template === 'magical' || form.template === 'susurro') && (
+            <Field title={form.template === 'susurro' ? 'Título (Susurro)' : 'Título (solo Magical)'}>
+              <input type="text" value={form.ceremony_title} onChange={e => set('ceremony_title', e.target.value)} className={input} placeholder={form.template === 'susurro' ? 'Ceremonia' : 'La Ceremonia será en:'} maxLength={form.template === 'susurro' ? 30 : 60} />
             </Field>
           )}
           <div className="grid grid-cols-2 gap-5">
@@ -924,9 +924,9 @@ export default function ProjectForm({ project }: Props) {
       {/* Tab 4: Recepción */}
       {activeTab === 4 && (
         <div className="space-y-6">
-          {form.template === 'magical' && (
-            <Field title="Título (solo Magical)">
-              <input type="text" value={form.reception_title} onChange={e => set('reception_title', e.target.value)} className={input} placeholder="La Recepción será en:" maxLength={60} />
+          {(form.template === 'magical' || form.template === 'susurro') && (
+            <Field title={form.template === 'susurro' ? 'Título (Susurro)' : 'Título (solo Magical)'}>
+              <input type="text" value={form.reception_title} onChange={e => set('reception_title', e.target.value)} className={input} placeholder={form.template === 'susurro' ? 'Recepción' : 'La Recepción será en:'} maxLength={form.template === 'susurro' ? 30 : 60} />
             </Field>
           )}
           <div className="grid grid-cols-2 gap-5">
