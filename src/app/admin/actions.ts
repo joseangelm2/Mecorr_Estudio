@@ -169,7 +169,7 @@ async function formDataToProject(data: ProjectFormData) {
     hero_photo_url: data.hero_photo_url || null,
     parent_names: data.parent_names.filter(Boolean),
     padrinos: data.padrinos.filter(Boolean),
-    ceremony: (data.ceremony_venue || data.ceremony_address) ? {
+    ceremony: (data.ceremony_venue || data.ceremony_address || (data.template === 'susurro' && (data.ceremony_time || data.ceremony_title?.trim()))) ? {
       ...(data.ceremony_title?.trim() ? { title: data.ceremony_title.trim() } : {}),
       venue: data.ceremony_venue,
       address: data.ceremony_address,
@@ -178,7 +178,7 @@ async function formDataToProject(data: ProjectFormData) {
       mapLink: data.ceremony_map_link,
       photoUrl: data.ceremony_photo_url || undefined,
     } : null,
-    reception: (data.reception_venue || data.reception_address) ? {
+    reception: (data.reception_venue || data.reception_address || (data.template === 'susurro' && (data.reception_time || data.reception_title?.trim()))) ? {
       ...(data.reception_title?.trim() ? { title: data.reception_title.trim() } : {}),
       venue: data.reception_venue,
       address: data.reception_address,
