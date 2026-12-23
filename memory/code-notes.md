@@ -217,3 +217,9 @@ Ajuste (mismo día): el PDF ya no viaja en base64; la pantalla final (`RegistroD
 - Datos: nombre en portada = primer nombre; un solo lugar = recepción (o ceremonia si no hay) con los dos horarios; si la ceremonia es en otro lugar se agrega una línea con su mapa. Secciones opcionales: itinerario, video, lluvia de sobres, datos bancarios. Campo `nickname` (diminutivo) ahora también para Susurro.
 - Invitación personalizada: la tarjeta de pases usa `pases` (nuevo en `GuestContext` y en `/api/verificar-dispositivo`, desde `invitados.num_invitados`). No hay selector de cantidad: `confirm()` solo guarda SI/NO.
 - Dev: abrir con `localhost:3111`, no `127.0.0.1` (Next bloquea los recursos de HMR y la página no hidrata).
+
+### [2026-12-22] coder — Susurro: títulos personalizables de ceremonia y recepción
+- Mismos campos ceremony_title/reception_title de Magical (jsonb `title`, sin migración), ahora también para Susurro: reemplazan "Ceremonia"/"Recepción" sobre cada horario y en la línea de la ceremonia en otro lugar. Vacío = valores por defecto.
+
+### [2026-12-22] coder — Susurro: la confirmación abre WhatsApp directo
+- Contactos = getAllRsvpContacts (principal + adicionales). Con uno solo, el envío abre WhatsApp al confirmar; con varios, o correo, se elige. Mensaje igual que Magical (diminutivo o primer nombre). Teléfonos de 10 dígitos llevan lada 52.
