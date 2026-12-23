@@ -34,6 +34,7 @@ const TEMPLATES: { value: TemplateId; label: string; emoji: string }[] = [
   { value: 'esmeralda-especial', label: 'Esmeralda Especial', emoji: '💚⭐' },
   { value: 'bodasilueta', label: 'Boda Silueta', emoji: '💍' },
   { value: 'bodasobre', label: 'Boda Sobre', emoji: '💌' },
+  { value: 'susurro', label: 'Susurro', emoji: '🌹' },
 ]
 
 const TABS = [
@@ -489,7 +490,7 @@ export default function ProjectForm({ project }: Props) {
             </Field>
           )}
 
-          {form.template === 'magical' && !esBoda && (
+          {(form.template === 'magical' || form.template === 'susurro') && !esBoda && (
             <Field title="Diminutivo de la quinceañera">
               <input type="text" value={form.nickname} onChange={e => set('nickname', e.target.value)} className={input} placeholder="Ej. Vale (se usa en el mensaje de confirmación; vacío = primer nombre)" maxLength={30} />
             </Field>

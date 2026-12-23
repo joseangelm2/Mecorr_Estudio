@@ -3,6 +3,7 @@ import {
   Raleway, Albert_Sans, Beau_Rivage, Mea_Culpa,
   Carattere, Bellefair, Cormorant_Garamond, Old_Standard_TT,
   Dancing_Script, Tangerine, DM_Sans, Playfair_Display, Libre_Bodoni,
+  Cormorant, Jost,
 } from 'next/font/google'
 
 const raleway     = Raleway({ variable: '--font-raleway',      subsets: ['latin'], weight: ['400', '600', '700'] })
@@ -18,6 +19,9 @@ const tangerine   = Tangerine({ variable: '--font-tangerine',      subsets: ['la
 const dmSans      = DM_Sans({ variable: '--font-dm-sans',          subsets: ['latin'] })
 const playfair    = Playfair_Display({ variable: '--font-playfair',      subsets: ['latin'] })
 const libreBodoni  = Libre_Bodoni({ variable: '--font-libre-bodoni', subsets: ['latin'] })
+// Susurro: Cormorant normal e itálica con pesos explícitos (sin weight, Turbopack dev falla) y Jost
+const susurroSerif = Cormorant({ variable: '--font-susurro-serif', subsets: ['latin'], weight: ['400', '500'], style: ['normal', 'italic'] })
+const jost         = Jost({ variable: '--font-jost', subsets: ['latin'] })
 
 export const metadata: Metadata = {
   title: 'Invitación',
@@ -29,6 +33,7 @@ export default function InvitationLayout({ children }: { children: React.ReactNo
     raleway.variable, albert.variable, beau.variable, meaCulpa.variable,
     carattere.variable, bellefair.variable, cormorant.variable, oldStandard.variable,
     dancing.variable, tangerine.variable, dmSans.variable, playfair.variable, libreBodoni.variable,
+    susurroSerif.variable, jost.variable,
   ].join(' ')
 
   return (
