@@ -171,7 +171,7 @@ html:has(.t-zafiro), body:has(.t-zafiro) {
 .t-zafiro .familia h3 {
   font-family: var(--font-beau), "Beau Rivage", cursive;
   font-size: 9vw;
-  color: var(--color-principal);
+  color: var(--zafiro-titulos, var(--color-principal));
   margin: 0 0 1vw;
   font-style: italic;
 }
@@ -280,7 +280,7 @@ html:has(.t-zafiro), body:has(.t-zafiro) {
 .t-zafiro .ubicacion .lugar-titulo {
   font-family: var(--font-beau), "Beau Rivage", cursive;
   font-size: 10vw;
-  color: var(--color-principal);
+  color: var(--zafiro-titulos, var(--color-principal));
   margin: 0 0 1vw;
 }
 
@@ -310,7 +310,7 @@ html:has(.t-zafiro), body:has(.t-zafiro) {
    ============================== */
 
 .t-zafiro .boton {
-  background: var(--color-principal);
+  background: var(--zafiro-titulos, var(--color-principal));
   color: #fff;
   padding: 1vw 6vw;
   border-radius: 2vw;
@@ -347,7 +347,7 @@ html:has(.t-zafiro), body:has(.t-zafiro) {
 .t-zafiro .extra h3 {
   font-family: var(--font-beau), "Beau Rivage", cursive;
   font-size: 9vw;
-  color: var(--color-principal);
+  color: var(--zafiro-titulos, var(--color-principal));
   margin: 0 0 2vw;
 }
 
@@ -429,7 +429,7 @@ html:has(.t-zafiro), body:has(.t-zafiro) {
 .t-zafiro .itinerario h3 {
   font-family: var(--font-beau), "Beau Rivage", cursive;
   font-size: 9vw;
-  color: var(--color-principal);
+  color: var(--zafiro-titulos, var(--color-principal));
   margin: 0 0 4vw;
 }
 
@@ -521,7 +521,7 @@ html:has(.t-zafiro), body:has(.t-zafiro) {
 .t-zafiro .confirmacion-asistencia h3 {
   font-family: var(--font-beau), "Beau Rivage", cursive;
   font-size: 9vw;
-  color: var(--color-principal);
+  color: var(--zafiro-titulos, var(--color-principal));
 }
 
 .t-zafiro .confirmacion-asistencia form {

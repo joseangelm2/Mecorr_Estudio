@@ -90,7 +90,7 @@ export function boletoTheme(project: BoletoProject): BoletoTheme {
           { src: '/images/zafiro/453.png', place: 'bottom' },
         ],
         decorationFilter: original ? undefined : { tint: primary },
-        heading: primary, subheading: shadeHex(primary, -20), accent: primary, ...WHITE_CARD,
+        heading: titulos || primary, subheading: shadeHex(primary, -20), accent: titulos || primary, ...WHITE_CARD,
       }
     }
 

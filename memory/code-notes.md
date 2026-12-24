@@ -226,3 +226,9 @@ Ajuste (mismo día): el PDF ya no viaja en base64; la pantalla final (`RegistroD
 
 ### [2026-12-22] coder — Susurro: ceremonia/recepción con solo título y hora
 - actions.ts guardaba ceremony/reception solo con venue o address; en Susurro ahora también con time o title (otras plantillas igual, para no dibujar tarjetas vacías). La plantilla toma como "lugar" el primero con nombre o dirección (recepción, luego ceremonia) y muestra los horarios aunque ninguno tenga lugar.
+
+### [2026-12-23] [coder] — Zafiro: color de títulos y botones en la paleta
+- Zafiro lee `extra_config.titulos_color` (mismo campo que Esmeralda Especial) y lo expone como `--zafiro-titulos`. El CSS lo usa en los h3 de sección, `.lugar-titulo` y `.boton`, con respaldo a `--color-principal`.
+- ProjectForm: el selector "Títulos y botones" ahora también sale para `zafiro`. `actions.ts` ya guardaba `titulos_color` sin filtrar por plantilla.
+- Sin cambio: nombre, "El día", cuenta regresiva, horas e íconos siguen con el color de la paleta; los boletos de Zafiro usan este color en título y acento (heading y accent).
+- No probado visualmente: Docker no está disponible en esta sesión. Solo typecheck y eslint.

@@ -82,6 +82,9 @@ export default function ZafiroTemplate({ project }: Props) {
       }
     : ZAFIRO_THEMES.find(t => t.id === project.color_theme) ?? DEFAULT_ZAFIRO_THEME;
 
+  // Color opcional de títulos de sección y botones (si no hay, usan el de la paleta).
+  const titulosColor = (project.extra_config?.titulos_color as string) || "";
+
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
   }, []);
@@ -102,9 +105,10 @@ export default function ZafiroTemplate({ project }: Props) {
     root.style.setProperty("--zafiro-env-seal-2", theme.envSeal2);
     root.style.setProperty("--zafiro-env-accent-rgb", theme.envAccentRgb);
     root.style.setProperty("--zafiro-env-glow-rgb", theme.envGlowRgb);
+    if (titulosColor) root.style.setProperty("--zafiro-titulos", titulosColor);
     return () => {
       const vars = [
-        "--color-principal", "--color-principal-light", "--bg-color", "--zafiro-dark-filter", "--zafiro-bg-filter",
+        "--zafiro-titulos", "--color-principal", "--color-principal-light", "--bg-color", "--zafiro-dark-filter", "--zafiro-bg-filter",
         "--zafiro-env-bg-1", "--zafiro-env-bg-2", "--zafiro-env-flap",
         "--zafiro-env-body-1", "--zafiro-env-body-2",
         "--zafiro-env-seal-1", "--zafiro-env-seal-2",
@@ -112,7 +116,7 @@ export default function ZafiroTemplate({ project }: Props) {
       ];
       vars.forEach(v => root.style.removeProperty(v));
     };
-  }, [theme]);
+  }, [theme, titulosColor]);
 
   function handleOpen() {
     setOpen(true);

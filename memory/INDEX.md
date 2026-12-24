@@ -68,3 +68,4 @@
 - [2026-12-22] code-notes — Susurro: títulos de ceremonia/recepción personalizables
 - [2026-12-22] code-notes — Susurro: confirmación abre WhatsApp directo
 - [2026-12-22] code-notes — Susurro: ceremonia con solo título y hora se guarda y se muestra
+- [2026-12-23] Zafiro: color de títulos y botones elegible en la paleta (code-notes.md)
