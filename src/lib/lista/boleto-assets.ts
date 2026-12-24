@@ -98,7 +98,7 @@ export async function loadBoletoAssets(project: BoletoProject, origin: string): 
       const image = await render(d.src, origin, async buf => {
         // trim quita el margen transparente para que la pieza llegue hasta el borde
         const trimmed = await sharp(buf, { density: 200 }).ensureAlpha().trim().png().toBuffer()
-        let img = applyFilter(sharp(trimmed).resize({ width: d.width ? d.width * 3 : 900 }), theme.decorationFilter)
+        let img = applyFilter(sharp(trimmed).resize({ width: d.width ? d.width * 3 : 900 }), d.keepColors ? undefined : theme.decorationFilter)
         if (d.flipX) img = img.flop()
         if (d.flipY) img = img.flip()
         return encode(img, 'png')

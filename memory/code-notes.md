@@ -248,3 +248,12 @@ Ajuste (mismo día): el PDF ya no viaja en base64; la pantalla final (`RegistroD
 
 ### [2026-12-23] [coder] — Zafiro: "XV" del sello con el color de títulos
 - `.zafiro-seal-letter` usa `--zafiro-titulos` con respaldo a blanco (sin color elegido se ve como antes). Sin probar visualmente.
+
+### [2026-12-24] [coder] — Zafiro: flores de esquina opcionales, más elementos al color de títulos, sobre completo
+- Nuevo `extra_config.show_esquinas` (false = sin flores) y reutiliza `decorativo1_url` (superior) y `decorativo2_url` (inferior) como imágenes propias; sin imagen usa 452.png / 453.png. Sección "Flores de las esquinas" en ProjectForm solo para zafiro.
+- Con `titulos_color`: nombre en la despedida (`.foto-final-texto h2`), "Celebremos juntos" (`.frase-titulo`), día/mes/año, barras de la fecha y números de la cuenta regresiva; corona con `--zafiro-titulos-filter` (hexToFilterFrom desde ZAFIRO_ICON_BASE, no toca los otros íconos).
+- Sobre: las variables `--zafiro-env-*` se derivan completas del color de títulos (fondo, solapa, cuerpo, sello, acento). El "XV" del sello vuelve a blanco porque con sello del mismo tono quedaba ilegible.
+- Sin probar visualmente (sin Docker).
+
+### [2026-12-24] [coder] — Boletos de Zafiro: flores de esquina como en la invitación
+- `boletoTheme` (zafiro): `show_esquinas === false` → sin decoraciones; `decorativo1_url`/`decorativo2_url` reemplazan 452/453. Esas imágenes llevan `keepColors` (nuevo en `Decoration`) para que `boleto-assets.ts` no las re-tiña con `decorationFilter`. Sin probar el PNG generado (sin Docker).

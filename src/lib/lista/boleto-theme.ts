@@ -33,6 +33,8 @@ export interface Decoration {
   width?: number
   flipX?: boolean
   flipY?: boolean
+  /** Imagen subida por el cliente: no se re-tiñe con decorationFilter. */
+  keepColors?: boolean
 }
 
 export interface BoletoTheme {
@@ -85,9 +87,14 @@ export function boletoTheme(project: BoletoProject): BoletoTheme {
       return {
         page: custom ? shadeHex(custom, 62) : t.bgColor,
         background: { src: '/images/zafiro/lila3.jpg', opacity: original ? 1 : 0.35, filter: original ? undefined : { saturation: 0 } },
-        decorations: [
-          { src: '/images/zafiro/452.png', place: 'top' },
-          { src: '/images/zafiro/453.png', place: 'bottom' },
+        // Sin flores (toggle apagado) no hay adornos; las imágenes subidas reemplazan a las originales.
+        decorations: extra.show_esquinas === false ? [] : [
+          str('decorativo1_url')
+            ? { src: str('decorativo1_url'), place: 'top' as const, keepColors: true }
+            : { src: '/images/zafiro/452.png', place: 'top' as const },
+          str('decorativo2_url')
+            ? { src: str('decorativo2_url'), place: 'bottom' as const, keepColors: true }
+            : { src: '/images/zafiro/453.png', place: 'bottom' as const },
         ],
         decorationFilter: original ? undefined : { tint: primary },
         heading: titulos || primary, subheading: shadeHex(primary, -20), accent: titulos || primary, ...WHITE_CARD,

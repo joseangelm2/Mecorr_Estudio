@@ -84,6 +84,9 @@ export default function ZafiroTemplate({ project }: Props) {
 
   // Color opcional de títulos de sección y botones (si no hay, usan el de la paleta).
   const titulosColor = (project.extra_config?.titulos_color as string) || "";
+  const showEsquinas = project.extra_config?.show_esquinas !== false;
+  const esquinaSup = (project.extra_config?.decorativo1_url as string) || "/images/zafiro/452.png";
+  const esquinaInf = (project.extra_config?.decorativo2_url as string) || "/images/zafiro/453.png";
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -107,12 +110,23 @@ export default function ZafiroTemplate({ project }: Props) {
     root.style.setProperty("--zafiro-env-glow-rgb", theme.envGlowRgb);
     if (titulosColor) {
       root.style.setProperty("--zafiro-titulos", titulosColor);
-      // Margen del sobre, aro del sello, textos y líneas del sobre.
-      root.style.setProperty("--zafiro-env-accent-rgb", hexToRgbTriplet(titulosColor));
+      // Corona sobre el nombre, re-teñida al color de títulos.
+      root.style.setProperty("--zafiro-titulos-filter", hexToFilterFrom(titulosColor, ZAFIRO_ICON_BASE));
+      // Todo el sobre (fondo, solapa, cuerpo, sello, margen y textos) en el color de títulos.
+      const l = hexToRgbTriplet(shadeHex(titulosColor, 45));
+      root.style.setProperty("--zafiro-env-bg-1", shadeHex(titulosColor, -35));
+      root.style.setProperty("--zafiro-env-bg-2", shadeHex(titulosColor, -40));
+      root.style.setProperty("--zafiro-env-flap", shadeHex(titulosColor, -22));
+      root.style.setProperty("--zafiro-env-body-1", shadeHex(titulosColor, -27));
+      root.style.setProperty("--zafiro-env-body-2", shadeHex(titulosColor, -16));
+      root.style.setProperty("--zafiro-env-seal-1", shadeHex(titulosColor, 14));
+      root.style.setProperty("--zafiro-env-seal-2", shadeHex(titulosColor, -10));
+      root.style.setProperty("--zafiro-env-accent-rgb", l);
+      root.style.setProperty("--zafiro-env-glow-rgb", hexToRgbTriplet(shadeHex(titulosColor, 14)));
     }
     return () => {
       const vars = [
-        "--zafiro-titulos", "--color-principal", "--color-principal-light", "--bg-color", "--zafiro-dark-filter", "--zafiro-bg-filter",
+        "--zafiro-titulos", "--zafiro-titulos-filter", "--color-principal", "--color-principal-light", "--bg-color", "--zafiro-dark-filter", "--zafiro-bg-filter",
         "--zafiro-env-bg-1", "--zafiro-env-bg-2", "--zafiro-env-flap",
         "--zafiro-env-body-1", "--zafiro-env-body-2",
         "--zafiro-env-seal-1", "--zafiro-env-seal-2",
@@ -140,12 +154,16 @@ export default function ZafiroTemplate({ project }: Props) {
         </>
       )}
       {!open && <ZafiroEnvelope onOpen={handleOpen} />}
-      <div className="top">
-        <img className="top-img" src="/images/zafiro/452.png" alt="" />
-      </div>
-      <div className="bottom">
-        <img className="bottom-img" src="/images/zafiro/453.png" alt="" />
-      </div>
+      {showEsquinas && (
+        <>
+          <div className="top">
+            <img className="top-img" src={esquinaSup} alt="" />
+          </div>
+          <div className="bottom">
+            <img className="bottom-img" src={esquinaInf} alt="" />
+          </div>
+        </>
+      )}
       <div className="contenido">
         <div id="portada"><ZafiroHero project={project} /></div>
         {photos[0] && (
