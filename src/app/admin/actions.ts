@@ -273,7 +273,7 @@ async function formDataToProject(data: ProjectFormData) {
       ...(data.esmeralda_titulos_color  ? { titulos_color:  data.esmeralda_titulos_color  } : {}),
       ...(data.esmeralda_titulo_fuente && data.esmeralda_titulo_fuente !== 'carattere' ? { titulo_fuente: data.esmeralda_titulo_fuente } : {}),
       ...(data.esmeralda_boton_texto_color ? { boton_texto_color: data.esmeralda_boton_texto_color } : {}),
-      ...(data.template === 'magical' && data.magical_texto_color ? { texto_color: data.magical_texto_color } : {}),
+      ...((data.template === 'magical' || data.template === 'zafiro') && data.magical_texto_color ? { texto_color: data.magical_texto_color } : {}),
       ...(data.template === 'magical' && data.magical_fondo_color ? { fondo_color: data.magical_fondo_color } : {}),
       ...(data.template === 'magical' && data.magical_boton_color ? { boton_color: data.magical_boton_color } : {}),
       ...(data.esmeralda_reloj_url   ? { reloj_url:   data.esmeralda_reloj_url   } : {}),

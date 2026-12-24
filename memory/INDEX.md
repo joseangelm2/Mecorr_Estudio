@@ -78,3 +78,4 @@
 - [2026-12-24] Boletos Zafiro: sin flores o con imágenes propias (code-notes.md)
 - [2026-12-24] Zafiro: flores movidas a pestaña Estilo; fondo del sobre con la paleta (code-notes.md)
 - [2026-12-24] Zafiro: sobre claro como la referencia del cliente (code-notes.md)
+- [2026-12-24] Zafiro: color de tipografía secundaria (Textos) (code-notes.md)

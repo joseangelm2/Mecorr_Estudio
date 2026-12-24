@@ -656,6 +656,31 @@ export default function ProjectForm({ project }: Props) {
                     )}
                   </div>
                 )}
+                {form.template === 'zafiro' && (
+                  <div className="flex flex-col items-center gap-2">
+                    <label
+                      className="w-10 h-10 rounded-full border-4 cursor-pointer transition-all relative overflow-hidden block"
+                      style={{
+                        background: form.magical_texto_color || 'repeating-conic-gradient(#e5e7eb 0% 25%, white 0% 50%) 50% / 10px 10px',
+                        borderColor: form.magical_texto_color ? '#f43f5e' : '#e5e7eb',
+                      }}
+                      title="Color de la tipografía secundaria (textos)"
+                    >
+                      <input
+                        type="color"
+                        value={form.magical_texto_color || '#555555'}
+                        onChange={e => set('magical_texto_color', e.target.value)}
+                        className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                      />
+                    </label>
+                    <span className={`text-xs font-medium ${form.magical_texto_color ? 'text-rose-500' : 'text-gray-400'}`}>Textos</span>
+                    {form.magical_texto_color && (
+                      <button type="button" onClick={() => set('magical_texto_color', '')} className="text-xs text-gray-400 hover:text-rose-500">
+                        Quitar
+                      </button>
+                    )}
+                  </div>
+                )}
                 {(form.template === 'esmeralda-especial' || esBoda) && (
                   <div className="flex flex-col items-center gap-2">
                     <label

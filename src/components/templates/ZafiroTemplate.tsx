@@ -84,6 +84,7 @@ export default function ZafiroTemplate({ project }: Props) {
 
   // Color opcional de títulos de sección y botones (si no hay, usan el de la paleta).
   const titulosColor = (project.extra_config?.titulos_color as string) || "";
+  const textoColor = (project.extra_config?.texto_color as string) || "";
   const showEsquinas = project.extra_config?.show_esquinas !== false;
   const esquinaSup = (project.extra_config?.decorativo1_url as string) || "/images/zafiro/452.png";
   const esquinaInf = (project.extra_config?.decorativo2_url as string) || "/images/zafiro/453.png";
@@ -99,6 +100,7 @@ export default function ZafiroTemplate({ project }: Props) {
     root.style.setProperty("--bg-color", theme.bgColor);
     root.style.setProperty("--zafiro-dark-filter", theme.iconFilterDark);
     root.style.setProperty("--zafiro-bg-filter", theme.bgFilter);
+    if (textoColor) root.style.setProperty("--zafiro-texto", textoColor);
     if (titulosColor) {
       // Sobre claro: fondo en tono suave de la paleta; sobre, sello y textos en el color de títulos.
       root.style.setProperty("--zafiro-env-bg-1", "#ffffff");
@@ -129,7 +131,7 @@ export default function ZafiroTemplate({ project }: Props) {
     }
     return () => {
       const vars = [
-        "--zafiro-titulos", "--zafiro-titulos-filter", "--color-principal", "--color-principal-light", "--bg-color", "--zafiro-dark-filter", "--zafiro-bg-filter",
+        "--zafiro-texto", "--zafiro-titulos", "--zafiro-titulos-filter", "--color-principal", "--color-principal-light", "--bg-color", "--zafiro-dark-filter", "--zafiro-bg-filter",
         "--zafiro-env-bg-1", "--zafiro-env-bg-2", "--zafiro-env-flap",
         "--zafiro-env-body-1", "--zafiro-env-body-2",
         "--zafiro-env-seal-1", "--zafiro-env-seal-2",
@@ -137,7 +139,7 @@ export default function ZafiroTemplate({ project }: Props) {
       ];
       vars.forEach(v => root.style.removeProperty(v));
     };
-  }, [theme, titulosColor]);
+  }, [theme, titulosColor, textoColor]);
 
   function handleOpen() {
     setOpen(true);

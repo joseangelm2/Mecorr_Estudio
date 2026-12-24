@@ -265,3 +265,6 @@ Ajuste (mismo día): el PDF ya no viaja en base64; la pantalla final (`RegistroD
 ### [2026-12-24] [coder] — Zafiro: sobre claro según referencia del cliente
 - Pantalla del sobre: degradado blanco → tono suave de la paleta (`shadeHex(primary, 85)`). Solapa y cuerpo en el color de títulos (o `theme.primary` si no hay), sello crema con "XV" y textos ("Tienes una invitación", "Toca el sello…") en ese mismo color vía `--zafiro-env-text`; margen y aro del sello en dorado rosado (`212,165,116`).
 - Solo con `titulos_color` (decisión del cliente): `ZafiroEnvelope` recibe `claro` y añade la clase `.claro` con los estilos nuevos. Sin color de títulos el sobre oscuro de la paleta queda como antes (`theme.env*`). Sin probar visualmente.
+
+### [2026-12-24] [coder] — Zafiro: color de la tipografía secundaria
+- Nuevo selector "Textos" en la paleta de Zafiro (reutiliza el campo `magical_texto_color` → `extra_config.texto_color`; `actions.ts` lo guarda para magical y zafiro). La plantilla lo expone como `--zafiro-texto` y el CSS lo usa, con respaldo al gris original, en: apellido/"El día" (`.evento`), `.frase`, nombres de familia, `.unidad`, `.lugar`, `.direccion`, `.extra .texto`, nombre del itinerario, `.texto` e `.importante`. Los títulos, horas y botones siguen con su color. Boletos sin cambio. Sin probar visualmente.

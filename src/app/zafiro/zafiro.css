@@ -122,7 +122,7 @@ html:has(.t-zafiro), body:has(.t-zafiro) {
 .t-zafiro .evento {
   font-family: var(--font-albert), "Albert Sans", sans-serif;
   font-size: 6vw;
-  color: #333;
+  color: var(--zafiro-texto, #333);
   text-align: center;
   margin: 0;
 }
@@ -140,7 +140,7 @@ html:has(.t-zafiro), body:has(.t-zafiro) {
   font-family: var(--font-albert), "Albert Sans", sans-serif;
   font-size: 4vw;
   text-align: center;
-  color: #555;
+  color: var(--zafiro-texto, #555);
   width: 85%;
   margin: 4vw auto;
   line-height: 1.6;
@@ -183,7 +183,7 @@ html:has(.t-zafiro), body:has(.t-zafiro) {
 .t-zafiro .familia p.nombre {
   font-family: var(--font-albert), "Albert Sans", sans-serif;
   font-size: 4vw;
-  color: #444;
+  color: var(--zafiro-texto, #444);
   margin: 1vw 0;
 }
 
@@ -251,7 +251,7 @@ html:has(.t-zafiro), body:has(.t-zafiro) {
 .t-zafiro .unidad {
   font-family: var(--font-albert), "Albert Sans", sans-serif;
   font-size: 3vw;
-  color: #666;
+  color: var(--zafiro-texto, #666);
   text-shadow: none;
 }
 
@@ -277,7 +277,7 @@ html:has(.t-zafiro), body:has(.t-zafiro) {
   font-family: var(--font-albert), "Albert Sans", sans-serif;
   font-size: 4.5vw;
   font-weight: 600;
-  color: #333;
+  color: var(--zafiro-texto, #333);
   margin: 1vw 0;
 }
 
@@ -291,7 +291,7 @@ html:has(.t-zafiro), body:has(.t-zafiro) {
 .t-zafiro .ubicacion .direccion {
   font-family: var(--font-albert), "Albert Sans", sans-serif;
   font-size: 3.5vw;
-  color: #666;
+  color: var(--zafiro-texto, #666);
   margin: 0.5vw 0;
 }
 
@@ -366,7 +366,7 @@ html:has(.t-zafiro), body:has(.t-zafiro) {
 .t-zafiro .extra .texto {
   font-family: var(--font-albert), "Albert Sans", sans-serif;
   font-size: 3.5vw;
-  color: #555;
+  color: var(--zafiro-texto, #555);
   width: 85%;
   line-height: 1.6;
 }
@@ -484,7 +484,7 @@ html:has(.t-zafiro), body:has(.t-zafiro) {
   font-family: var(--font-albert), "Albert Sans", sans-serif;
   font-size: 5vw;
   font-weight: 600;
-  color: #333;
+  color: var(--zafiro-texto, #333);
   margin: 0;
 }
 
@@ -548,7 +548,7 @@ html:has(.t-zafiro), body:has(.t-zafiro) {
 .t-zafiro .texto {
   font-family: var(--font-albert), "Albert Sans", sans-serif;
   font-size: 3.5vw;
-  color: #555;
+  color: var(--zafiro-texto, #555);
 }
 
 /* ==============================
@@ -600,7 +600,7 @@ html:has(.t-zafiro), body:has(.t-zafiro) {
 .t-zafiro .importante {
   font-family: var(--font-albert), "Albert Sans", sans-serif;
   font-size: 3.5vw;
-  color: #555;
+  color: var(--zafiro-texto, #555);
   text-align: center;
   line-height: 1.6;
 }
