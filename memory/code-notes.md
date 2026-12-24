@@ -242,3 +242,9 @@ Ajuste (mismo día): el PDF ya no viaja en base64; la pantalla final (`RegistroD
 
 ### [2026-12-23] [coder] — Zafiro: se quita el apellido del hero
 - `ZafiroHero.tsx` solo muestra la primera palabra de `quinceanera_name`; el apellido (`h1.evento`) ya no se pinta. La foto final sigue mostrando el nombre completo.
+
+### [2026-12-23] [coder] — Zafiro: "Álbum de fotos" y "¡Te Esperamos!" con el color de títulos
+- `.titulo-seccion` y `.despedida` usan `--zafiro-titulos` con respaldo a `--color-principal`. Sin sobreescribir otros colores. Sin probar visualmente.
+
+### [2026-12-23] [coder] — Zafiro: "XV" del sello con el color de títulos
+- `.zafiro-seal-letter` usa `--zafiro-titulos` con respaldo a blanco (sin color elegido se ve como antes). Sin probar visualmente.
