@@ -354,7 +354,7 @@ html:has(.t-zafiro), body:has(.t-zafiro) {
 .t-zafiro .titulo-seccion {
   font-family: var(--font-beau), "Beau Rivage", cursive;
   font-size: 9vw;
-  color: var(--color-principal);
+  color: var(--zafiro-titulos, var(--color-principal));
   text-align: center;
   margin: 0 0 5vw;
 }
@@ -583,7 +583,7 @@ html:has(.t-zafiro), body:has(.t-zafiro) {
 .t-zafiro .despedida {
   font-family: var(--font-beau), "Beau Rivage", cursive;
   font-size: 10vw;
-  color: var(--color-principal);
+  color: var(--zafiro-titulos, var(--color-principal));
   text-align: center;
   margin: 5vw 0;
 }
@@ -720,7 +720,7 @@ html:has(.t-zafiro), body:has(.t-zafiro) {
 }
 
 .t-zafiro .zafiro-seal-letter {
-  color: white;
+  color: var(--zafiro-titulos, white);
   font-family: var(--font-beau), "Beau Rivage", cursive;
   font-size: 5vw;
   pointer-events: none;

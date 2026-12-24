@@ -72,3 +72,5 @@
 - [2026-12-23] Zafiro: nombre, Mis XV y sobre con el color de títulos (code-notes.md)
 - [2026-12-23] Zafiro: quitada la frase fija bajo el nombre (code-notes.md)
 - [2026-12-23] Zafiro: quitado el apellido del hero (code-notes.md)
+- [2026-12-23] Zafiro: Álbum de fotos y Te Esperamos con color de títulos (code-notes.md)
+- [2026-12-23] Zafiro: XV del sello con color de títulos (code-notes.md)
