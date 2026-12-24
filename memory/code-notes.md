@@ -232,3 +232,13 @@ Ajuste (mismo día): el PDF ya no viaja en base64; la pantalla final (`RegistroD
 - ProjectForm: el selector "Títulos y botones" ahora también sale para `zafiro`. `actions.ts` ya guardaba `titulos_color` sin filtrar por plantilla.
 - Sin cambio: nombre, "El día", cuenta regresiva, horas e íconos siguen con el color de la paleta; los boletos de Zafiro usan este color en título y acento (heading y accent).
 - No probado visualmente: Docker no está disponible en esta sesión. Solo typecheck y eslint.
+
+### [2026-12-23] [coder] — Zafiro: nombre, "Mis XV" y sobre con el color de títulos
+- `.nombre-principal` (Mis XV y nombre) usa `--zafiro-titulos`. Con `titulos_color`, `--zafiro-env-accent-rgb` se sustituye, así que el margen del sobre, el aro del sello, el texto "Tienes una invitación", las líneas y la pista "Toca el sello" toman ese color. El fondo, la solapa y el sello siguen con la paleta.
+- El apellido (`h1.evento`, #333) no cambia. Sin probar visualmente (sin Docker).
+
+### [2026-12-23] [coder] — Zafiro: se quita la frase fija después del nombre
+- `ZafiroHero.tsx` ya no muestra "Porque este día es muy importante para mí…" bajo el nombre. La frase de bienvenida de arriba (`invitation_text`) se queda. `ZafiroContent.tsx` conserva su copia, pero ningún componente lo importa.
+
+### [2026-12-23] [coder] — Zafiro: se quita el apellido del hero
+- `ZafiroHero.tsx` solo muestra la primera palabra de `quinceanera_name`; el apellido (`h1.evento`) ya no se pinta. La foto final sigue mostrando el nombre completo.

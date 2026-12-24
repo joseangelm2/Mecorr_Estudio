@@ -5,8 +5,7 @@ interface Props {
 }
 
 export default function ZafiroHero({ project }: Props) {
-  const [firstName, ...rest] = (project.quinceanera_name ?? "").split(" ");
-  const lastName = rest.join(" ");
+  const [firstName] = (project.quinceanera_name ?? "").split(" ");
 
   return (
     <>
@@ -34,11 +33,6 @@ export default function ZafiroHero({ project }: Props) {
 
       <div className="encabezado">
         <h2 className="nombre-principal" style={{ fontSize: "18vw" }}>{firstName}</h2>
-        {lastName && <h1 className="evento">{lastName}</h1>}
-      </div>
-
-      <div className="frase show">
-        &ldquo;Porque este día es muy importante para mí, quiero compartirlo con las personas que llevo en mi corazón. Tú eres una de ellas.&rdquo;
       </div>
     </>
   );
