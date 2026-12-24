@@ -1065,6 +1065,43 @@ export default function ProjectForm({ project }: Props) {
       {/* Tab 6: Estilo */}
       {activeTab === 6 && (
         <div className="space-y-6">
+          {form.template === 'zafiro' && (
+            <SectionCard title="Flores de las esquinas">
+              <Toggle checked={form.show_esquinas} onChange={v => set('show_esquinas', v)} label="Mostrar flores en las esquinas" />
+              {form.show_esquinas && (
+                <>
+                  <p className="text-xs text-gray-400 mt-2 mb-2">Opcional — si no subes una imagen, se usan las flores originales.</p>
+                  {([
+                    { key: 'esmeralda_decorativo1_url' as const, title: 'Imagen de la esquina superior', label: 'Subir imagen superior', hint: 'Horizontal · PNG con transparencia (se ajusta al ancho de la pantalla)' },
+                    { key: 'esmeralda_decorativo2_url' as const, title: 'Imagen de la esquina inferior', label: 'Subir imagen inferior', hint: 'Horizontal · PNG con transparencia (se ajusta al ancho de la pantalla)' },
+                  ]).map(({ key, title, label, hint }) => (
+                    <Field key={key} title={title}>
+                      <input
+                        type="url"
+                        value={form[key]}
+                        onChange={e => set(key, e.target.value)}
+                        className={input}
+                        placeholder="https://..."
+                      />
+                      {project?.id ? (
+                        <MediaUploader
+                          sizeHint={hint}
+                          projectId={project.id}
+                          bucket="invitation-media"
+                          accept="image/*"
+                          onUploadComplete={url => set(key, url)}
+                          label={label}
+                        />
+                      ) : (
+                        <p className="text-xs text-gray-400 mt-1">Guarda el proyecto primero para subir archivos.</p>
+                      )}
+                    </Field>
+                  ))}
+                </>
+              )}
+            </SectionCard>
+          )}
+
           <SectionCard title="Foto de portada" description="Imagen principal que aparece al abrir la invitación">
             {project?.id ? (
               <MediaUploader sizeHint={form.template === 'esmeralda' || form.template === 'esmeralda-especial' ? 'Cuadrada · 1000 × 1000 px (se recorta en círculo, deja el rostro al centro)' : 'Vertical · 1080 × 1350 px (4:5)'} projectId={project.id} bucket="invitation-media" accept="image/*" onUploadComplete={url => set('hero_photo_url', url)} label="Subir foto de portada" />
@@ -1841,43 +1878,6 @@ export default function ProjectForm({ project }: Props) {
                   <p className="text-xs text-gray-400 mt-1">Guarda el proyecto primero para subir archivos.</p>
                 )}
               </Field>
-            </SectionCard>
-          )}
-
-          {form.template === 'zafiro' && (
-            <SectionCard title="Flores de las esquinas">
-              <Toggle checked={form.show_esquinas} onChange={v => set('show_esquinas', v)} label="Mostrar flores en las esquinas" />
-              {form.show_esquinas && (
-                <>
-                  <p className="text-xs text-gray-400 mt-2 mb-2">Opcional — si no subes una imagen, se usan las flores originales.</p>
-                  {([
-                    { key: 'esmeralda_decorativo1_url' as const, title: 'Imagen de la esquina superior', label: 'Subir imagen superior', hint: 'Horizontal · PNG con transparencia (se ajusta al ancho de la pantalla)' },
-                    { key: 'esmeralda_decorativo2_url' as const, title: 'Imagen de la esquina inferior', label: 'Subir imagen inferior', hint: 'Horizontal · PNG con transparencia (se ajusta al ancho de la pantalla)' },
-                  ]).map(({ key, title, label, hint }) => (
-                    <Field key={key} title={title}>
-                      <input
-                        type="url"
-                        value={form[key]}
-                        onChange={e => set(key, e.target.value)}
-                        className={input}
-                        placeholder="https://..."
-                      />
-                      {project?.id ? (
-                        <MediaUploader
-                          sizeHint={hint}
-                          projectId={project.id}
-                          bucket="invitation-media"
-                          accept="image/*"
-                          onUploadComplete={url => set(key, url)}
-                          label={label}
-                        />
-                      ) : (
-                        <p className="text-xs text-gray-400 mt-1">Guarda el proyecto primero para subir archivos.</p>
-                      )}
-                    </Field>
-                  ))}
-                </>
-              )}
             </SectionCard>
           )}
 

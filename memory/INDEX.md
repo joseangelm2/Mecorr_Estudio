@@ -76,3 +76,5 @@
 - [2026-12-23] Zafiro: XV del sello con color de títulos (code-notes.md)
 - [2026-12-24] Zafiro: flores de esquina opcionales, más elementos y sobre completo al color de títulos (code-notes.md)
 - [2026-12-24] Boletos Zafiro: sin flores o con imágenes propias (code-notes.md)
+- [2026-12-24] Zafiro: flores movidas a pestaña Estilo; fondo del sobre con la paleta (code-notes.md)
+- [2026-12-24] Zafiro: sobre claro como la referencia del cliente (code-notes.md)

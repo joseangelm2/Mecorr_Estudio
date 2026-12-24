@@ -745,6 +745,37 @@ html:has(.t-zafiro), body:has(.t-zafiro) {
   50%       { box-shadow: 0 0 40px rgba(var(--zafiro-env-glow-rgb, 150, 80, 230), 1),   inset 0 0 10px rgba(0,0,0,0.3); }
 }
 
+/* Sobre claro: solo cuando la invitación tiene color de títulos */
+.t-zafiro .zafiro-envelope-screen.claro .zafiro-envelope-label,
+.t-zafiro .zafiro-envelope-screen.claro .zafiro-envelope-hint {
+  color: var(--zafiro-env-text);
+}
+
+.t-zafiro .zafiro-envelope-screen.claro .zafiro-envelope-body {
+  border-color: rgba(var(--zafiro-env-accent-rgb), 0.85);
+  box-shadow: 0 8px 30px rgba(var(--zafiro-env-glow-rgb), 0.25);
+}
+
+.t-zafiro .zafiro-envelope-screen.claro .zafiro-envelope-lines {
+  opacity: 0.7;
+}
+
+.t-zafiro .zafiro-envelope-screen.claro .zafiro-seal {
+  border-color: rgba(var(--zafiro-env-accent-rgb), 0.9);
+  box-shadow: 0 0 20px rgba(var(--zafiro-env-glow-rgb), 0.35), inset 0 0 8px rgba(0,0,0,0.08);
+  animation: zafiro-pulse-claro 2s infinite;
+}
+
+.t-zafiro .zafiro-envelope-screen.claro .zafiro-seal-letter {
+  color: var(--zafiro-env-text);
+  text-shadow: none;
+}
+
+@keyframes zafiro-pulse-claro {
+  0%, 100% { box-shadow: 0 0 20px rgba(var(--zafiro-env-glow-rgb), 0.35), inset 0 0 8px rgba(0,0,0,0.08); }
+  50%       { box-shadow: 0 0 40px rgba(var(--zafiro-env-glow-rgb), 0.6), inset 0 0 8px rgba(0,0,0,0.08); }
+}
+
 @media (min-width: 600px) {
   .t-zafiro .zafiro-envelope-label { font-size: 48px; }
   .t-zafiro .zafiro-seal-letter    { font-size: 28px; }
