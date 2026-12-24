@@ -114,7 +114,7 @@ html:has(.t-zafiro), body:has(.t-zafiro) {
 .t-zafiro .nombre-principal {
   font-family: var(--font-beau), "Beau Rivage", cursive;
   font-size: 13vw;
-  color: var(--color-principal);
+  color: var(--zafiro-titulos, var(--color-principal));
   margin: 0;
   line-height: 1.1;
 }

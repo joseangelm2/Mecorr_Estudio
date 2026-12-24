@@ -105,7 +105,11 @@ export default function ZafiroTemplate({ project }: Props) {
     root.style.setProperty("--zafiro-env-seal-2", theme.envSeal2);
     root.style.setProperty("--zafiro-env-accent-rgb", theme.envAccentRgb);
     root.style.setProperty("--zafiro-env-glow-rgb", theme.envGlowRgb);
-    if (titulosColor) root.style.setProperty("--zafiro-titulos", titulosColor);
+    if (titulosColor) {
+      root.style.setProperty("--zafiro-titulos", titulosColor);
+      // Margen del sobre, aro del sello, textos y líneas del sobre.
+      root.style.setProperty("--zafiro-env-accent-rgb", hexToRgbTriplet(titulosColor));
+    }
     return () => {
       const vars = [
         "--zafiro-titulos", "--color-principal", "--color-principal-light", "--bg-color", "--zafiro-dark-filter", "--zafiro-bg-filter",
