@@ -99,30 +99,33 @@ export default function ZafiroTemplate({ project }: Props) {
     root.style.setProperty("--bg-color", theme.bgColor);
     root.style.setProperty("--zafiro-dark-filter", theme.iconFilterDark);
     root.style.setProperty("--zafiro-bg-filter", theme.bgFilter);
-    root.style.setProperty("--zafiro-env-bg-1", theme.envBg1);
-    root.style.setProperty("--zafiro-env-bg-2", theme.envBg2);
-    root.style.setProperty("--zafiro-env-flap", theme.envFlap);
-    root.style.setProperty("--zafiro-env-body-1", theme.envBody1);
-    root.style.setProperty("--zafiro-env-body-2", theme.envBody2);
-    root.style.setProperty("--zafiro-env-seal-1", theme.envSeal1);
-    root.style.setProperty("--zafiro-env-seal-2", theme.envSeal2);
-    root.style.setProperty("--zafiro-env-accent-rgb", theme.envAccentRgb);
-    root.style.setProperty("--zafiro-env-glow-rgb", theme.envGlowRgb);
+    if (titulosColor) {
+      // Sobre claro: fondo en tono suave de la paleta; sobre, sello y textos en el color de títulos.
+      root.style.setProperty("--zafiro-env-bg-1", "#ffffff");
+      root.style.setProperty("--zafiro-env-bg-2", shadeHex(theme.primary, 85));
+      root.style.setProperty("--zafiro-env-flap", shadeHex(titulosColor, -6));
+      root.style.setProperty("--zafiro-env-body-1", shadeHex(titulosColor, -8));
+      root.style.setProperty("--zafiro-env-body-2", shadeHex(titulosColor, -22));
+      root.style.setProperty("--zafiro-env-seal-1", "#fffaf0");
+      root.style.setProperty("--zafiro-env-seal-2", "#eadfcb");
+      root.style.setProperty("--zafiro-env-accent-rgb", "212, 165, 116");
+      root.style.setProperty("--zafiro-env-glow-rgb", hexToRgbTriplet(titulosColor));
+      root.style.setProperty("--zafiro-env-text", titulosColor);
+    } else {
+      root.style.setProperty("--zafiro-env-bg-1", theme.envBg1);
+      root.style.setProperty("--zafiro-env-bg-2", theme.envBg2);
+      root.style.setProperty("--zafiro-env-flap", theme.envFlap);
+      root.style.setProperty("--zafiro-env-body-1", theme.envBody1);
+      root.style.setProperty("--zafiro-env-body-2", theme.envBody2);
+      root.style.setProperty("--zafiro-env-seal-1", theme.envSeal1);
+      root.style.setProperty("--zafiro-env-seal-2", theme.envSeal2);
+      root.style.setProperty("--zafiro-env-accent-rgb", theme.envAccentRgb);
+      root.style.setProperty("--zafiro-env-glow-rgb", theme.envGlowRgb);
+    }
     if (titulosColor) {
       root.style.setProperty("--zafiro-titulos", titulosColor);
       // Corona sobre el nombre, re-teñida al color de títulos.
       root.style.setProperty("--zafiro-titulos-filter", hexToFilterFrom(titulosColor, ZAFIRO_ICON_BASE));
-      // Todo el sobre (fondo, solapa, cuerpo, sello, margen y textos) en el color de títulos.
-      const l = hexToRgbTriplet(shadeHex(titulosColor, 45));
-      root.style.setProperty("--zafiro-env-bg-1", shadeHex(titulosColor, -35));
-      root.style.setProperty("--zafiro-env-bg-2", shadeHex(titulosColor, -40));
-      root.style.setProperty("--zafiro-env-flap", shadeHex(titulosColor, -22));
-      root.style.setProperty("--zafiro-env-body-1", shadeHex(titulosColor, -27));
-      root.style.setProperty("--zafiro-env-body-2", shadeHex(titulosColor, -16));
-      root.style.setProperty("--zafiro-env-seal-1", shadeHex(titulosColor, 14));
-      root.style.setProperty("--zafiro-env-seal-2", shadeHex(titulosColor, -10));
-      root.style.setProperty("--zafiro-env-accent-rgb", l);
-      root.style.setProperty("--zafiro-env-glow-rgb", hexToRgbTriplet(shadeHex(titulosColor, 14)));
     }
     return () => {
       const vars = [
@@ -130,7 +133,7 @@ export default function ZafiroTemplate({ project }: Props) {
         "--zafiro-env-bg-1", "--zafiro-env-bg-2", "--zafiro-env-flap",
         "--zafiro-env-body-1", "--zafiro-env-body-2",
         "--zafiro-env-seal-1", "--zafiro-env-seal-2",
-        "--zafiro-env-accent-rgb", "--zafiro-env-glow-rgb",
+        "--zafiro-env-accent-rgb", "--zafiro-env-glow-rgb", "--zafiro-env-text",
       ];
       vars.forEach(v => root.style.removeProperty(v));
     };
@@ -153,7 +156,7 @@ export default function ZafiroTemplate({ project }: Props) {
           <FloatingSectionNav candidates={NAV_CANDIDATES} colorVar="var(--color-principal, #b08968)" />
         </>
       )}
-      {!open && <ZafiroEnvelope onOpen={handleOpen} />}
+      {!open && <ZafiroEnvelope onOpen={handleOpen} claro={Boolean(titulosColor)} />}
       {showEsquinas && (
         <>
           <div className="top">

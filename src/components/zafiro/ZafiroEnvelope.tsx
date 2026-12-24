@@ -4,9 +4,11 @@ import { useState } from "react";
 
 interface Props {
   onOpen: () => void;
+  /** Sobre claro (solo cuando hay color de títulos). */
+  claro?: boolean;
 }
 
-export default function ZafiroEnvelope({ onOpen }: Props) {
+export default function ZafiroEnvelope({ onOpen, claro }: Props) {
   const [state, setState] = useState<"idle" | "opening" | "done">("idle");
 
   function handleOpen() {
@@ -21,7 +23,7 @@ export default function ZafiroEnvelope({ onOpen }: Props) {
   if (state === "done") return null;
 
   return (
-    <div className={`zafiro-envelope-screen${state === "opening" ? " fading" : ""}`}>
+    <div className={`zafiro-envelope-screen${claro ? " claro" : ""}${state === "opening" ? " fading" : ""}`}>
       <p className="zafiro-envelope-label">Tienes una invitación</p>
 
       <div className={`zafiro-envelope-wrap${state === "opening" ? " opening" : ""}`}>

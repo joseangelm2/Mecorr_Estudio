@@ -257,3 +257,11 @@ Ajuste (mismo día): el PDF ya no viaja en base64; la pantalla final (`RegistroD
 
 ### [2026-12-24] [coder] — Boletos de Zafiro: flores de esquina como en la invitación
 - `boletoTheme` (zafiro): `show_esquinas === false` → sin decoraciones; `decorativo1_url`/`decorativo2_url` reemplazan 452/453. Esas imágenes llevan `keepColors` (nuevo en `Decoration`) para que `boleto-assets.ts` no las re-tiña con `decorationFilter`. Sin probar el PNG generado (sin Docker).
+
+### [2026-12-24] [coder] — Zafiro: sección de flores movida a Estilo; fondo del sobre vuelve a la paleta
+- "Flores de las esquinas" estaba en la pestaña Especial (oculta para zafiro: solo sale con especial/esmeralda-especial/boda). Ahora está en la pestaña Estilo, al inicio, solo para zafiro.
+- Con `titulos_color` el sobre ya no tiñe el fondo de pantalla (`--zafiro-env-bg-1/2` quedan con la paleta); solapa, cuerpo, sello, margen y textos sí. Sin probar visualmente.
+
+### [2026-12-24] [coder] — Zafiro: sobre claro según referencia del cliente
+- Pantalla del sobre: degradado blanco → tono suave de la paleta (`shadeHex(primary, 85)`). Solapa y cuerpo en el color de títulos (o `theme.primary` si no hay), sello crema con "XV" y textos ("Tienes una invitación", "Toca el sello…") en ese mismo color vía `--zafiro-env-text`; margen y aro del sello en dorado rosado (`212,165,116`).
+- Solo con `titulos_color` (decisión del cliente): `ZafiroEnvelope` recibe `claro` y añade la clase `.claro` con los estilos nuevos. Sin color de títulos el sobre oscuro de la paleta queda como antes (`theme.env*`). Sin probar visualmente.
