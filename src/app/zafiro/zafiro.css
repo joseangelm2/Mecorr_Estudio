@@ -132,6 +132,10 @@ html:has(.t-zafiro), body:has(.t-zafiro) {
   width: 100%;
 }
 
+.t-zafiro .frase.frase-titulo {
+  color: var(--zafiro-titulos, #555);
+}
+
 .t-zafiro .frase {
   font-family: var(--font-albert), "Albert Sans", sans-serif;
   font-size: 4vw;
@@ -201,13 +205,13 @@ html:has(.t-zafiro), body:has(.t-zafiro) {
   font-family: var(--font-albert), "Albert Sans", sans-serif;
   font-size: 7vw;
   font-weight: 600;
-  color: var(--color-principal);
+  color: var(--zafiro-titulos, var(--color-principal));
 }
 
 .t-zafiro .fecha .barra {
   width: 0.4vw;
   height: 8vw;
-  background: var(--color-principal);
+  background: var(--zafiro-titulos, var(--color-principal));
 }
 
 /* ==============================
@@ -239,7 +243,7 @@ html:has(.t-zafiro), body:has(.t-zafiro) {
   font-family: var(--font-albert), "Albert Sans", sans-serif;
   font-size: 4vw;
   font-weight: 900;
-  color: var(--color-principal);
+  color: var(--zafiro-titulos, var(--color-principal));
   margin-right: 2vw;
   text-shadow: none;
 }
@@ -573,6 +577,7 @@ html:has(.t-zafiro), body:has(.t-zafiro) {
   font-family: var(--font-beau), "Beau Rivage", cursive;
   font-size: 10vw;
   margin: 0;
+  color: var(--zafiro-titulos, #fff);
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
 }
 
@@ -720,7 +725,7 @@ html:has(.t-zafiro), body:has(.t-zafiro) {
 }
 
 .t-zafiro .zafiro-seal-letter {
-  color: var(--zafiro-titulos, white);
+  color: white;
   font-family: var(--font-beau), "Beau Rivage", cursive;
   font-size: 5vw;
   pointer-events: none;

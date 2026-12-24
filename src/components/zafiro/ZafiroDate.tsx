@@ -13,7 +13,7 @@ export default function ZafiroDate({ project }: Props) {
 
   return (
     <>
-      <div className="frase show" style={{ fontSize: "5.5vw" }}>Celebremos juntos</div>
+      <div className="frase frase-titulo show" style={{ fontSize: "5.5vw" }}>Celebremos juntos</div>
       <div className="encabezado show" style={{ marginBottom: "-5%" }}>
         <h3 className="evento">El día</h3>
       </div>

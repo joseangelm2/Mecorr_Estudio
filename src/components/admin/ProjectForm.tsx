@@ -72,7 +72,7 @@ function toFormData(project?: Project): ProjectFormData {
       color_theme: 'rosagold',
       invitation_text: '',
       show_video: false, video_youtube_id: '', video_url: '',
-      show_lluvia_sobres: false, show_buzon: true, lluvia_sobres_text: '',
+      show_lluvia_sobres: false, show_buzon: true, show_esquinas: true, lluvia_sobres_text: '',
       show_datos_bancarios: false, datos_bancarios_text: '',
       show_itinerary: true,
       show_floating_controls: true,
@@ -266,6 +266,7 @@ function toFormData(project?: Project): ProjectFormData {
     video_url: project.video_url ?? '',
     show_lluvia_sobres: project.show_lluvia_sobres ?? false,
     show_buzon: project.extra_config?.show_buzon !== false,
+    show_esquinas: project.extra_config?.show_esquinas !== false,
     lluvia_sobres_text: project.lluvia_sobres_text ?? '',
     show_datos_bancarios: project.show_datos_bancarios ?? false,
     datos_bancarios_text: project.datos_bancarios_text ?? '',
@@ -1840,6 +1841,43 @@ export default function ProjectForm({ project }: Props) {
                   <p className="text-xs text-gray-400 mt-1">Guarda el proyecto primero para subir archivos.</p>
                 )}
               </Field>
+            </SectionCard>
+          )}
+
+          {form.template === 'zafiro' && (
+            <SectionCard title="Flores de las esquinas">
+              <Toggle checked={form.show_esquinas} onChange={v => set('show_esquinas', v)} label="Mostrar flores en las esquinas" />
+              {form.show_esquinas && (
+                <>
+                  <p className="text-xs text-gray-400 mt-2 mb-2">Opcional — si no subes una imagen, se usan las flores originales.</p>
+                  {([
+                    { key: 'esmeralda_decorativo1_url' as const, title: 'Imagen de la esquina superior', label: 'Subir imagen superior', hint: 'Horizontal · PNG con transparencia (se ajusta al ancho de la pantalla)' },
+                    { key: 'esmeralda_decorativo2_url' as const, title: 'Imagen de la esquina inferior', label: 'Subir imagen inferior', hint: 'Horizontal · PNG con transparencia (se ajusta al ancho de la pantalla)' },
+                  ]).map(({ key, title, label, hint }) => (
+                    <Field key={key} title={title}>
+                      <input
+                        type="url"
+                        value={form[key]}
+                        onChange={e => set(key, e.target.value)}
+                        className={input}
+                        placeholder="https://..."
+                      />
+                      {project?.id ? (
+                        <MediaUploader
+                          sizeHint={hint}
+                          projectId={project.id}
+                          bucket="invitation-media"
+                          accept="image/*"
+                          onUploadComplete={url => set(key, url)}
+                          label={label}
+                        />
+                      ) : (
+                        <p className="text-xs text-gray-400 mt-1">Guarda el proyecto primero para subir archivos.</p>
+                      )}
+                    </Field>
+                  ))}
+                </>
+              )}
             </SectionCard>
           )}
 

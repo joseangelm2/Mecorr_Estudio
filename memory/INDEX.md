@@ -74,3 +74,5 @@
 - [2026-12-23] Zafiro: quitado el apellido del hero (code-notes.md)
 - [2026-12-23] Zafiro: Álbum de fotos y Te Esperamos con color de títulos (code-notes.md)
 - [2026-12-23] Zafiro: XV del sello con color de títulos (code-notes.md)
+- [2026-12-24] Zafiro: flores de esquina opcionales, más elementos y sobre completo al color de títulos (code-notes.md)
+- [2026-12-24] Boletos Zafiro: sin flores o con imágenes propias (code-notes.md)
