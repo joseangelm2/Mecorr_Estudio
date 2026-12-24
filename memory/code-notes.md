@@ -268,3 +268,6 @@ Ajuste (mismo día): el PDF ya no viaja en base64; la pantalla final (`RegistroD
 
 ### [2026-12-24] [coder] — Zafiro: color de la tipografía secundaria
 - Nuevo selector "Textos" en la paleta de Zafiro (reutiliza el campo `magical_texto_color` → `extra_config.texto_color`; `actions.ts` lo guarda para magical y zafiro). La plantilla lo expone como `--zafiro-texto` y el CSS lo usa, con respaldo al gris original, en: apellido/"El día" (`.evento`), `.frase`, nombres de familia, `.unidad`, `.lugar`, `.direccion`, `.extra .texto`, nombre del itinerario, `.texto` e `.importante`. Los títulos, horas y botones siguen con su color. Boletos sin cambio. Sin probar visualmente.
+
+### [2026-12-24] [coder] — Zafiro: hora de ceremonia/recepción con el color de Textos
+- `.ubicacion .hora` usa `--zafiro-texto` con respaldo a `--color-principal`. La hora del itinerario (`.itinerario .item .hora`) sigue con el color de la paleta. Sin probar visualmente.
